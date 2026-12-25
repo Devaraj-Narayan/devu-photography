@@ -1,0 +1,3094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devu Photography | Visual Storytelling</title>
+  <!-- Tailwind CSS for responsive utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Firebase v10+ Compat SDKs (App & Cloud Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: {
+              DEFAULT: '#3D0F1C',
+              deep: '#2B0A13',
+              darkest: '#1C050C',
+              soft: '#541628',
+            },
+            beige: {
+              DEFAULT: '#EAE0CE',
+              light: '#F5EFE4',
+              muted: '#CFC2AA',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base setup */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #2B0A13;
+      color: #F5EFE4;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #2B0A13;
+    }
+
+    /* Moody dimmed camera-lens background with deep wine gradient overlay */
+    .hero-bg {
+      background-image:
+        radial-gradient(circle at 28% 42%, rgba(61, 15, 28, 0.58) 0%, rgba(43, 10, 19, 0.90) 68%, rgba(28, 5, 12, 0.97) 100%),
+        linear-gradient(125deg, rgba(28, 5, 12, 0.88) 0%, rgba(61, 15, 28, 0.62) 55%, rgba(28, 5, 12, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Subtle film grain texture overlay */
+    .grain-overlay {
+      background-image: radial-gradient(rgba(234, 224, 206, 0.055) 1px, transparent 0);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    /* Fixed frosted glass header */
+    .glass-header {
+      background: rgba(43, 10, 19, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(234, 224, 206, 0.14);
+    }
+
+    /* Animated warm beige underline for navigation links */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1px;
+      background-color: #EAE0CE;
+      transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      width: 100%;
+    }
+
+    /* Strict 2-column side-by-side desktop grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr);
+      gap: 2.25rem;
+      align-items: center;
+      width: 96%;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    /* Prominent framed slideshow container */
+    .slideshow-frame {
+      height: min(78vh, 660px);
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid rgba(234, 224, 206, 0.3);
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      background-color: #1C050C;
+    }
+
+    /* Individual slide transitions: 2s crossfade + subtle Ken Burns zoom */
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      z-index: 0;
+      transition: opacity 0.85s ease-in-out;
+      pointer-events: none;
+    }
+    .slide-item.active {
+      opacity: 1;
+      z-index: 1;
+      pointer-events: auto;
+    }
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.0);
+      transition: transform 2.5s ease-out;
+    }
+    .slide-item.active img {
+      transform: scale(1.06);
+    }
+
+    /* Entrance animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.36s; }
+    .delay-4 { animation-delay: 0.48s; }
+
+    /* Responsive stacking for tablet / mobile */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+        width: 100%;
+      }
+      .slideshow-frame {
+        height: min(58vh, 460px);
+      }
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Slide 2: Portfolio Section Styles */
+    .portfolio-section {
+      background: linear-gradient(180deg, #2D0711 0%, #3F0C19 52%, #2B0A13 100%);
+      border-top: 1px solid rgba(234, 224, 206, 0.16);
+    }
+
+    .filter-btn {
+      position: relative;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: #CFC2AA;
+      padding: 0.25rem 0;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .filter-btn:hover {
+      color: #F5EFE4;
+      background: transparent;
+      border-bottom-color: rgba(232, 220, 200, 0.55);
+    }
+    .filter-btn.active {
+      color: #F5EFE4;
+      background: transparent;
+      box-shadow: none;
+      border-bottom: 1.5px solid #E8DCC8;
+      font-weight: 500;
+    }
+
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(234, 224, 206, 0.18);
+      background-color: #1C050C;
+      aspect-ratio: 4 / 5;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 224, 206, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .portfolio-card .card-overlay {
+      background: linear-gradient(180deg, transparent 35%, rgba(28, 5, 12, 0.88) 100%);
+      transition: opacity 0.35s ease;
+    }
+    .portfolio-card .card-art {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-card:hover .card-art {
+      transform: scale(1.06);
+    }
+    .portfolio-card.is-hidden {
+      display: none;
+    }
+
+    /* Slide 3: Videography Section Styles */
+    .videography-section {
+      background: linear-gradient(180deg, #2B0A13 0%, #3A0B18 52%, #240710 100%);
+      border-top: 1px solid rgba(234, 224, 206, 0.16);
+    }
+
+    .reel-banner {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 220, 200, 0.25);
+      background-color: #1C050C;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .reel-banner:hover {
+      border-color: rgba(232, 220, 200, 0.55);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
+    }
+    .reel-banner .reel-art,
+    .video-card .video-art {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reel-banner:hover .reel-art,
+    .video-card:hover .video-art {
+      transform: scale(1.04);
+    }
+
+    .play-circle {
+      transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .reel-banner:hover .play-circle,
+    .video-card:hover .play-circle {
+      transform: scale(1.08);
+      background-color: #E8DCC8;
+      color: #2B0A13;
+      border-color: #E8DCC8;
+    }
+
+    .video-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+    }
+    .video-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 220, 200, 0.2);
+      background-color: #1C050C;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .video-card:hover .video-thumb {
+      border-color: rgba(232, 220, 200, 0.5);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Slide 4: Drone Shots Section Styles */
+    .drone-section {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(74, 14, 30, 0.9) 0%, rgba(58, 11, 24, 0.96) 52%, #20050C 100%);
+      border-top: 1px solid rgba(234, 224, 206, 0.16);
+    }
+
+    .drone-banner {
+      position: relative;
+      aspect-ratio: 21 / 9;
+      min-height: 260px;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 220, 200, 0.25);
+      background-color: #1C050C;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .drone-banner:hover {
+      border-color: rgba(232, 220, 200, 0.55);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
+    }
+
+    .drone-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 220, 200, 0.2);
+      background-color: #1C050C;
+      aspect-ratio: 16 / 9;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .drone-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(232, 220, 200, 0.5);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .drone-banner .drone-art,
+    .drone-card .drone-art {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drone-banner:hover .drone-art,
+    .drone-card:hover .drone-art {
+      transform: scale(1.05);
+    }
+
+    /* Slide 5: Profile / About Section Styles */
+    .profile-section {
+      background:
+        radial-gradient(circle at 20% 50%, rgba(88, 17, 36, 0.45) 0%, rgba(43, 10, 19, 0.96) 55%, #1F050C 100%);
+      border-top: 1px solid rgba(234, 224, 206, 0.16);
+    }
+
+    .profile-portrait-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(232, 220, 200, 0.28);
+      background-color: #1C050C;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Slide 6: Services Section Styles */
+    .services-section {
+      background: linear-gradient(180deg, #1F050C 0%, #380A16 50%, #240710 100%);
+      border-top: 1px solid rgba(234, 224, 206, 0.16);
+    }
+
+    .service-cell {
+      border-color: rgba(232, 220, 200, 0.22);
+      transition: background-color 0.35s ease;
+    }
+    .service-cell:hover {
+      background-color: rgba(84, 22, 40, 0.42);
+    }
+
+    /* Slide 7: Contact Section Styles */
+    .contact-section {
+      background:
+        radial-gradient(circle at 80% 30%, rgba(58, 13, 25, 0.65) 0%, rgba(35, 7, 14, 0.96) 58%, #1A040A 100%);
+      border-top: 1px solid rgba(232, 220, 200, 0.16);
+    }
+
+    .contact-card {
+      background-color: rgba(58, 13, 25, 0.45);
+      border: 1px solid rgba(232, 220, 200, 0.18);
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .contact-card:hover {
+      border-color: rgba(232, 220, 200, 0.42);
+      background-color: rgba(58, 13, 25, 0.72);
+    }
+
+    .contact-input {
+      background-color: rgba(28, 5, 12, 0.72);
+      border: 1px solid rgba(232, 220, 200, 0.18);
+      color: #F5EFE4;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .contact-input::placeholder {
+      color: rgba(207, 194, 170, 0.48);
+    }
+    .contact-input:focus {
+      outline: none;
+      border-color: #d4b98c;
+      box-shadow: 0 0 0 1px rgba(212, 185, 140, 0.35);
+    }
+
+    /* Admin Panel Styles */
+    .admin-tab-btn {
+      position: relative;
+      padding: 0.65rem 0.25rem;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #CFC2AA;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .admin-tab-btn:hover {
+      color: #F5EFE4;
+    }
+    .admin-tab-btn.active {
+      color: #F5EFE4;
+      border-bottom-color: #d4b98c;
+      font-weight: 500;
+    }
+    .admin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .admin-scroll::-webkit-scrollbar-track {
+      background: rgba(28, 5, 12, 0.6);
+    }
+    .admin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 185, 140, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-wine-deep text-beige-light antialiased selection:bg-beige selection:text-wine-deep">
+
+  <!-- ==================== FIXED HEADER ==================== -->
+  <header class="glass-header fixed top-0 left-0 right-0 z-50 w-full">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
+
+      <!-- Top Left: Circular Logo Frame + Brand Name + Subtitle -->
+      <a href="#home" class="group flex items-center gap-3.5 focus:outline-none">
+        <div class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-beige/60 bg-black shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
+          <img
+            src="devu-logo.png"
+            alt="Devu Photography Logo"
+            class="h-full w-full object-cover grayscale contrast-125"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <!-- Clean white SVG silhouette fallback when completely offline -->
+          <svg
+            class="hidden h-9 w-9 text-beige-light"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Photographer Emblem"
+          >
+            <path d="M52 22c-9 0-16 6-17 15 0 4 2 8 5 11l3-4c-2-2-3-5-2-8 1-6 6-10 12-10 5 0 9 3 11 7 2-3 2-7 0-10-3-1-7-1-12-1z" fill="currentColor"/>
+            <path d="M40 42l12 3c2 0 4-2 5-4l-1-3c-2 2-4 3-7 2l-9-2v4z" fill="currentColor"/>
+            <path d="M62 49c9 3 16 10 20 20l-6 4c-4-9-10-15-18-18l-18 11-4-5 24-12z" fill="currentColor"/>
+            <rect x="24" y="54" width="24" height="16" rx="2.5" stroke="currentColor" stroke-width="3.2" fill="#000"/>
+            <rect x="14" y="56" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="2.8" fill="currentColor"/>
+            <circle cx="36" cy="62" r="4" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M27 54c1-5 6-8 12-7l4 2-3 5-5-1c-3 0-5 1-6 1h-2z" fill="currentColor"/>
+            <path d="M26 70c4 5 11 6 17 2l3 4c-8 6-18 4-24-3l4-3z" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="flex flex-col leading-tight">
+          <span class="font-serif text-xl font-medium tracking-wide text-beige-light sm:text-2xl">
+            Devu Photography
+          </span>
+          <span class="text-[9px] font-light uppercase tracking-[0.26em] text-beige-muted sm:text-[10px]">
+            Visual Storytelling
+          </span>
+        </div>
+      </a>
+
+      <!-- Top Right: Navigation Links -->
+      <nav class="hidden items-center gap-8 md:flex lg:gap-10" aria-label="Primary Navigation">
+        <a href="#portfolio" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Portfolio</a>
+        <a href="#about" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">About</a>
+        <a href="#services" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Services</a>
+        <a href="#contact" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Contact</a>
+        <a href="#admin" data-open-admin="true" class="rounded-full border border-beige/40 px-4 py-1.5 text-xs font-normal uppercase tracking-[0.2em] text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">Admin</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige/30 text-beige-light transition hover:bg-beige/10 md:hidden"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden border-t border-beige/15 bg-wine-deep/95 px-6 py-4 backdrop-blur-lg md:hidden">
+      <nav class="flex flex-col space-y-4">
+        <a href="#portfolio" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Portfolio</a>
+        <a href="#about" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">About</a>
+        <a href="#services" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Services</a>
+        <a href="#contact" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Contact</a>
+        <a href="#admin" data-open-admin="true" class="w-fit rounded-full border border-beige/40 px-4 py-1.5 text-sm uppercase tracking-[0.2em] text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== SLIDE 1: HERO SECTION (100vh Side-by-Side) ==================== -->
+  <main
+    id="home"
+    class="hero-bg relative flex min-h-screen w-full items-center px-3 pt-24 pb-16 sm:px-5 lg:h-screen lg:min-h-[620px] lg:px-6 lg:pt-20 lg:pb-10"
+  >
+    <!-- Subtle texture overlay -->
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <!-- Strict 2-Column Side-by-Side Grid -->
+    <div class="hero-grid relative z-10">
+
+      <!-- LEFT COLUMN: Typography & CTA -->
+      <div class="flex flex-col items-start text-left">
+        <p id="heroEyebrowText" class="animate-fade-up delay-1 text-[11px] font-normal uppercase tracking-[0.25em] text-beige-muted sm:text-xs">
+          PHOTOGRAPHY &middot; BENGALURU &middot; AVAILABLE FOR BOOKINGS
+        </p>
+
+        <h1 id="heroHeadlineText" class="animate-fade-up delay-2 mt-4 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-beige-light sm:text-6xl lg:text-[4.6rem] xl:text-[5.25rem]">
+          Every<br />
+          moment<br />
+          has a story.
+        </h1>
+
+        <p id="heroSubtitleText" class="animate-fade-up delay-3 mt-5 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px] sm:leading-[1.7]">
+          We capture the little details, genuine emotions and unforgettable moments that make your story yours. Thoughtful photography, beautifully remembered.
+        </p>
+
+        <div class="animate-fade-up delay-4 mt-7">
+          <a
+            href="#portfolio"
+            class="group inline-flex items-center gap-3 rounded-sm bg-beige px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-wine-deep transition-all duration-300 hover:bg-beige-light hover:shadow-lg"
+          >
+            <span>Explore the Portfolio</span>
+            <span class="inline-block text-sm leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&#8599;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Prominent Framed 5-Photo Automatic Slideshow -->
+      <div class="animate-fade-up delay-3 w-full">
+        <div
+          id="heroSlideshow"
+          class="slideshow-frame"
+          aria-roledescription="carousel"
+          aria-label="Featured Photography Slideshow"
+        >
+          <!-- SLIDE 1: Wedding Portrait -->
+          <div
+            class="slide-item active"
+            style="background: radial-gradient(circle at 70% 25%, #6a1d32 0%, #3D0F1C 52%, #1C050C 100%);"
+          >
+            <!-- Offline SVG Fallback Artwork -->
+            <svg class="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="300" cy="210" r="120" stroke="#EAE0CE" stroke-width="1" />
+              <circle cx="300" cy="210" r="85" stroke="#EAE0CE" stroke-width="0.6" stroke-dasharray="4 6" />
+              <path d="M180 420c0-66 54-120 120-120s120 54 120 120" stroke="#EAE0CE" stroke-width="1.2" />
+            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85"
+              alt="Intimate Wedding Portrait"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+          </div>
+
+          <!-- SLIDE 2: Couple Golden Hour -->
+          <div
+            class="slide-item"
+            style="background: radial-gradient(circle at 30% 30%, #7a2c38 0%, #421220 55%, #1E070E 100%);"
+          >
+            <svg class="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="300" cy="180" r="70" fill="#EAE0CE" fill-opacity="0.12" />
+              <line x1="60" y1="300" x2="540" y2="300" stroke="#EAE0CE" stroke-width="0.8" />
+              <line x1="120" y1="330" x2="480" y2="330" stroke="#EAE0CE" stroke-width="0.5" />
+            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=85"
+              alt="Couple Golden Hour Story"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+          </div>
+
+          <!-- SLIDE 3: Candid Celebration -->
+          <div
+            class="slide-item"
+            style="background: radial-gradient(circle at 65% 40%, #5c162a 0%, #2B0A13 60%, #19040A 100%);"
+          >
+            <svg class="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="140" y="90" width="320" height="320" stroke="#EAE0CE" stroke-width="0.8" />
+              <circle cx="240" cy="200" r="24" stroke="#EAE0CE" stroke-width="1" />
+              <circle cx="360" cy="230" r="36" stroke="#EAE0CE" stroke-width="0.8" />
+            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=85"
+              alt="Candid Celebration Moments"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+          </div>
+
+          <!-- SLIDE 4: Editorial Fashion Portrait -->
+          <div
+            class="slide-item"
+            style="background: radial-gradient(circle at 40% 25%, #691a30 0%, #360D19 55%, #1A050B 100%);"
+          >
+            <svg class="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M150 400L300 100L450 400H150Z" stroke="#EAE0CE" stroke-width="0.9" />
+              <circle cx="300" cy="260" r="45" stroke="#EAE0CE" stroke-width="0.8" />
+            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85"
+              alt="Editorial Fashion Portrait"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+          </div>
+
+          <!-- SLIDE 5: Moody Landscape -->
+          <div
+            class="slide-item"
+            style="background: radial-gradient(circle at 50% 60%, #521829 0%, #2B0A13 58%, #160409 100%);"
+          >
+            <svg class="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M0 340L150 220L280 310L420 190L600 330V500H0V340Z" stroke="#EAE0CE" stroke-width="1" fill="#EAE0CE" fill-opacity="0.06" />
+            </svg>
+            <img
+              src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85"
+              alt="Moody Landscape Story"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+          </div>
+
+          <!-- Bottom Overlay: Slide Counter, Caption & 5 Clickable Progress Bars -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
+            <div class="mb-3 flex items-end justify-between gap-4">
+              <div>
+                <p id="slideCounter" class="text-[10px] font-medium uppercase tracking-[0.26em] text-beige">
+                  01 / 05
+                </p>
+                <p id="slideCaption" class="mt-0.5 font-serif text-xl tracking-wide text-beige-light sm:text-2xl">
+                  Intimate Wedding Portraits
+                </p>
+              </div>
+              <span
+                id="slideshowStatus"
+                class="rounded-full border border-beige/30 bg-wine-darkest/50 px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-beige-muted backdrop-blur-sm"
+              >
+                Auto &middot; 2s
+              </span>
+            </div>
+
+            <!-- 5 Clickable Progress Indicator Bars -->
+            <div class="pointer-events-auto grid grid-cols-5 gap-2" id="slideBars" aria-label="Slide progress indicators">
+              <button type="button" data-index="0" aria-label="Slide 1" class="group py-2 focus:outline-none">
+                <span class="block h-[2px] w-full bg-beige transition-all duration-300"></span>
+              </button>
+              <button type="button" data-index="1" aria-label="Slide 2" class="group py-2 focus:outline-none">
+                <span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span>
+              </button>
+              <button type="button" data-index="2" aria-label="Slide 3" class="group py-2 focus:outline-none">
+                <span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span>
+              </button>
+              <button type="button" data-index="3" aria-label="Slide 4" class="group py-2 focus:outline-none">
+                <span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span>
+              </button>
+              <button type="button" data-index="4" aria-label="Slide 5" class="group py-2 focus:outline-none">
+                <span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Circular Scroll-Down Arrow Button at Bottom Center -->
+    <a
+      href="#portfolio"
+      aria-label="Scroll to next section"
+      class="absolute bottom-5 left-1/2 z-20 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-darkest/50 text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep"
+    >
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+      </svg>
+    </a>
+  </main>
+
+  <!-- ==================== SLIDE 2: PORTFOLIO SECTION ==================== -->
+  <section
+    id="portfolio"
+    class="portfolio-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  >
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl">
+      <!-- Top Center Heading -->
+      <div class="text-center">
+        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">
+          Curated Works
+        </p>
+        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
+          The Gallery
+        </h2>
+        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div
+        id="portfolioFilters"
+        class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-8"
+        role="tablist"
+        aria-label="Portfolio Categories"
+      >
+        <button type="button" class="filter-btn active text-[11px] uppercase tracking-[0.2em]" data-filter="all">All</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="portraits">Portraits</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="pre-wedding">Pre-wedding shoots</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="model">Model shoot</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="celebrity">Celebrity shoot</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="events">Events</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="commercial">Commercial</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="food">Food</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="nature">Nature</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="sports">Sports</button>
+        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="auto-expo">Auto Expo</button>
+      </div>
+
+      <!-- Responsive 3-Column Editorial Gallery Grid -->
+      <div
+        id="portfolioGrid"
+        class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+      ></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: VIDEOGRAPHY SECTION ==================== -->
+  <section
+    id="videography"
+    class="videography-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  >
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl">
+      <div class="text-center">
+        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">
+          Motion &amp; Films
+        </p>
+        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
+          The Videography
+        </h2>
+        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+      </div>
+
+      <div id="videographyGrid" class="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"></div>
+
+      <p class="mt-10 text-center text-[11px] uppercase tracking-[0.22em] text-beige-muted/75">
+        Click any film to open the offline preview player &middot; Drop local .mp4 files in <span class="text-beige">videos/</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: DRONE SHOTS SECTION ==================== -->
+  <section
+    id="drone-shots"
+    class="drone-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  >
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl">
+      <!-- Top Center Heading (matches Slides 2 & 3) -->
+      <div class="text-center">
+        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">
+          Aerial Perspectives
+        </p>
+        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
+          Drone Shots
+        </h2>
+        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+      </div>
+
+      <!-- Featured Wide Panoramic Banner Card -->
+      <button
+        type="button"
+        class="drone-trigger drone-banner group mt-12 block w-full text-left focus:outline-none"
+        data-title="Coastal Cliffside at Golden Hour"
+        data-category-label="4K Aerial · 120m Altitude"
+        data-desc="Sweeping coastal panorama where warm golden light meets the deep ridges of the shoreline at 120m altitude."
+      >
+        <div
+          class="drone-art absolute inset-0 object-cover"
+          style="background: radial-gradient(circle at 72% 35%, #7c2b3c 0%, #4A0E1E 48%, #1C050C 100%);"
+        >
+          <svg class="h-full w-full opacity-30" viewBox="0 0 1400 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M0 390 Q240 310 480 370 T980 320 T1400 360 L1400 600 L0 600 Z" stroke="#E8DCC8" stroke-width="1.2" fill="#E8DCC8" fill-opacity="0.06" />
+            <path d="M0 445 Q300 385 600 430 T1150 390 T1400 420 L1400 600 L0 600 Z" stroke="#E8DCC8" stroke-width="0.9" fill="#E8DCC8" fill-opacity="0.04" />
+            <circle cx="1010" cy="195" r="78" stroke="#E8DCC8" stroke-width="1" stroke-dasharray="5 7" />
+            <circle cx="1010" cy="195" r="42" fill="#E8DCC8" fill-opacity="0.1" />
+            <line x1="60" y1="90" x2="180" y2="90" stroke="#E8DCC8" stroke-width="0.8" stroke-opacity="0.5" />
+            <line x1="60" y1="90" x2="60" y2="150" stroke="#E8DCC8" stroke-width="0.8" stroke-opacity="0.5" />
+            <line x1="1340" y1="510" x2="1220" y2="510" stroke="#E8DCC8" stroke-width="0.8" stroke-opacity="0.5" />
+            <line x1="1340" y1="510" x2="1340" y2="450" stroke="#E8DCC8" stroke-width="0.8" stroke-opacity="0.5" />
+          </svg>
+        </div>
+        <div class="grain-overlay absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-wine-darkest/25"></div>
+
+        <!-- Subtle Corner Metadata Badge -->
+        <span class="absolute right-5 top-5 rounded-full border border-beige/40 bg-wine-darkest/75 px-3.5 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-beige-light backdrop-blur-sm">
+          120m
+        </span>
+
+        <!-- Bottom Overlay Details -->
+        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-9">
+          <p class="text-[10px] uppercase tracking-[0.26em] text-beige sm:text-[11px]">
+            Featured Panorama &middot; 120m Altitude
+          </p>
+          <h3 class="mt-1.5 font-serif text-2xl tracking-wide text-beige-light sm:text-4xl">
+            Coastal Cliffside at Golden Hour
+          </h3>
+        </div>
+      </button>
+
+      <!-- Responsive 3-Column Grid of Aerial Cards -->
+      <div id="droneGrid" class="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"></div>
+
+      <p class="mt-10 text-center text-[11px] uppercase tracking-[0.22em] text-beige-muted/75">
+        Click any aerial frame to expand preview &middot; Responsive containers ready for your 4K drone imagery
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: THE PROFILE / ABOUT SECTION ==================== -->
+  <section
+    id="about"
+    class="profile-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  >
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl">
+      <!-- Top Center Heading (matches Slides 2–4) -->
+      <div class="text-center">
+        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">
+          The Story Behind the Lens
+        </p>
+        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
+          The Profile
+        </h2>
+        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+      </div>
+
+      <!-- Responsive 2-Column Split Layout -->
+      <div class="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+
+        <!-- Left Column: Framed Portrait Card -->
+        <div class="lg:col-span-5">
+          <div class="profile-portrait-card mx-auto w-full max-w-md lg:max-w-none">
+            <!-- Offline artistic SVG fallback behind/inside frame -->
+            <div
+              class="absolute inset-0 flex items-center justify-center"
+              style="background: radial-gradient(circle at 50% 35%, #6a1d32 0%, #3A0A16 58%, #18040A 100%);"
+            >
+              <svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="200" cy="175" r="76" stroke="#E8DCC8" stroke-width="1.2" />
+                <circle cx="200" cy="175" r="52" stroke="#E8DCC8" stroke-width="0.7" stroke-dasharray="4 6" />
+                <path d="M88 455c0-66 50-120 112-120s112 54 112 120" stroke="#E8DCC8" stroke-width="1.3" />
+                <rect x="166" y="255" width="68" height="44" rx="5" stroke="#E8DCC8" stroke-width="1.1" fill="#1C050C" fill-opacity="0.65" />
+                <circle cx="200" cy="277" r="13" stroke="#E8DCC8" stroke-width="1.1" />
+                <path d="M180 255l6-9h28l6 9" stroke="#E8DCC8" stroke-width="1" />
+              </svg>
+            </div>
+
+            <!-- Local Portrait Photo (seamless fallback to SVG if missing offline) -->
+            <img
+              src="images/profile.jpg"
+              alt="Founder and Lead Photographer at Devu Photography"
+              class="relative z-[1] h-full w-full object-cover"
+              onerror="this.style.display='none';"
+            />
+
+            <!-- Subtle Deep Wine Gradient Vignette -->
+            <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-wine-darkest/92 via-wine-darkest/20 to-transparent"></div>
+
+            <!-- Minimalist Floating Caption Badge -->
+            <div class="absolute inset-x-0 bottom-0 z-[3] p-5 sm:p-6">
+              <span class="inline-block rounded-full border border-beige/35 bg-wine-darkest/75 px-3.5 py-1.5 text-[10px] font-normal uppercase tracking-[0.2em] text-beige-light backdrop-blur-sm">
+                Founder &amp; Lead Photographer &middot; Bengaluru
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Bio, Stats & CTA -->
+        <div class="flex flex-col items-start lg:col-span-7">
+          <h3 id="profileHeadingText" class="font-serif text-3xl font-normal leading-snug tracking-wide text-beige-light sm:text-4xl">
+            Crafting timeless visual narratives.
+          </h3>
+
+          <div class="mt-5 space-y-4 text-sm font-light leading-relaxed text-beige-muted sm:text-[15px] sm:leading-[1.78]">
+            <p id="profileBio1Text">
+              At Devu Photography, we believe the most unforgettable frames are never staged—they unfold quietly in the glance between two people, the warmth of golden-hour light, and the unscripted laughter that fills a room.
+            </p>
+            <p id="profileBio2Text">
+              Based in Bengaluru and traveling wherever stories lead us, we blend editorial artistry with documentary honesty across portraits, pre-weddings, cinematic films, and 4K aerial perspectives so every chapter you entrust to us feels deeply personal and built to last.
+            </p>
+          </div>
+
+          <!-- 3-Column Key Stats Strip -->
+          <div class="mt-8 grid w-full grid-cols-3 gap-4 border-y border-beige/20 py-6 sm:gap-6">
+            <div>
+              <p class="font-serif text-2xl font-normal text-beige-light sm:text-3xl">8+</p>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.18em] text-beige-muted sm:text-[11px]">Years Experience</p>
+            </div>
+            <div class="border-l border-beige/20 pl-4 sm:pl-6">
+              <p class="font-serif text-2xl font-normal text-beige-light sm:text-3xl">350+</p>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.18em] text-beige-muted sm:text-[11px]">Stories Captured</p>
+            </div>
+            <div class="border-l border-beige/20 pl-4 sm:pl-6">
+              <p class="font-serif text-2xl font-normal text-beige-light sm:text-3xl">4K</p>
+              <p class="mt-1 text-[10px] uppercase tracking-[0.18em] text-beige-muted sm:text-[11px]">Cinema &amp; Aerial</p>
+            </div>
+          </div>
+
+          <!-- Specialties / Gear Philosophy Row -->
+          <div class="mt-7 w-full">
+            <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted/80">
+              Specialties &amp; Craft
+            </p>
+            <div id="profileSpecialtiesList" class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.2em] text-beige">
+              <span>Portraits</span>
+              <span class="text-beige/35">&middot;</span>
+              <span>Pre-Weddings</span>
+              <span class="text-beige/35">&middot;</span>
+              <span>Reel Making</span>
+              <span class="text-beige/35">&middot;</span>
+              <span>Videography</span>
+              <span class="text-beige/35">&middot;</span>
+              <span>Cinematography</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 6: PHOTOGRAPHY & VIDEOGRAPHY SERVICES ==================== -->
+  <section
+    id="services"
+    class="services-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  >
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl">
+      <!-- Top Center Heading -->
+      <div class="text-center">
+        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">
+          What We Offer
+        </p>
+        <h2 class="mt-2 font-serif text-3xl font-normal tracking-wide text-beige-light sm:text-4xl lg:text-5xl">
+          Photography &amp; Videography Services
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm font-light text-beige-muted sm:text-[15px]">
+          Made for your moments, your people and your story.
+        </p>
+      </div>
+
+      <!-- 3-Column x 2-Row Hairline-Bordered Grid -->
+      <div class="mt-14 overflow-hidden border border-beige/20">
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: CONTACT SECTION ==================== -->
+  <section
+    id="contact"
+    class="contact-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  >
+    <div class="grain-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl">
+      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+
+        <!-- Left Column: Headline & Direct Contact Cards -->
+        <div class="lg:col-span-6">
+          <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">
+            Bookings &amp; Availability
+          </p>
+          <h2 class="mt-3 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-beige-light sm:text-5xl lg:text-[3.4rem]">
+            Let&rsquo;s create something lasting.
+          </h2>
+          <p class="mt-4 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px]">
+            Reach out directly below to open a chat, email, or Instagram profile&mdash;or copy contact details in one click.
+          </p>
+
+          <!-- 3 Rounded Deep-Wine Contact Cards -->
+          <div class="mt-9 space-y-4">
+            <!-- 1. Direct Email Card -->
+            <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
+              <a
+                id="contactEmailLink"
+                href="mailto:devuphotography07@gmail.com?subject=Photography%20%2F%20Videography%20Inquiry%20-%20Devu%20Photography"
+                class="group min-w-0 flex-1 focus:outline-none"
+              >
+                <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">
+                  Direct Email
+                </span>
+                <span id="contactEmailText" class="mt-1 block truncate text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">
+                  devuphotography07@gmail.com
+                </span>
+              </a>
+              <button
+                id="contactEmailCopyBtn"
+                type="button"
+                class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep"
+                data-copy="devuphotography07@gmail.com"
+                data-label="COPY EMAIL"
+              >
+                COPY EMAIL
+              </button>
+            </div>
+
+            <!-- 2. Phone / WhatsApp Card -->
+            <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
+              <button
+                type="button"
+                onclick="openWhatsAppChat()"
+                class="group min-w-0 flex-1 text-left focus:outline-none"
+              >
+                <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">
+                  Phone / WhatsApp
+                </span>
+                <span id="contactPhoneText" class="mt-1 block text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">
+                  +91 9591546214
+                </span>
+              </button>
+              <button
+                id="contactPhoneCopyBtn"
+                type="button"
+                class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep"
+                data-copy="+91 9591546214"
+                data-label="COPY PHONE"
+              >
+                COPY PHONE
+              </button>
+            </div>
+
+            <!-- 3. Instagram Card -->
+            <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
+              <a
+                id="contactInstagramLink"
+                href="https://instagram.com/devuphotography07"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group min-w-0 flex-1 focus:outline-none"
+              >
+                <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">
+                  Instagram
+                </span>
+                <span id="contactInstagramText" class="mt-1 block text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">
+                  @devuphotography07
+                </span>
+              </a>
+              <button
+                id="contactInstagramCopyBtn"
+                type="button"
+                class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep"
+                data-copy="@devuphotography07"
+                data-label="COPY HANDLE"
+              >
+                COPY HANDLE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Offline Inquiry Brief Form -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-beige/20 bg-[#3a0d19]/55 p-6 shadow-2xl backdrop-blur-sm sm:p-8 lg:p-9">
+            <form id="contactInquiryForm" class="space-y-5">
+              <div>
+                <label for="inquiryName" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">
+                  Your Name
+                </label>
+                <input
+                  id="inquiryName"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Clara Sterling"
+                  class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="inquiryEmail" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">
+                  Email Address
+                </label>
+                <input
+                  id="inquiryEmail"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="clara@company.com"
+                  class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="inquiryService" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">
+                  Package / Service
+                </label>
+                <select
+                  id="inquiryService"
+                  name="service"
+                  class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm"
+                >
+                  <option value="Cinematography">Cinematography</option>
+                  <option value="Model / Fashion">Model / Fashion</option>
+                  <option value="Commercials">Commercials</option>
+                  <option value="Events">Events</option>
+                  <option value="Pre-wedding / Wedding">Pre-wedding / Wedding</option>
+                  <option value="Custom Shoots">Custom Shoots</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inquiryDetails" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">
+                  Project Details
+                </label>
+                <textarea
+                  id="inquiryDetails"
+                  name="details"
+                  rows="4"
+                  required
+                  placeholder="Tell me about your vision, location, and timeline..."
+                  class="contact-input mt-2 w-full resize-none rounded-lg px-4 py-3 text-sm"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full rounded-full bg-[#d4b98c] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition-all duration-300 hover:bg-[#e8dcc8] hover:shadow-lg"
+              >
+                Send Via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="border-t border-beige/15 bg-[#19040a] px-5 py-8 sm:px-8 lg:px-12">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+      <p class="text-[11px] uppercase tracking-[0.22em] text-beige-muted">
+        &copy; 2026 Devu Photography &middot; Bengaluru
+      </p>
+      <nav class="flex flex-wrap items-center justify-center gap-6 text-[10px] uppercase tracking-[0.22em] text-beige-muted">
+        <a href="#home" class="transition-colors hover:text-beige-light">Home</a>
+        <a href="#portfolio" class="transition-colors hover:text-beige-light">Portfolio</a>
+        <a href="#videography" class="transition-colors hover:text-beige-light">Videography</a>
+        <a href="#about" class="transition-colors hover:text-beige-light">About</a>
+        <a href="#services" class="transition-colors hover:text-beige-light">Services</a>
+        <a href="#contact" class="transition-colors hover:text-beige-light">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ==================== VIDEO PREVIEW MODAL (SIMULATED OFFLINE PLAYER) ==================== -->
+  <div
+    id="videoModal"
+    class="fixed inset-0 z-[65] hidden items-center justify-center bg-wine-darkest/92 p-5 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="videoModalTitle"
+  >
+    <div class="relative w-full max-w-3xl overflow-hidden rounded-lg border border-beige/30 bg-wine-deep shadow-2xl">
+      <button
+        id="videoModalClose"
+        type="button"
+        aria-label="Close video player"
+        class="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-beige/40 bg-wine-darkest/80 text-beige-light transition hover:bg-beige hover:text-wine-deep"
+      >
+        &times;
+      </button>
+
+      <!-- Simulated 16:9 Offline Cinema Screen -->
+      <div class="relative aspect-video w-full overflow-hidden bg-wine-darkest">
+        <div
+          id="videoModalArt"
+          class="absolute inset-0"
+          style="background: radial-gradient(circle at 50% 45%, #5e182c 0%, #2B0A13 60%, #140308 100%);"
+        ></div>
+        <div class="grain-overlay absolute inset-0"></div>
+        <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+          <span
+            id="videoPlayStateLabel"
+            class="rounded-full border border-beige/35 bg-wine-darkest/65 px-3 py-1 text-[10px] uppercase tracking-[0.26em] text-beige"
+          >
+            Offline Cinema Preview
+          </span>
+          <p id="videoFileHint" class="mt-3 text-xs tracking-wide text-beige-muted/90">
+            Drop local file at: <span class="text-beige">videos/reel.mp4</span>
+          </p>
+        </div>
+
+        <!-- Simulated Player Controls Bar -->
+        <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-5 pb-4 pt-8">
+          <!-- Progress Bar -->
+          <div id="videoProgressTrack" class="mb-3 h-1.5 w-full cursor-pointer overflow-hidden rounded-full bg-beige/25">
+            <div id="videoProgressFill" class="h-full w-0 rounded-full bg-beige transition-all duration-150"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <button
+                id="videoPlayToggle"
+                type="button"
+                aria-label="Play or pause preview"
+                class="flex h-8 w-8 items-center justify-center rounded-full border border-beige/50 text-beige-light transition hover:bg-beige hover:text-wine-deep"
+              >
+                <svg id="videoPlayIcon" class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+                <svg id="videoPauseIcon" class="hidden h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                </svg>
+              </button>
+
+              <button
+                id="videoMuteToggle"
+                type="button"
+                aria-label="Mute or unmute"
+                class="flex h-8 w-8 items-center justify-center rounded-full border border-beige/30 text-beige transition hover:border-beige hover:text-beige-light"
+              >
+                <svg id="videoVolIcon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" />
+                </svg>
+                <svg id="videoMuteIcon" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+                </svg>
+              </button>
+
+              <span id="videoTimeDisplay" class="text-[11px] tracking-[0.16em] text-beige-muted">
+                00:00 / 03:45
+              </span>
+            </div>
+
+            <span class="hidden text-[10px] uppercase tracking-[0.22em] text-beige-muted/80 sm:inline">
+              Ready for Local .MP4
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-7">
+        <p id="videoModalCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
+        <h3 id="videoModalTitle" class="mt-1 font-serif text-2xl text-beige-light sm:text-3xl"></h3>
+        <p id="videoModalDesc" class="mt-2 text-sm font-light leading-relaxed text-beige-muted"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX PREVIEW MODAL ==================== -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-wine-darkest/90 p-5 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="relative w-full max-w-xl overflow-hidden rounded-lg border border-beige/30 bg-wine-deep shadow-2xl">
+      <button
+        id="lightboxClose"
+        type="button"
+        aria-label="Close preview"
+        class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-beige/40 bg-wine-darkest/70 text-beige-light transition hover:bg-beige hover:text-wine-deep"
+      >
+        &times;
+      </button>
+      <div id="lightboxArt" class="relative h-72 w-full sm:h-80"></div>
+      <div class="p-6 sm:p-7">
+        <p id="lightboxCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
+        <h3 id="lightboxTitle" class="mt-1 font-serif text-3xl text-beige-light"></h3>
+        <p id="lightboxDesc" class="mt-2 text-sm font-light leading-relaxed text-beige-muted"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL MODAL (PASSWORD PROTECTED) ==================== -->
+  <div
+    id="adminModal"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#140308]/92 p-3 backdrop-blur-md sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminModalHeading"
+  >
+    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-beige/25 bg-[#23070e] shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-beige/15 bg-[#1c050c]/90 px-5 py-4 sm:px-7">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.26em] text-[#d4b98c]">Devu Photography</p>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 id="adminModalHeading" class="font-serif text-xl tracking-wide text-beige-light sm:text-2xl">
+              Studio Admin Panel
+            </h2>
+            <span
+              id="adminSyncStatusBadge"
+              class="rounded-full border border-amber-300/35 bg-amber-950/40 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#e8dcc8]"
+            >
+              Local Mode (Paste Firebase Config to Sync Live)
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button
+            id="adminLockBtn"
+            type="button"
+            class="hidden rounded-full border border-beige/30 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-beige transition hover:border-[#d4b98c] hover:bg-[#3a0d19] hover:text-beige-light"
+          >
+            Lock / Logout
+          </button>
+          <button
+            id="adminModalClose"
+            type="button"
+            aria-label="Close admin panel"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-beige/35 bg-[#23070e] text-lg text-beige-light transition hover:bg-beige hover:text-[#23070e]"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. PASSWORD PROTECTION GATE -->
+      <div id="adminLoginView" class="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:py-16">
+        <div class="w-full max-w-md rounded-2xl border border-beige/20 bg-[#3a0d19]/55 p-7 shadow-xl sm:p-9">
+          <div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#d4b98c]/50 bg-[#23070e] text-[#d4b98c]">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl text-beige-light">Admin Access</h3>
+          <p class="mt-2 text-xs font-light leading-relaxed text-beige-muted">
+            Enter your admin password to add, edit, or remove photos, videos, drone shots, and site copy.
+          </p>
+
+          <form id="adminLoginForm" class="mt-6 space-y-4 text-left">
+            <div>
+              <label for="adminPasswordInput" class="block text-[10px] uppercase tracking-[0.22em] text-beige-muted">
+                Admin Password
+              </label>
+              <input
+                id="adminPasswordInput"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter password..."
+                required
+                class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm"
+              />
+            </div>
+            <p id="adminLoginError" class="hidden text-xs text-rose-300">
+              Incorrect password. Please try again.
+            </p>
+            <button
+              type="submit"
+              class="w-full rounded-full bg-[#d4b98c] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition hover:bg-[#e8dcc8]"
+            >
+              Unlock Dashboard
+            </button>
+          </form>
+
+          <p class="mt-5 text-[10px] tracking-[0.12em] text-beige-muted/75">
+            Default password: <span class="font-medium text-[#d4b98c]">devu2026</span> &middot; Editable in Settings
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. UNLOCKED ADMIN DASHBOARD -->
+      <div id="adminDashboardView" class="hidden flex-1 flex-col overflow-hidden">
+        <!-- Tab Bar -->
+        <div class="admin-scroll flex items-center gap-6 overflow-x-auto border-b border-beige/15 bg-[#2b0a13]/80 px-5 sm:px-7">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="gallery">Gallery Photos</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="videos">Videography</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="drone">Drone Shots</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="settings">Site Content &amp; Settings</button>
+        </div>
+
+        <!-- Scrollable Tab Body -->
+        <div class="admin-scroll flex-1 overflow-y-auto p-5 sm:p-7">
+
+          <!-- TAB 1: GALLERY PHOTOS -->
+          <div id="adminTab-gallery" class="admin-tab-panel space-y-6">
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="font-serif text-xl text-beige-light">The Gallery Manager</h3>
+                <p class="text-xs font-light text-beige-muted">Add, edit, or delete photos shown in Slide 2. Syncs live via Firestore when connected.</p>
+              </div>
+              <button
+                id="galleryNewToggleBtn"
+                type="button"
+                class="w-fit rounded-full bg-[#d4b98c] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]"
+              >
+                + Add New Photo
+              </button>
+            </div>
+
+            <!-- Add / Edit Photo Form -->
+            <form id="adminGalleryForm" class="hidden space-y-4 rounded-xl border border-beige/20 bg-[#3a0d19]/50 p-5">
+              <div class="flex items-center justify-between">
+                <h4 id="adminGalleryFormTitle" class="font-serif text-lg text-beige-light">Add New Photo</h4>
+                <button type="button" id="adminGalleryCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button>
+              </div>
+              <input type="hidden" id="galleryItemId" />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title</label>
+                  <input id="galleryTitleInput" type="text" required placeholder="Golden Hour Gaze" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Category</label>
+                  <select id="galleryCategoryInput" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm">
+                    <option value="portraits">Portraits</option>
+                    <option value="pre-wedding">Pre-wedding shoots</option>
+                    <option value="model">Model shoot</option>
+                    <option value="celebrity">Celebrity shoot</option>
+                    <option value="events">Events</option>
+                    <option value="commercial">Commercial</option>
+                    <option value="food">Food</option>
+                    <option value="nature">Nature</option>
+                    <option value="sports">Sports</option>
+                    <option value="auto-expo">Auto Expo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Image URL or Local Path</label>
+                  <input id="galleryImageInput" type="text" placeholder="images/photo1.jpg or https://..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  <p class="mt-1 text-[10px] font-light text-beige-muted/75">
+                    Supports GitHub paths (images/photo.jpg), Cloudinary URLs, Google Drive direct links, or YouTube/Vimeo links.
+                  </p>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Or Upload Image File</label>
+                  <input id="galleryFileInput" type="file" accept="image/*" class="mt-1.5 w-full rounded-lg border border-beige/20 bg-[#1c050c]/70 px-3 py-2 text-xs text-beige-muted file:mr-3 file:rounded-full file:border-0 file:bg-[#d4b98c] file:px-3 file:py-1 file:text-[10px] file:font-semibold file:uppercase file:text-[#23070e]" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Description</label>
+                <textarea id="galleryDescInput" rows="2" placeholder="Optional caption shown in preview modal..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+              </div>
+              <div class="flex justify-end gap-3">
+                <button type="submit" class="rounded-full bg-[#d4b98c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">
+                  Save Photo
+                </button>
+              </div>
+            </form>
+
+            <!-- Search & Filter Bar -->
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <input id="adminGallerySearch" type="text" placeholder="Search photos by title..." class="contact-input rounded-lg px-3.5 py-2 text-sm sm:col-span-2" />
+              <select id="adminGalleryFilter" class="contact-input rounded-lg px-3.5 py-2 text-sm">
+                <option value="all">All Categories</option>
+                <option value="portraits">Portraits</option>
+                <option value="pre-wedding">Pre-wedding shoots</option>
+                <option value="model">Model shoot</option>
+                <option value="celebrity">Celebrity shoot</option>
+                <option value="events">Events</option>
+                <option value="commercial">Commercial</option>
+                <option value="food">Food</option>
+                <option value="nature">Nature</option>
+                <option value="sports">Sports</option>
+                <option value="auto-expo">Auto Expo</option>
+              </select>
+            </div>
+
+            <div id="adminGalleryList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+
+          <!-- TAB 2: VIDEOGRAPHY -->
+          <div id="adminTab-videos" class="admin-tab-panel hidden space-y-6">
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="font-serif text-xl text-beige-light">Videography Manager</h3>
+                <p class="text-xs font-light text-beige-muted">Add, edit, or delete film cards shown in Slide 3.</p>
+              </div>
+              <button
+                id="videoNewToggleBtn"
+                type="button"
+                class="w-fit rounded-full bg-[#d4b98c] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]"
+              >
+                + Add New Video
+              </button>
+            </div>
+
+            <form id="adminVideoForm" class="hidden space-y-4 rounded-xl border border-beige/20 bg-[#3a0d19]/50 p-5">
+              <div class="flex items-center justify-between">
+                <h4 id="adminVideoFormTitle" class="font-serif text-lg text-beige-light">Add New Video</h4>
+                <button type="button" id="adminVideoCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button>
+              </div>
+              <input type="hidden" id="videoItemId" />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title</label>
+                  <input id="videoTitleInput" type="text" required placeholder="Pre-Wedding Film — Coorg" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Duration (MM:SS)</label>
+                  <input id="videoDurationInput" type="text" required placeholder="03:20" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Category</label>
+                  <input id="videoCategoryInput" type="text" required placeholder="Pre-Wedding Film" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Video URL / Local Path</label>
+                  <input id="videoFilePathInput" type="text" placeholder="videos/film.mp4" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  <p class="mt-1 text-[10px] font-light text-beige-muted/75">
+                    Supports GitHub paths (videos/film.mp4), Cloudinary URLs, Google Drive direct links, or YouTube/Vimeo links.
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Thumbnail URL</label>
+                  <input id="videoThumbUrlInput" type="text" placeholder="images/thumb.jpg or https://..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  <p class="mt-1 text-[10px] font-light text-beige-muted/75">
+                    Supports GitHub paths (images/thumb.jpg), Cloudinary URLs, or Google Drive direct links.
+                  </p>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Or Upload Thumbnail</label>
+                  <input id="videoThumbFileInput" type="file" accept="image/*" class="mt-1.5 w-full rounded-lg border border-beige/20 bg-[#1c050c]/70 px-3 py-2 text-xs text-beige-muted file:mr-3 file:rounded-full file:border-0 file:bg-[#d4b98c] file:px-3 file:py-1 file:text-[10px] file:font-semibold file:uppercase file:text-[#23070e]" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Description</label>
+                <textarea id="videoDescInput" rows="2" placeholder="Short description of the film..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="rounded-full bg-[#d4b98c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">
+                  Save Video
+                </button>
+              </div>
+            </form>
+
+            <div id="adminVideoList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+
+          <!-- TAB 3: DRONE SHOTS -->
+          <div id="adminTab-drone" class="admin-tab-panel hidden space-y-6">
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <h3 class="font-serif text-xl text-beige-light">Drone Shots Manager</h3>
+                <p class="text-xs font-light text-beige-muted">Add, edit, or delete aerial shots shown in Slide 4.</p>
+              </div>
+              <button
+                id="droneNewToggleBtn"
+                type="button"
+                class="w-fit rounded-full bg-[#d4b98c] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]"
+              >
+                + Add New Drone Shot
+              </button>
+            </div>
+
+            <form id="adminDroneForm" class="hidden space-y-4 rounded-xl border border-beige/20 bg-[#3a0d19]/50 p-5">
+              <div class="flex items-center justify-between">
+                <h4 id="adminDroneFormTitle" class="font-serif text-lg text-beige-light">Add New Drone Shot</h4>
+                <button type="button" id="adminDroneCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button>
+              </div>
+              <input type="hidden" id="droneItemId" />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title</label>
+                  <input id="droneTitleInput" type="text" required placeholder="Heritage Estate Top-Down" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Location / Tag</label>
+                  <input id="droneLocationInput" type="text" required placeholder="Mysuru · Top-Down" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Altitude Badge</label>
+                  <input id="droneAltInput" type="text" required placeholder="95m" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Image URL or Local Path</label>
+                  <input id="droneImageInput" type="text" placeholder="images/drone1.jpg or https://..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  <p class="mt-1 text-[10px] font-light text-beige-muted/75">
+                    Supports GitHub paths (images/drone1.jpg), Cloudinary URLs, or Google Drive direct links.
+                  </p>
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Or Upload Image File</label>
+                  <input id="droneFileInput" type="file" accept="image/*" class="mt-1.5 w-full rounded-lg border border-beige/20 bg-[#1c050c]/70 px-3 py-2 text-xs text-beige-muted file:mr-3 file:rounded-full file:border-0 file:bg-[#d4b98c] file:px-3 file:py-1 file:text-[10px] file:font-semibold file:uppercase file:text-[#23070e]" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Description</label>
+                <textarea id="droneDescInput" rows="2" placeholder="Aerial view details..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="rounded-full bg-[#d4b98c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">
+                  Save Drone Shot
+                </button>
+              </div>
+            </form>
+
+            <div id="adminDroneList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+
+          <!-- TAB 4: SITE CONTENT & SETTINGS -->
+          <div id="adminTab-settings" class="admin-tab-panel hidden space-y-6">
+            <form id="adminSettingsForm" class="space-y-6">
+              <!-- Hero Copy -->
+              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
+                <h4 class="font-serif text-lg text-beige-light">Hero Section (Slide 1)</h4>
+                <div class="mt-4 grid grid-cols-1 gap-4">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Hero Headline (use | for line breaks)</label>
+                    <input id="settingHeroHeadline" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Hero Subtitle</label>
+                    <textarea id="settingHeroSubtitle" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile Copy -->
+              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
+                <h4 class="font-serif text-lg text-beige-light">The Profile (Slide 5)</h4>
+                <div class="mt-4 space-y-4">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Profile Bio Paragraph 1</label>
+                    <textarea id="settingProfileBio1" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Profile Bio Paragraph 2</label>
+                    <textarea id="settingProfileBio2" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Specialties (comma-separated)</label>
+                    <input id="settingProfileSpecialties" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Services Copy -->
+              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
+                <h4 class="font-serif text-lg text-beige-light">Services (Slide 6)</h4>
+                <div id="adminServicesEditor" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
+              </div>
+
+              <!-- Contact Details -->
+              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
+                <h4 class="font-serif text-lg text-beige-light">Contact Details (Slide 7)</h4>
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Direct Email</label>
+                    <input id="settingContactEmail" type="email" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Phone / WhatsApp</label>
+                    <input id="settingContactPhone" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Instagram Handle</label>
+                    <input id="settingContactInstagram" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <button
+                  type="submit"
+                  class="rounded-full bg-[#d4b98c] px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition hover:bg-[#e8dcc8]"
+                >
+                  Save Site Content
+                </button>
+              </div>
+            </form>
+
+            <!-- Security: Change Password -->
+            <form id="adminPasswordChangeForm" class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
+              <h4 class="font-serif text-lg text-beige-light">Change Admin Password</h4>
+              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">New Password</label>
+                  <input id="newAdminPassword" type="password" required minlength="4" placeholder="Minimum 4 characters" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Confirm New Password</label>
+                  <input id="confirmAdminPassword" type="password" required minlength="4" placeholder="Re-enter password" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="mt-4 rounded-full border border-[#d4b98c]/60 px-5 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#d4b98c] transition hover:bg-[#d4b98c] hover:text-[#23070e]"
+              >
+                Update Password
+              </button>
+            </form>
+
+            <!-- Reset to Defaults (inline confirmation, no native confirm()) -->
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose-400/25 bg-rose-950/20 p-5">
+              <div>
+                <h4 class="font-serif text-lg text-beige-light">Reset to Defaults</h4>
+                <p class="text-xs font-light text-beige-muted">Restore all original gallery photos, videos, drone shots, copy, and default password (<span class="text-[#d4b98c]">devu2026</span>).</p>
+              </div>
+              <div id="resetDefaultActions" class="flex items-center gap-2">
+                <button
+                  id="resetDefaultsBtn"
+                  type="button"
+                  class="rounded-full border border-rose-300/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-rose-200 transition hover:bg-rose-400/20"
+                >
+                  Reset to Defaults
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Notification Toast -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-beige/30 bg-wine-darkest/95 px-5 py-3 text-xs tracking-wide text-beige-light opacity-0 shadow-2xl backdrop-blur-md"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    // ==================== FIREBASE CLOUD FIRESTORE CONFIGURATION ====================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCX2t0WoKgWc9LWisOPYOxm2ZkX-Wp3xlY",
+      authDomain: "devu-photography.firebaseapp.com",
+      projectId: "devu-photography",
+      storageBucket: "devu-photography.firebasestorage.app",
+      messagingSenderId: "112793373543",
+      appId: "1:112793373543:web:64cb4340b725d51e157dc2",
+      measurementId: "G-PNNEJD3063"
+    };
+
+    let db = null;
+    let isCloudConnected = false;
+
+    function isFirebaseConfigured() {
+      return (
+        typeof FIREBASE_CONFIG === 'object' &&
+        FIREBASE_CONFIG !== null &&
+        typeof FIREBASE_CONFIG.apiKey === 'string' &&
+        FIREBASE_CONFIG.apiKey.trim() !== '' &&
+        !FIREBASE_CONFIG.apiKey.startsWith('PASTE_')
+      );
+    }
+
+    function updateSyncStatusBadge(connected) {
+      const badge = document.getElementById('adminSyncStatusBadge');
+      if (!badge) return;
+      if (connected) {
+        badge.textContent = 'Cloud Sync: Connected (Firestore)';
+        badge.className = 'rounded-full border border-emerald-400/40 bg-emerald-950/50 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-emerald-300';
+      } else {
+        badge.textContent = 'Local Mode (Paste Firebase Config to Sync Live)';
+        badge.className = 'rounded-full border border-amber-300/35 bg-amber-950/40 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#e8dcc8]';
+      }
+    }
+
+    if (isFirebaseConfigured() && typeof firebase !== 'undefined') {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        db = firebase.firestore();
+        isCloudConnected = true;
+      } catch (err) {
+        console.warn('Firebase initialization skipped:', err);
+        db = null;
+        isCloudConnected = false;
+      }
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+
+    // Subtle toast helper
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    // Navigation click handler
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const target = link.getAttribute('href');
+        const implemented = ['#home', '#portfolio', '#videography', '#drone-shots', '#about', '#services', '#contact'];
+        if (target && !implemented.includes(target)) {
+          e.preventDefault();
+          const name = target.replace('#', '');
+          if (name !== 'admin') {
+            showToast(`Coming next: ${name.charAt(0).toUpperCase() + name.slice(1)} slide`);
+          }
+          if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        } else if (target && implemented.includes(target) && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // ==================== SLIDE 7: WHATSAPP, COPY & INQUIRY FORM ====================
+    function openWhatsAppChat(customMessage) {
+      const rawPhone = (siteState && siteState.settings && siteState.settings.contactPhone)
+        ? siteState.settings.contactPhone.replace(/\D/g, '')
+        : '919591546214';
+      const digits = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+      const greeting = customMessage || 'Hi Devu Photography, I would love to inquire about a shoot!';
+      const url = `https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Copy buttons with offline execCommand fallback
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy') || '';
+        const originalLabel = btn.getAttribute('data-label') || 'COPY';
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          btn.textContent = 'COPIED';
+          showToast(`Copied: ${text}`);
+        } catch (err) {
+          showToast('Copy unavailable');
+        }
+        document.body.removeChild(textarea);
+        setTimeout(() => {
+          btn.textContent = originalLabel;
+        }, 1600);
+      });
+    });
+
+    // Inquiry brief form -> opens pre-filled WhatsApp chat
+    const contactInquiryForm = document.getElementById('contactInquiryForm');
+    if (contactInquiryForm) {
+      contactInquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inquiryName').value.trim();
+        const email = document.getElementById('inquiryEmail').value.trim();
+        const service = document.getElementById('inquiryService').value;
+        const details = document.getElementById('inquiryDetails').value.trim();
+
+        const message =
+          `Hi Devu Photography! I would like to inquire about a shoot.\n\n` +
+          `Name: ${name}\n` +
+          `Email: ${email}\n` +
+          `Package / Service: ${service}\n` +
+          `Project Details: ${details}`;
+
+        showToast('Opening WhatsApp chat...');
+        openWhatsAppChat(message);
+      });
+    }
+
+    // ==================== SLIDE 2: PORTFOLIO FILTER & LIGHTBOX ====================
+    const filterButtons = document.querySelectorAll('#portfolioFilters .filter-btn');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxArt = document.getElementById('lightboxArt');
+    const lightboxCategory = document.getElementById('lightboxCategory');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+
+    function openLightbox(card) {
+      if (!lightboxModal) return;
+      const artDiv = card.querySelector('.card-art');
+      lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
+      lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
+      lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
+      lightboxTitle.textContent = card.getAttribute('data-title') || '';
+      lightboxDesc.textContent = card.getAttribute('data-desc') || '';
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      if (!lightboxModal) return;
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+
+    // Featured Drone banner click handler
+    document.querySelectorAll('.drone-banner.drone-trigger').forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!lightboxModal) return;
+        const artDiv = card.querySelector('.drone-art');
+        lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
+        lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
+        lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
+        lightboxTitle.textContent = card.getAttribute('data-title') || '';
+        lightboxDesc.textContent = card.getAttribute('data-desc') || '';
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      });
+    });
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxModal) {
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+      if (e.key === 'Escape' && videoModal && !videoModal.classList.contains('hidden')) {
+        closeVideoModal();
+      }
+    });
+
+    // ==================== SLIDE 3: VIDEOGRAPHY SIMULATED OFFLINE PLAYER ====================
+    const videoModal = document.getElementById('videoModal');
+    const videoModalClose = document.getElementById('videoModalClose');
+    const videoModalArt = document.getElementById('videoModalArt');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalCategory = document.getElementById('videoModalCategory');
+    const videoModalDesc = document.getElementById('videoModalDesc');
+    const videoFileHint = document.getElementById('videoFileHint');
+    const videoPlayStateLabel = document.getElementById('videoPlayStateLabel');
+    const videoPlayToggle = document.getElementById('videoPlayToggle');
+    const videoPlayIcon = document.getElementById('videoPlayIcon');
+    const videoPauseIcon = document.getElementById('videoPauseIcon');
+    const videoMuteToggle = document.getElementById('videoMuteToggle');
+    const videoVolIcon = document.getElementById('videoVolIcon');
+    const videoMuteIcon = document.getElementById('videoMuteIcon');
+    const videoProgressTrack = document.getElementById('videoProgressTrack');
+    const videoProgressFill = document.getElementById('videoProgressFill');
+    const videoTimeDisplay = document.getElementById('videoTimeDisplay');
+
+    let isVideoPlaying = false;
+    let isVideoMuted = false;
+    let videoElapsed = 0;
+    let videoTotalSeconds = 225;
+    let videoTimer = null;
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = Math.floor(totalSec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateVideoUI() {
+      const pct = videoTotalSeconds > 0 ? (videoElapsed / videoTotalSeconds) * 100 : 0;
+      if (videoProgressFill) videoProgressFill.style.width = `${Math.min(100, pct)}%`;
+      if (videoTimeDisplay) {
+        videoTimeDisplay.textContent = `${formatTime(videoElapsed)} / ${formatTime(videoTotalSeconds)}`;
+      }
+      if (videoPlayIcon && videoPauseIcon) {
+        videoPlayIcon.classList.toggle('hidden', isVideoPlaying);
+        videoPauseIcon.classList.toggle('hidden', !isVideoPlaying);
+      }
+      if (videoPlayStateLabel) {
+        videoPlayStateLabel.textContent = isVideoPlaying ? 'Playing Offline Preview' : 'Paused · Offline Preview';
+      }
+    }
+
+    function stopVideoTimer() {
+      if (videoTimer) {
+        clearInterval(videoTimer);
+        videoTimer = null;
+      }
+    }
+
+    function toggleVideoPlayback(forceState) {
+      isVideoPlaying = typeof forceState === 'boolean' ? forceState : !isVideoPlaying;
+      stopVideoTimer();
+      if (isVideoPlaying) {
+        videoTimer = setInterval(() => {
+          videoElapsed += 1;
+          if (videoElapsed >= videoTotalSeconds) {
+            videoElapsed = 0;
+          }
+          updateVideoUI();
+        }, 1000);
+      }
+      updateVideoUI();
+    }
+
+    function openVideoModal(trigger) {
+      if (!videoModal) return;
+      const title = trigger.getAttribute('data-title') || '';
+      const category = trigger.getAttribute('data-category') || '';
+      const desc = trigger.getAttribute('data-desc') || '';
+      const file = trigger.getAttribute('data-file') || 'videos/reel.mp4';
+      const seconds = Number(trigger.getAttribute('data-seconds')) || 180;
+      const artDiv = trigger.querySelector('.reel-art, .video-art');
+
+      if (videoModalTitle) videoModalTitle.textContent = title;
+      if (videoModalCategory) videoModalCategory.textContent = category;
+      if (videoModalDesc) videoModalDesc.textContent = desc;
+      if (videoFileHint) {
+        videoFileHint.innerHTML = `Drop local file at: <span class="text-beige">${escapeHtml(file)}</span>`;
+      }
+      if (videoModalArt && artDiv) {
+        videoModalArt.style.background = artDiv.style.background;
+        videoModalArt.innerHTML = artDiv.innerHTML;
+      }
+
+      videoTotalSeconds = seconds;
+      videoElapsed = 0;
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      toggleVideoPlayback(true);
+    }
+
+    function closeVideoModal() {
+      if (!videoModal) return;
+      toggleVideoPlayback(false);
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+    }
+
+    if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+    if (videoModal) {
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeVideoModal();
+      });
+    }
+    if (videoPlayToggle) {
+      videoPlayToggle.addEventListener('click', () => toggleVideoPlayback());
+    }
+    if (videoMuteToggle) {
+      videoMuteToggle.addEventListener('click', () => {
+        isVideoMuted = !isVideoMuted;
+        if (videoVolIcon && videoMuteIcon) {
+          videoVolIcon.classList.toggle('hidden', isVideoMuted);
+          videoMuteIcon.classList.toggle('hidden', !isVideoMuted);
+        }
+      });
+    }
+    if (videoProgressTrack) {
+      videoProgressTrack.addEventListener('click', (e) => {
+        const rect = videoProgressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        videoElapsed = Math.floor(ratio * videoTotalSeconds);
+        updateVideoUI();
+      });
+    }
+
+    // ==================== 5-PHOTO AUTOMATIC SLIDESHOW (2000ms) ====================
+    const slideData = [
+      { num: '01 / 05', caption: 'Intimate Wedding Portraits' },
+      { num: '02 / 05', caption: 'Couple Golden Hour' },
+      { num: '03 / 05', caption: 'Candid Celebrations' },
+      { num: '04 / 05', caption: 'Editorial Fashion Portrait' },
+      { num: '05 / 05', caption: 'Moody Landscapes' },
+    ];
+
+    const slides = document.querySelectorAll('#heroSlideshow .slide-item');
+    const barButtons = document.querySelectorAll('#slideBars button');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideCaption = document.getElementById('slideCaption');
+    const slideshowContainer = document.getElementById('heroSlideshow');
+    const slideshowStatus = document.getElementById('slideshowStatus');
+
+    let currentSlide = 0;
+    let slideInterval = null;
+    const INTERVAL_MS = 2000;
+
+    function goToSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+
+      barButtons.forEach((btn, i) => {
+        const bar = btn.querySelector('span');
+        if (!bar) return;
+        if (i === index) {
+          bar.classList.remove('bg-beige/30');
+          bar.classList.add('bg-beige');
+        } else {
+          bar.classList.remove('bg-beige');
+          bar.classList.add('bg-beige/30');
+        }
+      });
+
+      if (slideCounter) slideCounter.textContent = slideData[index].num;
+      if (slideCaption) slideCaption.textContent = slideData[index].caption;
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function startSlideshow() {
+      stopSlideshow();
+      slideInterval = setInterval(nextSlide, INTERVAL_MS);
+      if (slideshowStatus) slideshowStatus.textContent = 'Auto · 2s';
+    }
+
+    function stopSlideshow() {
+      if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+      }
+    }
+
+    barButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const index = Number(btn.getAttribute('data-index'));
+        goToSlide(index);
+        startSlideshow();
+      });
+    });
+
+    if (slideshowContainer) {
+      slideshowContainer.addEventListener('mouseenter', () => {
+        stopSlideshow();
+        if (slideshowStatus) slideshowStatus.textContent = 'Paused';
+      });
+      slideshowContainer.addEventListener('mouseleave', () => {
+        startSlideshow();
+      });
+    }
+
+    goToSlide(0);
+    startSlideshow();
+
+    // ==================== ADMIN PANEL & LOCALSTORAGE / FIRESTORE PERSISTENCE ====================
+    const STORAGE_KEY = 'devu_photography_state_v1';
+    const PASSWORD_KEY = 'devu_photography_admin_pw_v1';
+
+    const CATEGORY_LABELS = {
+      portraits: 'Portraits',
+      'pre-wedding': 'Pre-wedding shoots',
+      model: 'Model shoot',
+      celebrity: 'Celebrity shoot',
+      events: 'Events',
+      commercial: 'Commercial',
+      food: 'Food',
+      nature: 'Nature',
+      sports: 'Sports',
+      'auto-expo': 'Auto Expo',
+    };
+
+    const GALLERY_GRADIENTS = {
+      portraits: 'radial-gradient(circle at 60% 28%, #6a1d32 0%, #3A0A16 55%, #19040A 100%)',
+      'pre-wedding': 'radial-gradient(circle at 35% 30%, #7a2c38 0%, #421220 55%, #1E070E 100%)',
+      model: 'radial-gradient(circle at 50% 25%, #691a30 0%, #360D19 55%, #1A050B 100%)',
+      celebrity: 'radial-gradient(circle at 50% 22%, #7d253b 0%, #3D0F1C 55%, #18040A 100%)',
+      events: 'radial-gradient(circle at 70% 35%, #5c162a 0%, #2B0A13 60%, #160409 100%)',
+      commercial: 'radial-gradient(circle at 45% 40%, #631c30 0%, #340C17 58%, #18040A 100%)',
+      food: 'radial-gradient(circle at 50% 45%, #752736 0%, #3B0E1A 56%, #1B050B 100%)',
+      nature: 'radial-gradient(circle at 50% 35%, #521829 0%, #2B0A13 58%, #140308 100%)',
+      sports: 'radial-gradient(circle at 65% 32%, #762036 0%, #380B17 56%, #160409 100%)',
+      'auto-expo': 'radial-gradient(circle at 42% 38%, #681c30 0%, #310A15 58%, #150308 100%)',
+    };
+
+    function getDefaultState() {
+      return {
+        gallery: [
+          { id: 'g1', title: 'Golden Hour Gaze', category: 'portraits', desc: 'Soft natural studio lighting framed in warm wine shadows.', image: '' },
+          { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', desc: 'An intimate sunset pre-wedding story captured in Bengaluru.', image: '' },
+          { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: '' },
+          { id: 'g4', title: 'Spotlight Icon', category: 'celebrity', desc: 'Magazine-grade portrait styling with dramatic key lighting.', image: '' },
+          { id: 'g5', title: 'Midnight Gala', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: '' },
+          { id: 'g6', title: 'Artisan Essence', category: 'commercial', desc: 'Precision product and brand storytelling crafted for luxury labels.', image: '' },
+          { id: 'g7', title: 'Culinary Craft', category: 'food', desc: 'Moody tabletop styling highlighting textures, aroma, and warmth.', image: '' },
+          { id: 'g8', title: 'Misty Horizons', category: 'nature', desc: 'Quiet landscapes bathed in twilight hues and organic stillness.', image: '' },
+          { id: 'g9', title: 'Quiet Grace', category: 'portraits', desc: 'Monochrome-inspired tonal portrait celebrating genuine emotion.', image: '' },
+          { id: 'g10', title: 'Final Sprint', category: 'sports', desc: 'Dynamic action framing capturing peak speed, grit, and stadium energy.', image: '' },
+          { id: 'g11', title: 'Chrome & Shadow', category: 'auto-expo', desc: 'Sculpted showroom reflections, aggressive lines, and precision automotive lighting.', image: '' },
+        ],
+        videos: [
+          { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Pre-Wedding Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
+          { id: 'v2', title: 'Commercial Brand Story', category: 'Commercial', duration: '01:58', file: 'videos/commercial-brand-story.mp4', thumb: '', desc: 'Crisp macro motion and moody studio lighting crafted for modern luxury labels.' },
+          { id: 'v3', title: 'Live Event Aftermovie', category: 'Events', duration: '02:34', file: 'videos/live-event-aftermovie.mp4', thumb: '', desc: 'High-energy stage cuts, crowd euphoria, and rhythmic sound design from a live gala.' },
+          { id: 'v4', title: 'Editorial Model Teaser', category: 'Fashion & Model', duration: '01:15', file: 'videos/editorial-model-teaser.mp4', thumb: '', desc: 'Slow-motion fashion choreography bathed in sculpted deep-wine studio contrast.' },
+          { id: 'v5', title: 'Culinary Motion Reel', category: 'Food Film', duration: '01:42', file: 'videos/culinary-motion-reel.mp4', thumb: '', desc: 'Sensory tabletop pours, warm steam, and artisan plating filmed at 120fps.' },
+          { id: 'v6', title: 'Destination Wedding Highlights', category: 'Wedding Highlights', duration: '05:08', file: 'videos/destination-wedding-highlights.mp4', thumb: '', desc: 'Three days of celebration, heartfelt speeches, and royal twilight ceremonies.' },
+        ],
+        drone: [
+          { id: 'd1', title: 'Heritage Estate Top-Down', location: 'Mysuru · Top-Down', alt: '95m', image: '', desc: "Symmetrical bird's-eye framing of heritage courtyards, lawns, and warm stone architecture." },
+          { id: 'd2', title: 'Twilight City Skyline', location: 'Bengaluru · Dusk', alt: '115m', image: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
+          { id: 'd3', title: 'Misty Coffee Trails', location: 'Coorg · Morning', alt: '108m', image: '', desc: 'Winding plantation paths emerging softly through morning mountain mist.' },
+          { id: 'd4', title: 'Destination Wedding Lawn', location: 'Udaipur · Evening', alt: '75m', image: '', desc: 'An overhead view of candlelit mandap arrangements surrounded by regal gardens.' },
+          { id: 'd5', title: 'Mountain Highway Curve', location: 'Chikmagalur · Ridge', alt: '120m', image: '', desc: 'Dramatic S-curve asphalt sweeping across deep ridges and twilight shadows.' },
+          { id: 'd6', title: 'Temple Courtyard Symmetry', location: 'Hampi · Heritage', alt: '88m', image: '', desc: 'Geometric precision showcasing carved gopurams and timeless sandstone geometry.' },
+        ],
+        settings: {
+          heroHeadline: 'Every|moment|has a story.',
+          heroSubtitle: 'We capture the little details, genuine emotions and unforgettable moments that make your story yours. Thoughtful photography, beautifully remembered.',
+          profileBio1: 'At Devu Photography, we believe the most unforgettable frames are never staged—they unfold quietly in the glance between two people, the warmth of golden-hour light, and the unscripted laughter that fills a room.',
+          profileBio2: 'Based in Bengaluru and traveling wherever stories lead us, we blend editorial artistry with documentary honesty across portraits, pre-weddings, cinematic films, and 4K aerial perspectives so every chapter you entrust to us feels deeply personal and built to last.',
+          profileSpecialties: 'Portraits, Pre-Weddings, Reel Making, Videography, Cinematography',
+          contactEmail: 'devuphotography07@gmail.com',
+          contactPhone: '+91 9591546214',
+          contactInstagram: '@devuphotography07',
+          services: [
+            { num: '01', title: 'Cinematography', desc: 'Film-style visual storytelling with dynamic framing, moody lighting, and expressive motion.' },
+            { num: '02', title: 'Model / Fashion', desc: 'Editorial-inspired imagery for models, brands, creators, and personal portfolios.' },
+            { num: '03', title: 'Commercials', desc: 'Polished visual campaigns crafted to showcase products, spaces, and brands with impact.' },
+            { num: '04', title: 'Events', desc: 'Thoughtful coverage of celebrations, milestones, and memorable gatherings.' },
+            { num: '05', title: 'Pre-wedding / Wedding', desc: 'Personal stories and heartfelt traditions, capturing every emotion from start to finish.' },
+            { num: '06', title: 'Custom Shoots', desc: "Have an idea in mind? Let's bring your creative concept to life." },
+          ],
+        },
+      };
+    }
+
+    function loadSiteState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = getDefaultState();
+          return {
+            gallery: Array.isArray(parsed.gallery) ? parsed.gallery : def.gallery,
+            videos: Array.isArray(parsed.videos) ? parsed.videos : def.videos,
+            drone: Array.isArray(parsed.drone) ? parsed.drone : def.drone,
+            settings: { ...def.settings, ...(parsed.settings || {}) },
+          };
+        }
+      } catch (e) {}
+      return getDefaultState();
+    }
+
+    function saveSiteState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+      } catch (e) {
+        showToast('Storage full — try smaller image files');
+      }
+
+      if (db && isCloudConnected) {
+        const cloudPayload = {
+          gallery: siteState.gallery,
+          videos: siteState.videos,
+          drone: siteState.drone,
+          settings: siteState.settings,
+          adminPassword: getAdminPassword(),
+          updatedAt: new Date().toISOString(),
+        };
+        db.collection('devu_portfolio')
+          .doc('site_data')
+          .set(cloudPayload)
+          .catch((err) => {
+            console.warn('Firestore save failed:', err);
+            showToast('Cloud sync failed — saved locally');
+          });
+      }
+    }
+
+    function getAdminPassword() {
+      return localStorage.getItem(PASSWORD_KEY) || 'devu2026';
+    }
+
+    function durationToSeconds(str) {
+      const parts = String(str || '03:00').split(':').map(Number);
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        return parts[0] * 60 + parts[1];
+      }
+      return 180;
+    }
+
+    function escapeHtml(text) {
+      const d = document.createElement('div');
+      d.textContent = text || '';
+      return d.innerHTML;
+    }
+
+    function readFileAsDataURL(fileInput) {
+      return new Promise((resolve) => {
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    let siteState = loadSiteState();
+    let activeGalleryFilter = 'all';
+
+    // Render Live Site Sections from siteState
+    function renderGallerySection() {
+      const grid = document.getElementById('portfolioGrid');
+      if (!grid) return;
+      grid.innerHTML = siteState.gallery.map((item) => {
+        const catLabel = CATEGORY_LABELS[item.category] || item.category;
+        const grad = GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits;
+        const isHidden = activeGalleryFilter !== 'all' && item.category !== activeGalleryFilter ? 'is-hidden' : '';
+        const mediaHtml = item.image
+          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+          : `<svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="76" stroke="#EAE0CE" stroke-width="1.1"/><circle cx="200" cy="200" r="46" stroke="#EAE0CE" stroke-width="0.7" stroke-dasharray="4 6"/></svg>`;
+        return `
+          <button
+            type="button"
+            class="portfolio-card group w-full text-left focus:outline-none ${isHidden}"
+            data-category="${escapeHtml(item.category)}"
+            data-title="${escapeHtml(item.title)}"
+            data-category-label="${escapeHtml(catLabel)}"
+            data-desc="${escapeHtml(item.desc)}"
+          >
+            <div class="card-art absolute inset-0" style="background: ${grad};">${mediaHtml}</div>
+            <div class="card-overlay absolute inset-0"></div>
+            <div class="absolute inset-x-0 bottom-0 p-5">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>
+              <h3 class="mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.portfolio-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(card));
+      });
+    }
+
+    function renderVideographySection() {
+      const grid = document.getElementById('videographyGrid');
+      if (!grid) return;
+      grid.innerHTML = siteState.videos.map((v) => {
+        const secs = durationToSeconds(v.duration);
+        const mediaHtml = v.thumb
+          ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+          : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="240" cy="135" r="64" stroke="#E8DCC8" stroke-width="1.1"/><circle cx="240" cy="135" r="38" stroke="#E8DCC8" stroke-width="0.7" stroke-dasharray="4 6"/></svg>`;
+        return `
+          <button
+            type="button"
+            class="video-trigger video-card group w-full text-left focus:outline-none"
+            data-title="${escapeHtml(v.title)}"
+            data-category="${escapeHtml(v.category)}"
+            data-duration="${escapeHtml(v.duration)}"
+            data-seconds="${secs}"
+            data-file="${escapeHtml(v.file || 'videos/reel.mp4')}"
+            data-desc="${escapeHtml(v.desc)}"
+          >
+            <div class="video-thumb">
+              <div class="video-art absolute inset-0" style="background: radial-gradient(circle at 60% 35%, #6e2336 0%, #3A0B18 58%, #160409 100%);">${mediaHtml}</div>
+              <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div>
+              <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(v.duration)}</span>
+              <span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100">
+                <svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+              </span>
+            </div>
+            <div class="mt-3.5">
+              <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p>
+              <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.video-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => openVideoModal(btn));
+      });
+    }
+
+    function renderDroneSection() {
+      const grid = document.getElementById('droneGrid');
+      if (!grid) return;
+      grid.innerHTML = siteState.drone.map((d) => {
+        const mediaHtml = d.image
+          ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+          : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect x="110" y="45" width="260" height="180" stroke="#E8DCC8" stroke-width="1.1"/><circle cx="240" cy="135" r="34" stroke="#E8DCC8" stroke-width="1"/></svg>`;
+        return `
+          <button
+            type="button"
+            class="drone-trigger drone-card group w-full text-left focus:outline-none"
+            data-title="${escapeHtml(d.title)}"
+            data-category-label="${escapeHtml(d.location)} · ${escapeHtml(d.alt)}"
+            data-desc="${escapeHtml(d.desc)}"
+          >
+            <div class="drone-art absolute inset-0 object-cover" style="background: radial-gradient(circle at 50% 50%, #6b1d33 0%, #3A0B18 60%, #170409 100%);">${mediaHtml}</div>
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+            <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-beige-light">${escapeHtml(d.alt)}</span>
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(d.location)}</p>
+              <h3 class="mt-0.5 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.drone-trigger').forEach((card) => {
+        card.addEventListener('click', () => {
+          if (!lightboxModal) return;
+          const artDiv = card.querySelector('.drone-art');
+          lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
+          lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
+          lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
+          lightboxTitle.textContent = card.getAttribute('data-title') || '';
+          lightboxDesc.textContent = card.getAttribute('data-desc') || '';
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+        });
+      });
+    }
+
+    function renderSiteSettings() {
+      const s = siteState.settings;
+      const heroHeadlineEl = document.getElementById('heroHeadlineText');
+      if (heroHeadlineEl) heroHeadlineEl.innerHTML = s.heroHeadline.split('|').map(escapeHtml).join('<br />');
+      const heroSubEl = document.getElementById('heroSubtitleText');
+      if (heroSubEl) heroSubEl.textContent = s.heroSubtitle;
+
+      const bio1El = document.getElementById('profileBio1Text');
+      if (bio1El) bio1El.textContent = s.profileBio1;
+      const bio2El = document.getElementById('profileBio2Text');
+      if (bio2El) bio2El.textContent = s.profileBio2;
+
+      const specEl = document.getElementById('profileSpecialtiesList');
+      if (specEl) {
+        const items = s.profileSpecialties.split(',').map((x) => x.trim()).filter(Boolean);
+        specEl.innerHTML = items.map((x) => `<span>${escapeHtml(x)}</span>`).join('<span class="text-beige/35">&middot;</span>');
+      }
+
+      const servicesGrid = document.getElementById('servicesGrid');
+      const inquiryServiceSelect = document.getElementById('inquiryService');
+      if (servicesGrid && Array.isArray(s.services)) {
+        servicesGrid.innerHTML = s.services.map((srv, idx) => {
+          const borders = [
+            'border-b sm:border-r',
+            'border-b lg:border-r',
+            'border-b sm:border-r lg:border-r-0',
+            'border-b lg:border-b-0 lg:border-r',
+            'border-b sm:border-b-0 sm:border-r',
+            '',
+          ][idx] || 'border-b';
+          return `
+            <div class="service-cell ${borders} p-8 sm:p-10 lg:p-12">
+              <span class="text-[11px] font-normal tracking-[0.26em] text-beige-muted">${escapeHtml(srv.num)}</span>
+              <h3 class="mt-4 font-serif text-2xl font-normal text-beige-light sm:text-[26px]">${escapeHtml(srv.title)}</h3>
+              <p class="mt-3 text-sm font-light leading-relaxed text-beige-muted">${escapeHtml(srv.desc)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+      if (inquiryServiceSelect && Array.isArray(s.services)) {
+        inquiryServiceSelect.innerHTML = s.services
+          .map((srv) => `<option value="${escapeHtml(srv.title)}">${escapeHtml(srv.title)}</option>`)
+          .join('');
+      }
+
+      // Contact Details
+      const emailLink = document.getElementById('contactEmailLink');
+      const emailText = document.getElementById('contactEmailText');
+      const emailCopy = document.getElementById('contactEmailCopyBtn');
+      if (emailText) emailText.textContent = s.contactEmail;
+      if (emailLink) emailLink.href = `mailto:${s.contactEmail}?subject=Photography%20%2F%20Videography%20Inquiry%20-%20Devu%20Photography`;
+      if (emailCopy) emailCopy.setAttribute('data-copy', s.contactEmail);
+
+      const phoneText = document.getElementById('contactPhoneText');
+      const phoneCopy = document.getElementById('contactPhoneCopyBtn');
+      if (phoneText) phoneText.textContent = s.contactPhone;
+      if (phoneCopy) phoneCopy.setAttribute('data-copy', s.contactPhone);
+
+      const igHandle = s.contactInstagram.startsWith('@') ? s.contactInstagram : `@${s.contactInstagram}`;
+      const igUser = igHandle.replace(/^@/, '');
+      const igLink = document.getElementById('contactInstagramLink');
+      const igText = document.getElementById('contactInstagramText');
+      const igCopy = document.getElementById('contactInstagramCopyBtn');
+      if (igText) igText.textContent = igHandle;
+      if (igLink) igLink.href = `https://instagram.com/${igUser}`;
+      if (igCopy) igCopy.setAttribute('data-copy', igHandle);
+    }
+
+    function renderAllLiveContent() {
+      renderGallerySection();
+      renderVideographySection();
+      renderDroneSection();
+      renderSiteSettings();
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeGalleryFilter = btn.getAttribute('data-filter') || 'all';
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallerySection();
+      });
+    });
+
+    // Apply saved state on load
+    renderAllLiveContent();
+    updateSyncStatusBadge(isCloudConnected);
+
+    // Attach real-time Firestore listener when configured
+    if (db && isCloudConnected) {
+      db.collection('devu_portfolio')
+        .doc('site_data')
+        .onSnapshot(
+          (docSnap) => {
+            if (docSnap.exists) {
+              const cloudData = docSnap.data() || {};
+              const def = getDefaultState();
+              siteState = {
+                gallery: Array.isArray(cloudData.gallery) ? cloudData.gallery : def.gallery,
+                videos: Array.isArray(cloudData.videos) ? cloudData.videos : def.videos,
+                drone: Array.isArray(cloudData.drone) ? cloudData.drone : def.drone,
+                settings: { ...def.settings, ...(cloudData.settings || {}) },
+              };
+              if (typeof cloudData.adminPassword === 'string' && cloudData.adminPassword.length >= 4) {
+                try {
+                  localStorage.setItem(PASSWORD_KEY, cloudData.adminPassword);
+                } catch (e) {}
+              }
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+              } catch (e) {}
+              renderAllLiveContent();
+              if (isAdminUnlocked) {
+                renderAdminGalleryList();
+                renderAdminVideoList();
+                renderAdminDroneList();
+                populateAdminSettingsForm();
+              }
+            } else {
+              saveSiteState();
+            }
+            updateSyncStatusBadge(true);
+          },
+          (err) => {
+            console.warn('Firestore listener error:', err);
+            updateSyncStatusBadge(false);
+          }
+        );
+    }
+
+    // ==================== ADMIN MODAL CONTROLS ====================
+    const adminModal = document.getElementById('adminModal');
+    const adminModalClose = document.getElementById('adminModalClose');
+    const adminLockBtn = document.getElementById('adminLockBtn');
+    const adminLoginView = document.getElementById('adminLoginView');
+    const adminDashboardView = document.getElementById('adminDashboardView');
+    const adminLoginForm = document.getElementById('adminLoginForm');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const adminLoginError = document.getElementById('adminLoginError');
+
+    let isAdminUnlocked = false;
+
+    function openAdminModal() {
+      if (!adminModal) return;
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (isAdminUnlocked) {
+        showAdminDashboard();
+      } else {
+        showAdminLogin();
+      }
+    }
+
+    function closeAdminModal() {
+      if (!adminModal) return;
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    }
+
+    function showAdminLogin() {
+      adminLoginView.classList.remove('hidden');
+      adminDashboardView.classList.add('hidden');
+      adminDashboardView.classList.remove('flex');
+      adminLockBtn.classList.add('hidden');
+      adminLoginError.classList.add('hidden');
+      adminPasswordInput.value = '';
+      setTimeout(() => adminPasswordInput.focus(), 80);
+    }
+
+    function showAdminDashboard() {
+      adminLoginView.classList.add('hidden');
+      adminDashboardView.classList.remove('hidden');
+      adminDashboardView.classList.add('flex');
+      adminLockBtn.classList.remove('hidden');
+      renderAdminGalleryList();
+      renderAdminVideoList();
+      renderAdminDroneList();
+      populateAdminSettingsForm();
+    }
+
+    document.querySelectorAll('[data-open-admin="true"]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openAdminModal();
+      });
+    });
+
+    if (adminModalClose) adminModalClose.addEventListener('click', closeAdminModal);
+    if (adminModal) {
+      adminModal.addEventListener('click', (e) => {
+        if (e.target === adminModal) closeAdminModal();
+      });
+    }
+    if (adminLockBtn) {
+      adminLockBtn.addEventListener('click', () => {
+        isAdminUnlocked = false;
+        showAdminLogin();
+        showToast('Admin dashboard locked');
+      });
+    }
+
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (adminPasswordInput.value === getAdminPassword()) {
+          isAdminUnlocked = true;
+          adminLoginError.classList.add('hidden');
+          showAdminDashboard();
+          showToast('Welcome to Studio Admin');
+        } else {
+          adminLoginError.classList.remove('hidden');
+        }
+      });
+    }
+
+    // Tab switching
+    const adminTabBtns = document.querySelectorAll('.admin-tab-btn');
+    const adminTabPanels = document.querySelectorAll('.admin-tab-panel');
+    adminTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-admin-tab');
+        adminTabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        adminTabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `adminTab-${target}`);
+        });
+      });
+    });
+
+    // ---- ADMIN GALLERY CRUD ----
+    const adminGalleryForm = document.getElementById('adminGalleryForm');
+    const galleryNewToggleBtn = document.getElementById('galleryNewToggleBtn');
+    const adminGalleryCancelBtn = document.getElementById('adminGalleryCancelBtn');
+    const adminGallerySearch = document.getElementById('adminGallerySearch');
+    const adminGalleryFilter = document.getElementById('adminGalleryFilter');
+
+    function resetGalleryForm() {
+      adminGalleryForm.reset();
+      document.getElementById('galleryItemId').value = '';
+      document.getElementById('adminGalleryFormTitle').textContent = 'Add New Photo';
+    }
+
+    galleryNewToggleBtn.addEventListener('click', () => {
+      resetGalleryForm();
+      adminGalleryForm.classList.toggle('hidden');
+    });
+    adminGalleryCancelBtn.addEventListener('click', () => {
+      adminGalleryForm.classList.add('hidden');
+      resetGalleryForm();
+    });
+
+    function renderAdminGalleryList() {
+      const container = document.getElementById('adminGalleryList');
+      const query = (adminGallerySearch.value || '').toLowerCase().trim();
+      const catFilter = adminGalleryFilter.value;
+      const filtered = siteState.gallery.filter((item) => {
+        const matchCat = catFilter === 'all' || item.category === catFilter;
+        const matchText = !query || item.title.toLowerCase().includes(query) || (item.desc || '').toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+      if (!filtered.length) {
+        container.innerHTML = `<p class="col-span-full rounded-xl border border-beige/15 p-6 text-center text-xs text-beige-muted">No matching photos found.</p>`;
+        return;
+      }
+      container.innerHTML = filtered.map((item) => `
+        <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
+          <div class="relative h-32 w-full bg-[#1c050c]" style="background: ${GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits};">
+            ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}
+            <span class="absolute left-2.5 top-2.5 rounded-full bg-[#1c050c]/80 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-beige">${escapeHtml(CATEGORY_LABELS[item.category] || item.category)}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-3.5">
+            <h5 class="font-serif text-lg text-beige-light">${escapeHtml(item.title)}</h5>
+            <p class="mt-1 line-clamp-2 flex-1 text-xs font-light text-beige-muted">${escapeHtml(item.desc || 'No description')}</p>
+            <div class="mt-3 flex items-center gap-2">
+              <button type="button" data-edit-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase tracking-[0.18em] text-beige hover:bg-beige hover:text-[#23070e]">Edit</button>
+              <button type="button" data-del-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase tracking-[0.18em] text-rose-200 hover:bg-rose-400/20">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-gallery]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = siteState.gallery.find((x) => x.id === btn.getAttribute('data-edit-gallery'));
+          if (!item) return;
+          document.getElementById('galleryItemId').value = item.id;
+          document.getElementById('galleryTitleInput').value = item.title;
+          document.getElementById('galleryCategoryInput').value = item.category;
+          document.getElementById('galleryImageInput').value = item.image || '';
+          document.getElementById('galleryDescInput').value = item.desc || '';
+          document.getElementById('adminGalleryFormTitle').textContent = 'Edit Photo';
+          adminGalleryForm.classList.remove('hidden');
+          adminGalleryForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      container.querySelectorAll('[data-del-gallery]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-gallery');
+          siteState.gallery = siteState.gallery.filter((x) => x.id !== id);
+          saveSiteState();
+          renderGallerySection();
+          renderAdminGalleryList();
+          showToast('Photo removed from gallery');
+        });
+      });
+    }
+
+    adminGallerySearch.addEventListener('input', renderAdminGalleryList);
+    adminGalleryFilter.addEventListener('change', renderAdminGalleryList);
+
+    adminGalleryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('galleryItemId').value;
+      const uploaded = await readFileAsDataURL(document.getElementById('galleryFileInput'));
+      const imageVal = uploaded || document.getElementById('galleryImageInput').value.trim();
+      const payload = {
+        id: id || `g_${Date.now()}`,
+        title: document.getElementById('galleryTitleInput').value.trim(),
+        category: document.getElementById('galleryCategoryInput').value,
+        image: imageVal,
+        desc: document.getElementById('galleryDescInput').value.trim(),
+      };
+      if (id) {
+        const idx = siteState.gallery.findIndex((x) => x.id === id);
+        if (idx !== -1) siteState.gallery[idx] = payload;
+        showToast('Photo updated');
+      } else {
+        siteState.gallery.unshift(payload);
+        showToast('New photo added to gallery');
+      }
+      saveSiteState();
+      renderGallerySection();
+      renderAdminGalleryList();
+      adminGalleryForm.classList.add('hidden');
+      resetGalleryForm();
+    });
+
+    // ---- ADMIN VIDEOGRAPHY CRUD ----
+    const adminVideoForm = document.getElementById('adminVideoForm');
+    document.getElementById('videoNewToggleBtn').addEventListener('click', () => {
+      adminVideoForm.reset();
+      document.getElementById('videoItemId').value = '';
+      document.getElementById('adminVideoFormTitle').textContent = 'Add New Video';
+      adminVideoForm.classList.toggle('hidden');
+    });
+    document.getElementById('adminVideoCancelBtn').addEventListener('click', () => {
+      adminVideoForm.classList.add('hidden');
+    });
+
+    function renderAdminVideoList() {
+      const container = document.getElementById('adminVideoList');
+      container.innerHTML = siteState.videos.map((v) => `
+        <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
+          <div class="relative h-28 w-full bg-[#1c050c]">
+            ${v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}
+            <span class="absolute right-2.5 top-2.5 rounded-full bg-[#1c050c]/85 px-2 py-0.5 text-[9px] text-beige">${escapeHtml(v.duration)}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-3.5">
+            <p class="text-[9px] uppercase tracking-[0.2em] text-beige-muted">${escapeHtml(v.category)}</p>
+            <h5 class="mt-0.5 font-serif text-lg text-beige-light">${escapeHtml(v.title)}</h5>
+            <div class="mt-3 flex items-center gap-2">
+              <button type="button" data-edit-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase tracking-[0.18em] text-beige hover:bg-beige hover:text-[#23070e]">Edit</button>
+              <button type="button" data-del-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase tracking-[0.18em] text-rose-200 hover:bg-rose-400/20">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-video]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = siteState.videos.find((x) => x.id === btn.getAttribute('data-edit-video'));
+          if (!v) return;
+          document.getElementById('videoItemId').value = v.id;
+          document.getElementById('videoTitleInput').value = v.title;
+          document.getElementById('videoDurationInput').value = v.duration;
+          document.getElementById('videoCategoryInput').value = v.category;
+          document.getElementById('videoFilePathInput').value = v.file || '';
+          document.getElementById('videoThumbUrlInput').value = v.thumb || '';
+          document.getElementById('videoDescInput').value = v.desc || '';
+          document.getElementById('adminVideoFormTitle').textContent = 'Edit Video';
+          adminVideoForm.classList.remove('hidden');
+        });
+      });
+      container.querySelectorAll('[data-del-video]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-video');
+          siteState.videos = siteState.videos.filter((x) => x.id !== id);
+          saveSiteState();
+          renderVideographySection();
+          renderAdminVideoList();
+          showToast('Video removed');
+        });
+      });
+    }
+
+    adminVideoForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('videoItemId').value;
+      const uploadedThumb = await readFileAsDataURL(document.getElementById('videoThumbFileInput'));
+      const payload = {
+        id: id || `v_${Date.now()}`,
+        title: document.getElementById('videoTitleInput').value.trim(),
+        duration: document.getElementById('videoDurationInput').value.trim(),
+        category: document.getElementById('videoCategoryInput').value.trim(),
+        file: document.getElementById('videoFilePathInput').value.trim() || 'videos/reel.mp4',
+        thumb: uploadedThumb || document.getElementById('videoThumbUrlInput').value.trim(),
+        desc: document.getElementById('videoDescInput').value.trim(),
+      };
+      if (id) {
+        const idx = siteState.videos.findIndex((x) => x.id === id);
+        if (idx !== -1) siteState.videos[idx] = payload;
+        showToast('Video updated');
+      } else {
+        siteState.videos.unshift(payload);
+        showToast('New video added');
+      }
+      saveSiteState();
+      renderVideographySection();
+      renderAdminVideoList();
+      adminVideoForm.classList.add('hidden');
+      adminVideoForm.reset();
+    });
+
+    // ---- ADMIN DRONE CRUD ----
+    const adminDroneForm = document.getElementById('adminDroneForm');
+    document.getElementById('droneNewToggleBtn').addEventListener('click', () => {
+      adminDroneForm.reset();
+      document.getElementById('droneItemId').value = '';
+      document.getElementById('adminDroneFormTitle').textContent = 'Add New Drone Shot';
+      adminDroneForm.classList.toggle('hidden');
+    });
+    document.getElementById('adminDroneCancelBtn').addEventListener('click', () => {
+      adminDroneForm.classList.add('hidden');
+    });
+
+    function renderAdminDroneList() {
+      const container = document.getElementById('adminDroneList');
+      container.innerHTML = siteState.drone.map((d) => `
+        <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
+          <div class="relative h-28 w-full bg-[#1c050c]">
+            ${d.image ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}
+            <span class="absolute right-2.5 top-2.5 rounded-full bg-[#1c050c]/85 px-2 py-0.5 text-[9px] text-beige">${escapeHtml(d.alt)}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-3.5">
+            <p class="text-[9px] uppercase tracking-[0.2em] text-beige-muted">${escapeHtml(d.location)}</p>
+            <h5 class="mt-0.5 font-serif text-lg text-beige-light">${escapeHtml(d.title)}</h5>
+            <div class="mt-3 flex items-center gap-2">
+              <button type="button" data-edit-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase tracking-[0.18em] text-beige hover:bg-beige hover:text-[#23070e]">Edit</button>
+              <button type="button" data-del-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase tracking-[0.18em] text-rose-200 hover:bg-rose-400/20">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-drone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = siteState.drone.find((x) => x.id === btn.getAttribute('data-edit-drone'));
+          if (!d) return;
+          document.getElementById('droneItemId').value = d.id;
+          document.getElementById('droneTitleInput').value = d.title;
+          document.getElementById('droneLocationInput').value = d.location;
+          document.getElementById('droneAltInput').value = d.alt;
+          document.getElementById('droneImageInput').value = d.image || '';
+          document.getElementById('droneDescInput').value = d.desc || '';
+          document.getElementById('adminDroneFormTitle').textContent = 'Edit Drone Shot';
+          adminDroneForm.classList.remove('hidden');
+        });
+      });
+      container.querySelectorAll('[data-del-drone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-drone');
+          siteState.drone = siteState.drone.filter((x) => x.id !== id);
+          saveSiteState();
+          renderDroneSection();
+          renderAdminDroneList();
+          showToast('Drone shot removed');
+        });
+      });
+    }
+
+    adminDroneForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('droneItemId').value;
+      const uploaded = await readFileAsDataURL(document.getElementById('droneFileInput'));
+      const payload = {
+        id: id || `d_${Date.now()}`,
+        title: document.getElementById('droneTitleInput').value.trim(),
+        location: document.getElementById('droneLocationInput').value.trim(),
+        alt: document.getElementById('droneAltInput').value.trim(),
+        image: uploaded || document.getElementById('droneImageInput').value.trim(),
+        desc: document.getElementById('droneDescInput').value.trim(),
+      };
+      if (id) {
+        const idx = siteState.drone.findIndex((x) => x.id === id);
+        if (idx !== -1) siteState.drone[idx] = payload;
+        showToast('Drone shot updated');
+      } else {
+        siteState.drone.unshift(payload);
+        showToast('New drone shot added');
+      }
+      saveSiteState();
+      renderDroneSection();
+      renderAdminDroneList();
+      adminDroneForm.classList.add('hidden');
+      adminDroneForm.reset();
+    });
+
+    // ---- ADMIN SITE CONTENT & SETTINGS ----
+    function populateAdminSettingsForm() {
+      const s = siteState.settings;
+      document.getElementById('settingHeroHeadline').value = s.heroHeadline;
+      document.getElementById('settingHeroSubtitle').value = s.heroSubtitle;
+      document.getElementById('settingProfileBio1').value = s.profileBio1;
+      document.getElementById('settingProfileBio2').value = s.profileBio2;
+      document.getElementById('settingProfileSpecialties').value = s.profileSpecialties;
+      document.getElementById('settingContactEmail').value = s.contactEmail;
+      document.getElementById('settingContactPhone').value = s.contactPhone;
+      document.getElementById('settingContactInstagram').value = s.contactInstagram;
+
+      const servicesEditor = document.getElementById('adminServicesEditor');
+      servicesEditor.innerHTML = s.services.map((srv, idx) => `
+        <div class="rounded-lg border border-beige/15 bg-[#23070e]/60 p-3.5">
+          <span class="text-[10px] tracking-[0.2em] text-[#d4b98c]">Service ${escapeHtml(srv.num)}</span>
+          <input type="text" data-srv-title="${idx}" value="${escapeHtml(srv.title)}" class="contact-input mt-1.5 w-full rounded-lg px-3 py-2 text-sm" />
+          <textarea rows="2" data-srv-desc="${idx}" class="contact-input mt-2 w-full rounded-lg px-3 py-2 text-xs">${escapeHtml(srv.desc)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = siteState.settings;
+      s.heroHeadline = document.getElementById('settingHeroHeadline').value.trim() || s.heroHeadline;
+      s.heroSubtitle = document.getElementById('settingHeroSubtitle').value.trim();
+      s.profileBio1 = document.getElementById('settingProfileBio1').value.trim();
+      s.profileBio2 = document.getElementById('settingProfileBio2').value.trim();
+      s.profileSpecialties = document.getElementById('settingProfileSpecialties').value.trim();
+      s.contactEmail = document.getElementById('settingContactEmail').value.trim();
+      s.contactPhone = document.getElementById('settingContactPhone').value.trim();
+      s.contactInstagram = document.getElementById('settingContactInstagram').value.trim();
+
+      s.services = s.services.map((srv, idx) => {
+        const t = document.querySelector(`[data-srv-title="${idx}"]`);
+        const d = document.querySelector(`[data-srv-desc="${idx}"]`);
+        return {
+          ...srv,
+          title: t ? t.value.trim() : srv.title,
+          desc: d ? d.value.trim() : srv.desc,
+        };
+      });
+
+      saveSiteState();
+      renderSiteSettings();
+      showToast('Site content saved & updated');
+    });
+
+    // Change Password
+    document.getElementById('adminPasswordChangeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pw1 = document.getElementById('newAdminPassword').value;
+      const pw2 = document.getElementById('confirmAdminPassword').value;
+      if (pw1 !== pw2) {
+        showToast('Passwords do not match');
+        return;
+      }
+      localStorage.setItem(PASSWORD_KEY, pw1);
+      saveSiteState();
+      document.getElementById('newAdminPassword').value = '';
+      document.getElementById('confirmAdminPassword').value = '';
+      showToast('Admin password updated');
+    });
+
+    // Reset to Defaults (inline confirmation)
+    const resetDefaultActions = document.getElementById('resetDefaultActions');
+    function bindResetButton() {
+      const btn = document.getElementById('resetDefaultsBtn');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        resetDefaultActions.innerHTML = `
+          <button id="confirmResetYes" type="button" class="rounded-full bg-rose-500 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-rose-400">Confirm Reset</button>
+          <button id="confirmResetNo" type="button" class="rounded-full border border-beige/30 px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-beige hover:bg-beige/10">Cancel</button>
+        `;
+        document.getElementById('confirmResetYes').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(PASSWORD_KEY);
+          siteState = getDefaultState();
+          if (db && isCloudConnected) {
+            saveSiteState();
+          }
+          renderAllLiveContent();
+          renderAdminGalleryList();
+          renderAdminVideoList();
+          renderAdminDroneList();
+          populateAdminSettingsForm();
+          resetDefaultActions.innerHTML = `<button id="resetDefaultsBtn" type="button" class="rounded-full border border-rose-300/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-rose-200 transition hover:bg-rose-400/20">Reset to Defaults</button>`;
+          bindResetButton();
+          showToast('Restored all default content');
+        });
+        document.getElementById('confirmResetNo').addEventListener('click', () => {
+          resetDefaultActions.innerHTML = `<button id="resetDefaultsBtn" type="button" class="rounded-full border border-rose-300/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-rose-200 transition hover:bg-rose-400/20">Reset to Defaults</button>`;
+          bindResetButton();
+        });
+      });
+    }
+    bindResetButton();
+
+    // Allow Escape key to close Admin Modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && adminModal && !adminModal.classList.contains('hidden')) {
+        closeAdminModal();
+      }
+    });
+  </script>
+</body>
+</html>
