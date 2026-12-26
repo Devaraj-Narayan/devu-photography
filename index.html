@@ -993,7 +993,7 @@
               <div class="flex items-center justify-between"><h4 id="adminGalleryFormTitle" class="font-serif text-lg text-beige-light">Add New Photo</h4><button type="button" id="adminGalleryCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button></div>
               <input type="hidden" id="galleryItemId" />
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title</label><input id="galleryTitleInput" type="text" required placeholder="Golden Hour Gaze" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
+                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title (Optional)</label><input id="galleryTitleInput" type="text" placeholder="Optional title..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
                 <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Category</label><select id="galleryCategoryInput" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"><option value="portraits">Portraits</option><option value="pre-wedding">Pre-wedding shoots</option><option value="model">Model shoot</option><option value="celebrity">Celebrity shoot</option><option value="events">Events</option><option value="commercial">Commercial</option><option value="food">Food</option><option value="nature">Nature</option><option value="sports">Sports</option><option value="auto-expo">Auto Expo</option></select></div>
               </div>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1019,7 +1019,7 @@
               <div class="flex items-center justify-between"><h4 id="adminVideoFormTitle" class="font-serif text-lg text-beige-light">Add New Video</h4><button type="button" id="adminVideoCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button></div>
               <input type="hidden" id="videoItemId" />
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div class="sm:col-span-2"><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title</label><input id="videoTitleInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
+                <div class="sm:col-span-2"><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title (Optional)</label><input id="videoTitleInput" type="text" placeholder="Optional title..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
                 <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Duration</label><input id="videoDurationInput" type="text" required placeholder="03:20" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
               </div>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1045,7 +1045,7 @@
               <div class="flex items-center justify-between"><h4 id="adminDroneFormTitle" class="font-serif text-lg text-beige-light">Add New Drone Shot</h4><button type="button" id="adminDroneCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button></div>
               <input type="hidden" id="droneItemId" />
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title</label><input id="droneTitleInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
+                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title (Optional)</label><input id="droneTitleInput" type="text" placeholder="Optional title..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
                 <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Location / Tag</label><input id="droneLocationInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
                 <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Altitude Badge</label><input id="droneAltInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
               </div>
@@ -1565,26 +1565,27 @@
         const catLabel = CATEGORY_LABELS[item.category] || item.category;
         const grad = GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits;
         const isHidden = activeGalleryFilter !== 'all' && item.category !== activeGalleryFilter ? 'is-hidden' : '';
+        const titleHtml = item.title ? `<h3 class="mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3>` : '';
 
         if (item.image) {
           return `
-            <button type="button" class="portfolio-card has-photo group w-full text-left focus:outline-none ${isHidden}" data-category="${escapeHtml(item.category)}" data-title="${escapeHtml(item.title)}" data-category-label="${escapeHtml(catLabel)}" data-desc="${escapeHtml(item.desc)}">
+            <button type="button" class="portfolio-card has-photo group w-full text-left focus:outline-none ${isHidden}" data-category="${escapeHtml(item.category)}" data-title="${escapeHtml(item.title || '')}" data-category-label="${escapeHtml(catLabel)}" data-desc="${escapeHtml(item.desc || '')}">
               <div class="card-art w-full" style="background: ${grad};">
-                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="block w-full h-auto" onerror="this.style.display='none';" />
+                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || catLabel)}" class="block w-full h-auto" onerror="this.style.display='none';" />
               </div>
               <div class="card-overlay absolute inset-0 pointer-events-none"></div>
-              <div class="absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span><h3 class="mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3></div>
+              <div class="absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
             </button>`;
         }
 
         const sizeClass = MASONRY_PATTERN[idx % MASONRY_PATTERN.length];
         return `
-          <button type="button" class="portfolio-card ${sizeClass} group w-full text-left focus:outline-none ${isHidden}" data-category="${escapeHtml(item.category)}" data-title="${escapeHtml(item.title)}" data-category-label="${escapeHtml(catLabel)}" data-desc="${escapeHtml(item.desc)}">
+          <button type="button" class="portfolio-card ${sizeClass} group w-full text-left focus:outline-none ${isHidden}" data-category="${escapeHtml(item.category)}" data-title="${escapeHtml(item.title || '')}" data-category-label="${escapeHtml(catLabel)}" data-desc="${escapeHtml(item.desc || '')}">
             <div class="card-art absolute inset-0" style="background: ${grad};">
               <svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="76" stroke="#EAE0CE" stroke-width="1.1"/><circle cx="200" cy="200" r="46" stroke="#EAE0CE" stroke-width="0.7" stroke-dasharray="4 6"/></svg>
             </div>
             <div class="card-overlay absolute inset-0"></div>
-            <div class="absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span><h3 class="mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3></div>
+            <div class="absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
           </button>`;
       }).join('');
       grid.querySelectorAll('.portfolio-card').forEach((card) => card.addEventListener('click', () => openLightbox(card)));
@@ -1594,11 +1595,12 @@
       const grid = document.getElementById('videographyGrid');
       if (!grid) return;
       grid.innerHTML = siteState.videos.map((v) => {
-        const mediaHtml = v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="240" cy="135" r="64" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+        const mediaHtml = v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title || v.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="240" cy="135" r="64" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+        const titleHtml = v.title ? `<h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3>` : '';
         return `
-          <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(v.title)}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc)}">
+          <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(v.title || '')}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc || '')}">
             <div class="video-thumb"><div class="video-art absolute inset-0" style="background: radial-gradient(circle at 60% 35%, #6e2336 0%, #3A0B18 58%, #160409 100%);">${mediaHtml}</div><div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div><span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(v.duration)}</span><span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100"><svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg></span></div>
-            <div class="mt-3.5"><p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p><h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3></div>
+            <div class="mt-3.5"><p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p>${titleHtml}</div>
           </button>`;
       }).join('');
       grid.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
@@ -1608,13 +1610,14 @@
       const grid = document.getElementById('droneGrid');
       if (!grid) return;
       grid.innerHTML = siteState.drone.map((d) => {
-        const mediaHtml = d.image ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="45" width="260" height="180" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+        const mediaHtml = d.image ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title || d.location)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="45" width="260" height="180" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+        const titleHtml = d.title ? `<h3 class="mt-0.5 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3>` : '';
         return `
-          <button type="button" class="drone-trigger drone-card group w-full text-left focus:outline-none" data-title="${escapeHtml(d.title)}" data-category-label="${escapeHtml(d.location)} · ${escapeHtml(d.alt)}" data-desc="${escapeHtml(d.desc)}">
+          <button type="button" class="drone-trigger drone-card group w-full text-left focus:outline-none" data-title="${escapeHtml(d.title || '')}" data-category-label="${escapeHtml(d.location)} · ${escapeHtml(d.alt)}" data-desc="${escapeHtml(d.desc || '')}">
             <div class="drone-art absolute inset-0 object-cover" style="background: radial-gradient(circle at 50% 50%, #6b1d33 0%, #3A0B18 60%, #170409 100%);">${mediaHtml}</div>
             <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
             <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-beige-light">${escapeHtml(d.alt)}</span>
-            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(d.location)}</p><h3 class="mt-0.5 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3></div>
+            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(d.location)}</p>${titleHtml}</div>
           </button>`;
       }).join('');
       grid.querySelectorAll('.drone-trigger').forEach((card) => {
@@ -1747,16 +1750,16 @@
       const container = document.getElementById('adminGalleryList');
       const query = (document.getElementById('adminGallerySearch').value || '').toLowerCase().trim();
       const catFilter = document.getElementById('adminGalleryFilter').value;
-      const filtered = siteState.gallery.filter((item) => (catFilter === 'all' || item.category === catFilter) && (!query || item.title.toLowerCase().includes(query)));
+      const filtered = siteState.gallery.filter((item) => (catFilter === 'all' || item.category === catFilter) && (!query || (item.title || '').toLowerCase().includes(query)));
       container.innerHTML = filtered.map((item) => `
         <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
           <div class="relative h-32 w-full bg-[#1c050c]" style="background: ${GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits};">${item.image ? `<img src="${escapeHtml(item.image)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}</div>
-          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(item.title)}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
+          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(item.title || CATEGORY_LABELS[item.category] || 'Untitled')}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
         </div>`).join('');
       container.querySelectorAll('[data-edit-gallery]').forEach((btn) => btn.addEventListener('click', () => {
         const item = siteState.gallery.find((x) => x.id === btn.getAttribute('data-edit-gallery'));
         if (!item) return;
-        document.getElementById('galleryItemId').value = item.id; document.getElementById('galleryTitleInput').value = item.title;
+        document.getElementById('galleryItemId').value = item.id; document.getElementById('galleryTitleInput').value = item.title || '';
         document.getElementById('galleryCategoryInput').value = item.category; document.getElementById('galleryImageInput').value = item.image || '';
         document.getElementById('galleryDescInput').value = item.desc || ''; adminGalleryForm.classList.remove('hidden');
       }));
@@ -1784,12 +1787,12 @@
       container.innerHTML = siteState.videos.map((v) => `
         <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
           <div class="relative h-28 w-full bg-[#1c050c]">${v.thumb ? `<img src="${escapeHtml(v.thumb)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}</div>
-          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(v.title)}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
+          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(v.title || v.category || 'Untitled')}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
         </div>`).join('');
       container.querySelectorAll('[data-edit-video]').forEach((btn) => btn.addEventListener('click', () => {
         const v = siteState.videos.find((x) => x.id === btn.getAttribute('data-edit-video'));
         if (!v) return;
-        document.getElementById('videoItemId').value = v.id; document.getElementById('videoTitleInput').value = v.title;
+        document.getElementById('videoItemId').value = v.id; document.getElementById('videoTitleInput').value = v.title || '';
         document.getElementById('videoDurationInput').value = v.duration; document.getElementById('videoCategoryInput').value = v.category;
         document.getElementById('videoFilePathInput').value = v.file || ''; document.getElementById('videoThumbUrlInput').value = v.thumb || '';
         document.getElementById('videoDescInput').value = v.desc || ''; adminVideoForm.classList.remove('hidden');
@@ -1816,12 +1819,12 @@
       container.innerHTML = siteState.drone.map((d) => `
         <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
           <div class="relative h-28 w-full bg-[#1c050c]">${d.image ? `<img src="${escapeHtml(d.image)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}</div>
-          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(d.title)}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
+          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(d.title || d.location || 'Untitled')}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
         </div>`).join('');
       container.querySelectorAll('[data-edit-drone]').forEach((btn) => btn.addEventListener('click', () => {
         const d = siteState.drone.find((x) => x.id === btn.getAttribute('data-edit-drone'));
         if (!d) return;
-        document.getElementById('droneItemId').value = d.id; document.getElementById('droneTitleInput').value = d.title;
+        document.getElementById('droneItemId').value = d.id; document.getElementById('droneTitleInput').value = d.title || '';
         document.getElementById('droneLocationInput').value = d.location; document.getElementById('droneAltInput').value = d.alt;
         document.getElementById('droneImageInput').value = d.image || ''; document.getElementById('droneDescInput').value = d.desc || '';
         adminDroneForm.classList.remove('hidden');
