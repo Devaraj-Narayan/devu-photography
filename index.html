@@ -533,7 +533,7 @@
 
         <div class="flex flex-col leading-tight">
           <span class="font-serif text-xl font-medium tracking-wide text-beige-light sm:text-2xl">
-            i.g_devu_07
+            i.g_dev_ photography
           </span>
           <span class="text-[9px] font-light uppercase tracking-[0.26em] text-beige-muted sm:text-[10px]">
             Visual Storytelling
@@ -592,9 +592,9 @@
 
         <h1 id="heroHeadlineText" class="animate-fade-up delay-2 mt-4 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-beige-light sm:text-6xl lg:text-[4.6rem] xl:text-[5.25rem]">
           YOUR<br />
-          STORY<br />
-          THROUGH<br />
-          MY LENS.
+          STORY,<br />
+          <span class="text-orange-400">THROUGH</span><br />
+          MY LENS
         </h1>
 
         <p id="heroSubtitleText" class="animate-fade-up delay-3 mt-5 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px] sm:leading-[1.7]">
@@ -1471,7 +1471,7 @@
           { id: 'd6', title: 'Temple Courtyard Symmetry', location: 'Hampi · Heritage', alt: '88m', image: '', desc: 'Geometric precision showcasing carved gopurams and timeless sandstone geometry.' },
         ],
         settings: {
-          heroHeadline: 'Every|moment|has a story.',
+          heroHeadline: 'YOUR|STORY,|THROUGH|MY LENS',
           heroSubtitle: 'We capture the little details, genuine emotions and unforgettable moments that make your story yours. Thoughtful photography, beautifully remembered.',
           profileBio1: 'At Devu Photography, we believe the most unforgettable frames are never staged—they unfold quietly in the glance between two people, the warmth of golden-hour light, and the unscripted laughter that fills a room.',
           profileBio2: 'Based in Bengaluru and traveling wherever stories lead us, we blend editorial artistry with documentary honesty across portraits, pre-weddings, cinematic films, and 4K aerial perspectives so every chapter you entrust to us feels deeply personal and built to last.',
@@ -1639,7 +1639,15 @@
     function renderSiteSettings() {
       const s = siteState.settings;
       const heroHeadlineEl = document.getElementById('heroHeadlineText');
-      if (heroHeadlineEl) heroHeadlineEl.innerHTML = s.heroHeadline.split('|').map(escapeHtml).join('<br />');
+      if (heroHeadlineEl) {
+        heroHeadlineEl.innerHTML = s.heroHeadline
+          .split('|')
+          .map((line) => {
+            const safe = escapeHtml(line);
+            return safe.replace(/\bTHROUGH\b/g, '<span class="text-orange-400">THROUGH</span>');
+          })
+          .join('<br />');
+      }
       const heroSubEl = document.getElementById('heroSubtitleText');
       if (heroSubEl) heroSubEl.textContent = s.heroSubtitle;
       const bio1El = document.getElementById('profileBio1Text');
