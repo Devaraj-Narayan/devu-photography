@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> i.g_dev_ photography | Visual Storytelling</title>
+  <title>i.g_dev_ photography | Visual Storytelling</title>
   <!-- Tailwind CSS for responsive utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond / Playfair Display & Inter -->
@@ -1478,7 +1478,7 @@
           profileSpecialties: 'Portraits, Pre-Weddings, Reel Making, Videography, Cinematography',
           contactEmail: 'devuphotography07@gmail.com',
           contactPhone: '+91 9591546214',
-          contactInstagram: '@devuphotography07',
+          contactInstagram: '@i.g_dev_07',
           services: [
             { num: '01', title: 'Cinematography', desc: 'Film-style visual storytelling with dynamic framing, moody lighting, and expressive motion.' },
             { num: '02', title: 'Model / Fashion', desc: 'Editorial-inspired imagery for models, brands, creators, and personal portfolios.' },
@@ -1497,11 +1497,18 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           const def = getDefaultState();
+          const loadedSettings = { ...def.settings, ...(parsed.settings || {}) };
+          if (loadedSettings.heroHeadline === 'Every|moment|has a story.') {
+            loadedSettings.heroHeadline = 'YOUR|STORY,|THROUGH|MY LENS';
+          }
+          if (loadedSettings.contactInstagram === '@devuphotography07' || loadedSettings.contactInstagram === 'devuphotography07') {
+            loadedSettings.contactInstagram = '@i.g_dev_07';
+          }
           return {
             gallery: Array.isArray(parsed.gallery) ? parsed.gallery : def.gallery,
             videos: Array.isArray(parsed.videos) ? parsed.videos : def.videos,
             drone: Array.isArray(parsed.drone) ? parsed.drone : def.drone,
-            settings: { ...def.settings, ...(parsed.settings || {}) },
+            settings: loadedSettings,
           };
         }
       } catch (e) {}
@@ -1642,10 +1649,7 @@
       if (heroHeadlineEl) {
         heroHeadlineEl.innerHTML = s.heroHeadline
           .split('|')
-          .map((line) => {
-            const safe = escapeHtml(line);
-            return safe.replace(/\bTHROUGH\b/g, '<span class="text-orange-400">THROUGH</span>');
-          })
+          .map((line) => escapeHtml(line).replace(/\bTHROUGH\b/g, '<span class="text-orange-400">THROUGH</span>'))
           .join('<br />');
       }
       const heroSubEl = document.getElementById('heroSubtitleText');
@@ -1694,14 +1698,25 @@
         if (docSnap.exists) {
           const cloudData = docSnap.data() || {};
           const def = getDefaultState();
+          const cloudSettings = { ...def.settings, ...(cloudData.settings || {}) };
+          let needsMigration = false;
+          if (cloudSettings.heroHeadline === 'Every|moment|has a story.') {
+            cloudSettings.heroHeadline = 'YOUR|STORY,|THROUGH|MY LENS';
+            needsMigration = true;
+          }
+          if (cloudSettings.contactInstagram === '@devuphotography07' || cloudSettings.contactInstagram === 'devuphotography07') {
+            cloudSettings.contactInstagram = '@i.g_dev_07';
+            needsMigration = true;
+          }
           siteState = {
             gallery: Array.isArray(cloudData.gallery) ? cloudData.gallery : def.gallery,
             videos: Array.isArray(cloudData.videos) ? cloudData.videos : def.videos,
             drone: Array.isArray(cloudData.drone) ? cloudData.drone : def.drone,
-            settings: { ...def.settings, ...(cloudData.settings || {}) },
+            settings: cloudSettings,
           };
           if (typeof cloudData.adminPassword === 'string' && cloudData.adminPassword.length >= 4) try { localStorage.setItem(PASSWORD_KEY, cloudData.adminPassword); } catch (e) {}
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState)); } catch (e) {}
+          if (needsMigration) saveSiteState();
           renderAllLiveContent();
           if (isAdminUnlocked) { renderAdminGalleryList(); renderAdminVideoList(); renderAdminDroneList(); populateAdminSettingsForm(); }
         } else { saveSiteState(); }
