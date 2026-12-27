@@ -221,11 +221,10 @@
       border-bottom: 1.5px solid #E8DCC8;
       font-weight: 500;
     }
-
     /* Larger Natural Masonry Gallery Layout */
     .portfolio-masonry {
-      column-count: 1;
-      column-gap: 0.9rem;
+      column-count: 2;
+      column-gap: 0.55rem;
     }
     @media (min-width: 640px) {
       .portfolio-masonry {
@@ -244,13 +243,18 @@
       position: relative;
       display: block;
       width: 100%;
-      margin-bottom: 1.15rem;
+      margin-bottom: 0.55rem;
       break-inside: avoid;
       overflow: hidden;
       border-radius: 4px;
       border: 1px solid rgba(234, 224, 206, 0.2);
       background-color: #1C050C;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    @media (min-width: 640px) {
+      .portfolio-card {
+        margin-bottom: 1.15rem;
+      }
     }
     /* Preset heights used ONLY for empty placeholder cards */
     .portfolio-card.size-portrait { aspect-ratio: 4 / 5; }
@@ -931,16 +935,35 @@
     </div>
   </div>
 
-  <!-- ==================== LIGHTBOX PREVIEW MODAL ==================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-wine-darkest/90 p-5 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="relative w-full max-w-xl overflow-hidden rounded-lg border border-beige/30 bg-wine-deep shadow-2xl">
-      <button id="lightboxClose" type="button" aria-label="Close preview" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-beige/40 bg-wine-darkest/70 text-beige-light transition hover:bg-beige hover:text-wine-deep">&times;</button>
-      <div id="lightboxArt" class="relative h-72 w-full sm:h-80"></div>
-      <div class="p-6 sm:p-7">
-        <p id="lightboxCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
-        <h3 id="lightboxTitle" class="mt-1 font-serif text-3xl text-beige-light"></h3>
-        <p id="lightboxDesc" class="mt-2 text-sm font-light leading-relaxed text-beige-muted"></p>
-      </div>
+  
+<!-- ==================== LIGHTBOX PREVIEW MODAL (FULLSCREEN + SWIPE) ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-wine-darkest/95 p-3 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <!-- Top bar: counter & close -->
+    <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
+      <span id="lightboxCounter" class="rounded-full border border-beige/25 bg-wine-deep/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-beige backdrop-blur-sm"></span>
+      <button id="lightboxClose" type="button" aria-label="Close preview" class="flex h-10 w-10 items-center justify-center rounded-full border border-beige/40 bg-wine-deep/75 text-xl leading-none text-beige-light transition hover:bg-beige hover:text-wine-deep">&times;</button>
+    </div>
+
+    <!-- Previous Button -->
+    <button id="lightboxPrev" type="button" aria-label="Previous photo" class="fixed left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-deep/75 text-beige-light transition hover:border-beige hover:bg-beige hover:text-wine-deep sm:left-5 sm:h-12 sm:w-12">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+    </button>
+
+    <!-- Next Button -->
+    <button id="lightboxNext" type="button" aria-label="Next photo" class="fixed right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-deep/75 text-beige-light transition hover:border-beige hover:bg-beige hover:text-wine-deep sm:right-5 sm:h-12 sm:w-12">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+    </button>
+
+    <!-- Swipeable Full Image Area -->
+    <div id="lightboxStage" class="relative flex h-full w-full flex-col items-center justify-center pt-12 pb-20">
+      <div id="lightboxArt" class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-md"></div>
+    </div>
+
+    <!-- Bottom Caption Overlay -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-wine-darkest/95 via-wine-darkest/60 to-transparent px-5 pb-5 pt-10 text-center">
+      <p id="lightboxCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
+      <h3 id="lightboxTitle" class="mt-0.5 font-serif text-xl text-beige-light sm:text-2xl"></h3>
+      <p id="lightboxDesc" class="mx-auto mt-1 max-w-2xl text-xs font-light leading-relaxed text-beige-muted sm:text-sm"></p>
     </div>
   </div>
 
@@ -1230,50 +1253,117 @@
         openWhatsAppChat(message);
       });
     }
-
     const filterButtons = document.querySelectorAll('#portfolioFilters .filter-btn');
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxStage = document.getElementById('lightboxStage');
     const lightboxArt = document.getElementById('lightboxArt');
     const lightboxCategory = document.getElementById('lightboxCategory');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxDesc = document.getElementById('lightboxDesc');
 
-    function openLightbox(card) {
-      if (!lightboxModal) return;
-      const artDiv = card.querySelector('.card-art');
-      lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
-      lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
+    let lightboxItems = [];
+    let currentLightboxIndex = 0;
+
+    function showLightboxSlide(index) {
+      if (!lightboxItems.length) return;
+      currentLightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+      const card = lightboxItems[currentLightboxIndex];
+      const artDiv = card.querySelector('.card-art, .drone-art');
+      const imgEl = artDiv ? artDiv.querySelector('img') : null;
+
+      if (imgEl && imgEl.getAttribute('src')) {
+        lightboxArt.style.background = 'transparent';
+        lightboxArt.innerHTML = `<img src="${imgEl.getAttribute('src')}" alt="${escapeHtml(card.getAttribute('data-title') || '')}" class="max-h-[82vh] max-w-full w-auto h-auto object-contain select-none rounded-sm shadow-2xl" draggable="false" />`;
+      } else {
+        lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
+        lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
+      }
+
       lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
       lightboxTitle.textContent = card.getAttribute('data-title') || '';
       lightboxDesc.textContent = card.getAttribute('data-desc') || '';
+
+      const hasMultiple = lightboxItems.length > 1;
+      if (lightboxCounter) lightboxCounter.textContent = `${String(currentLightboxIndex + 1).padStart(2, '0')} / ${String(lightboxItems.length).padStart(2, '0')}`;
+      if (lightboxPrev) lightboxPrev.classList.toggle('hidden', !hasMultiple);
+      if (lightboxNext) lightboxNext.classList.toggle('hidden', !hasMultiple);
+    }
+
+    function openLightbox(card, groupCards) {
+      if (!lightboxModal) return;
+      lightboxItems = Array.isArray(groupCards) && groupCards.length
+        ? groupCards
+        : Array.from(document.querySelectorAll('#portfolioGrid .portfolio-card:not(.is-hidden)'));
+      const idx = lightboxItems.indexOf(card);
+      currentLightboxIndex = idx >= 0 ? idx : 0;
+
+      showLightboxSlide(currentLightboxIndex);
       lightboxModal.classList.remove('hidden');
       lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
       if (!lightboxModal) return;
       lightboxModal.classList.add('hidden');
       lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function nextLightbox() {
+      if (lightboxItems.length > 1) showLightboxSlide(currentLightboxIndex + 1);
+    }
+
+    function prevLightbox() {
+      if (lightboxItems.length > 1) showLightboxSlide(currentLightboxIndex - 1);
+    }
+
+    if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); prevLightbox(); });
+    if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); nextLightbox(); });
+
+    // Touch & pointer swipe support for mobile/desktop
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let isSwiping = false;
+
+    if (lightboxStage) {
+      lightboxStage.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+      }, { passive: true });
+
+      lightboxStage.addEventListener('touchend', (e) => {
+        if (!isSwiping || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        isSwiping = false;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextLightbox();
+          else prevLightbox();
+        }
+      }, { passive: true });
     }
 
     document.querySelectorAll('.drone-banner.drone-trigger').forEach((card) => {
       card.addEventListener('click', () => {
-        if (!lightboxModal) return;
-        const artDiv = card.querySelector('.drone-art');
-        lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
-        lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
-        lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
-        lightboxTitle.textContent = card.getAttribute('data-title') || '';
-        lightboxDesc.textContent = card.getAttribute('data-desc') || '';
-        lightboxModal.classList.remove('hidden');
-        lightboxModal.classList.add('flex');
+        const allDrones = Array.from(document.querySelectorAll('#drone-shots .drone-trigger'));
+        openLightbox(card, allDrones);
       });
     });
 
     if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-    if (lightboxModal) lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
-
+    if (lightboxModal) {
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal || e.target === lightboxStage || e.target === lightboxArt) closeLightbox();
+      });
+    }
+    
     const videoModal = document.getElementById('videoModal');
     const videoModalClose = document.getElementById('videoModalClose');
     const videoModalArt = document.getElementById('videoModalArt');
@@ -1923,14 +2013,19 @@
       });
     }
     bindResetButton();
-
+  
     document.addEventListener('keydown', (e) => {
+      const lightboxOpen = lightboxModal && !lightboxModal.classList.contains('hidden');
       if (e.key === 'Escape') {
-        if (!lightboxModal.classList.contains('hidden')) closeLightbox();
-        if (!videoModal.classList.contains('hidden')) closeVideoModal();
-        if (!adminModal.classList.contains('hidden')) closeAdminModal();
+        if (lightboxOpen) closeLightbox();
+        if (videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
+        if (adminModal && !adminModal.classList.contains('hidden')) closeAdminModal();
+      } else if (lightboxOpen && e.key === 'ArrowRight') {
+        nextLightbox();
+      } else if (lightboxOpen && e.key === 'ArrowLeft') {
+        prevLightbox();
       }
-    });
+    });  
   </script>
 </body>
 </html>
