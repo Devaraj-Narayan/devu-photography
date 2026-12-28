@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>i.g_dev_ photography | </title>
+  <title>i.g_dev_ photography | Visual Storytelling</title>
   <!-- Tailwind CSS for responsive utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond / Playfair Display & Inter -->
@@ -13,9 +13,6 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <!-- Firebase v10+ Compat SDKs (App & Cloud Firestore) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -221,7 +218,8 @@
       border-bottom: 1.5px solid #E8DCC8;
       font-weight: 500;
     }
-    /* Larger Natural Masonry Gallery Layout */
+
+    /* Natural Masonry Gallery Layout: 2 columns on mobile, 3 on desktop */
     .portfolio-masonry {
       column-count: 2;
       column-gap: 0.55rem;
@@ -256,6 +254,7 @@
         margin-bottom: 1.15rem;
       }
     }
+
     /* Preset heights used ONLY for empty placeholder cards */
     .portfolio-card.size-portrait { aspect-ratio: 4 / 5; }
     .portfolio-card.size-tall { aspect-ratio: 3 / 4; }
@@ -468,38 +467,6 @@
       border-color: #d4b98c;
       box-shadow: 0 0 0 1px rgba(212, 185, 140, 0.35);
     }
-
-    /* Admin Panel Styles */
-    .admin-tab-btn {
-      position: relative;
-      padding: 0.65rem 0.25rem;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #CFC2AA;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
-    }
-    .admin-tab-btn:hover {
-      color: #F5EFE4;
-    }
-    .admin-tab-btn.active {
-      color: #F5EFE4;
-      border-bottom-color: #d4b98c;
-      font-weight: 500;
-    }
-    .admin-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .admin-scroll::-webkit-scrollbar-track {
-      background: rgba(28, 5, 12, 0.6);
-    }
-    .admin-scroll::-webkit-scrollbar-thumb {
-      background: rgba(212, 185, 140, 0.35);
-      border-radius: 9999px;
-    }
   </style>
 </head>
 <body class="bg-wine-deep text-beige-light antialiased selection:bg-beige selection:text-wine-deep">
@@ -508,7 +475,7 @@
   <header class="glass-header fixed top-0 left-0 right-0 z-50 w-full">
     <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
 
-      <!-- Top Left: Circular Logo Frame + Brand Name + Subtitle -->
+      <!-- Top Left: Circular Logo Frame + Brand Name -->
       <a href="#home" class="group flex items-center gap-3.5 focus:outline-none">
         <div class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-beige/60 bg-black shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
           <img
@@ -539,7 +506,6 @@
           <span class="font-serif text-xl font-medium tracking-wide text-beige-light sm:text-2xl">
             i.g_dev_ photography
           </span>
-          
         </div>
       </a>
 
@@ -549,7 +515,6 @@
         <a href="#about" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">About</a>
         <a href="#services" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Services</a>
         <a href="#contact" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Contact</a>
-        <a href="#admin" data-open-admin="true" class="rounded-full border border-beige/40 px-4 py-1.5 text-xs font-normal uppercase tracking-[0.2em] text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">Admin</a>
       </nav>
 
       <!-- Mobile Menu Button -->
@@ -573,7 +538,6 @@
         <a href="#about" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">About</a>
         <a href="#services" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Services</a>
         <a href="#contact" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Contact</a>
-        <a href="#admin" data-open-admin="true" class="w-fit rounded-full border border-beige/40 px-4 py-1.5 text-sm uppercase tracking-[0.2em] text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">Admin</a>
       </nav>
     </div>
   </header>
@@ -707,7 +671,7 @@
         <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="auto-expo">Auto Expo</button>
       </div>
 
-      <!-- Natural Aspect-Ratio Staggered 3-Column Masonry Grid -->
+      <!-- Natural Aspect-Ratio Masonry Grid (2 cols mobile, 3 cols desktop) -->
       <div id="portfolioGrid" class="portfolio-masonry mt-12"></div>
     </div>
   </section>
@@ -733,7 +697,7 @@
       <div id="videographyGrid" class="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"></div>
 
       <p class="mt-10 text-center text-[11px] uppercase tracking-[0.22em] text-beige-muted/75">
-        Click any film to open the offline preview player &middot; Drop local .mp4 files in <span class="text-beige">videos/</span>
+        Click any film to open the preview player &middot; Drop local .mp4 files in <span class="text-beige">videos/</span> or paste a URL
       </p>
     </div>
   </section>
@@ -935,8 +899,7 @@
     </div>
   </div>
 
-  
-<!-- ==================== LIGHTBOX PREVIEW MODAL (FULLSCREEN + SWIPE) ==================== -->
+  <!-- ==================== LIGHTBOX PREVIEW MODAL (FULLSCREEN + SWIPE) ==================== -->
   <div id="lightboxModal" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-wine-darkest/95 p-3 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <!-- Top bar: counter & close -->
     <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
@@ -967,217 +930,9 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN PANEL MODAL ==================== -->
-  <div id="adminModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#140308]/92 p-3 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-labelledby="adminModalHeading">
-    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-beige/25 bg-[#23070e] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-beige/15 bg-[#1c050c]/90 px-5 py-4 sm:px-7">
-        <div>
-          <p class="text-[10px] uppercase tracking-[0.26em] text-[#d4b98c]">Devu Photography</p>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h2 id="adminModalHeading" class="font-serif text-xl tracking-wide text-beige-light sm:text-2xl">Studio Admin Panel</h2>
-            <span id="adminSyncStatusBadge" class="rounded-full border border-amber-300/35 bg-amber-950/40 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#e8dcc8]">Local Mode</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <button id="adminLockBtn" type="button" class="hidden rounded-full border border-beige/30 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-beige transition hover:border-[#d4b98c] hover:bg-[#3a0d19] hover:text-beige-light">Lock / Logout</button>
-          <button id="adminModalClose" type="button" aria-label="Close admin panel" class="flex h-9 w-9 items-center justify-center rounded-full border border-beige/35 bg-[#23070e] text-lg text-beige-light transition hover:bg-beige hover:text-[#23070e]">&times;</button>
-        </div>
-      </div>
-
-      <div id="adminLoginView" class="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:py-16">
-        <div class="w-full max-w-md rounded-2xl border border-beige/20 bg-[#3a0d19]/55 p-7 shadow-xl sm:p-9">
-          <h3 class="font-serif text-2xl text-beige-light">Admin Access</h3>
-          <p class="mt-2 text-xs font-light leading-relaxed text-beige-muted">Enter your admin password to add, edit, or remove photos, videos, drone shots, and site copy.</p>
-          <form id="adminLoginForm" class="mt-6 space-y-4 text-left">
-            <div><label for="adminPasswordInput" class="block text-[10px] uppercase tracking-[0.22em] text-beige-muted">Admin Password</label><input id="adminPasswordInput" type="password" autocomplete="current-password" placeholder="Enter password..." required class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm" /></div>
-            <p id="adminLoginError" class="hidden text-xs text-rose-300">Incorrect password. Please try again.</p>
-            <button type="submit" class="w-full rounded-full bg-[#d4b98c] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition hover:bg-[#e8dcc8]">Unlock Dashboard</button>
-          </form>
-          <p class="mt-5 text-[10px] tracking-[0.12em] text-beige-muted/75">Default password: <span class="font-medium text-[#d4b98c]">devu2026</span></p>
-        </div>
-      </div>
-
-      <div id="adminDashboardView" class="hidden flex-1 flex-col overflow-hidden">
-        <div class="admin-scroll flex items-center gap-6 overflow-x-auto border-b border-beige/15 bg-[#2b0a13]/80 px-5 sm:px-7">
-          <button type="button" class="admin-tab-btn active" data-admin-tab="gallery">Gallery Photos</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="videos">Videography</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="drone">Drone Shots</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="settings">Site Content &amp; Settings</button>
-        </div>
-
-        <div class="admin-scroll flex-1 overflow-y-auto p-5 sm:p-7">
-          <div id="adminTab-gallery" class="admin-tab-panel space-y-6">
-            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div><h3 class="font-serif text-xl text-beige-light">The Gallery Manager</h3><p class="text-xs font-light text-beige-muted">Add, edit, or delete photos shown in Slide 2. Syncs live via Firestore when connected.</p></div>
-              <button id="galleryNewToggleBtn" type="button" class="w-fit rounded-full bg-[#d4b98c] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">+ Add New Photo</button>
-            </div>
-            <form id="adminGalleryForm" class="hidden space-y-4 rounded-xl border border-beige/20 bg-[#3a0d19]/50 p-5">
-              <div class="flex items-center justify-between"><h4 id="adminGalleryFormTitle" class="font-serif text-lg text-beige-light">Add New Photo</h4><button type="button" id="adminGalleryCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button></div>
-              <input type="hidden" id="galleryItemId" />
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title (Optional)</label><input id="galleryTitleInput" type="text" placeholder="Optional title..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Category</label><select id="galleryCategoryInput" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"><option value="portraits">Portraits</option><option value="pre-wedding">Pre-wedding shoots</option><option value="model">Model shoot</option><option value="celebrity">Celebrity shoot</option><option value="events">Events</option><option value="commercial">Commercial</option><option value="food">Food</option><option value="nature">Nature</option><option value="sports">Sports</option><option value="auto-expo">Auto Expo</option></select></div>
-              </div>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Image URL or Local Path</label><input id="galleryImageInput" type="text" placeholder="images/photo1.jpg or https://..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Or Upload Image File</label><input id="galleryFileInput" type="file" accept="image/*" class="mt-1.5 w-full rounded-lg border border-beige/20 bg-[#1c050c]/70 px-3 py-2 text-xs text-beige-muted file:mr-3 file:rounded-full file:border-0 file:bg-[#d4b98c] file:px-3 file:py-1 file:text-[10px] file:font-semibold file:uppercase file:text-[#23070e]" /></div>
-              </div>
-              <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Description</label><textarea id="galleryDescInput" rows="2" placeholder="Optional caption..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea></div>
-              <div class="flex justify-end"><button type="submit" class="rounded-full bg-[#d4b98c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">Save Photo</button></div>
-            </form>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <input id="adminGallerySearch" type="text" placeholder="Search photos by title..." class="contact-input rounded-lg px-3.5 py-2 text-sm sm:col-span-2" />
-              <select id="adminGalleryFilter" class="contact-input rounded-lg px-3.5 py-2 text-sm"><option value="all">All Categories</option><option value="portraits">Portraits</option><option value="pre-wedding">Pre-wedding shoots</option><option value="model">Model shoot</option><option value="celebrity">Celebrity shoot</option><option value="events">Events</option><option value="commercial">Commercial</option><option value="food">Food</option><option value="nature">Nature</option><option value="sports">Sports</option><option value="auto-expo">Auto Expo</option></select>
-            </div>
-            <div id="adminGalleryList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-          </div>
-
-          <div id="adminTab-videos" class="admin-tab-panel hidden space-y-6">
-            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div><h3 class="font-serif text-xl text-beige-light">Videography Manager</h3><p class="text-xs font-light text-beige-muted">Add, edit, or delete film cards shown in Slide 3.</p></div>
-              <button id="videoNewToggleBtn" type="button" class="w-fit rounded-full bg-[#d4b98c] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">+ Add New Video</button>
-            </div>
-            <form id="adminVideoForm" class="hidden space-y-4 rounded-xl border border-beige/20 bg-[#3a0d19]/50 p-5">
-              <div class="flex items-center justify-between"><h4 id="adminVideoFormTitle" class="font-serif text-lg text-beige-light">Add New Video</h4><button type="button" id="adminVideoCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button></div>
-              <input type="hidden" id="videoItemId" />
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div class="sm:col-span-2"><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title (Optional)</label><input id="videoTitleInput" type="text" placeholder="Optional title..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Duration</label><input id="videoDurationInput" type="text" required placeholder="03:20" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-              </div>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Category</label><input id="videoCategoryInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Video URL / Local Path</label><input id="videoFilePathInput" type="text" placeholder="videos/film.mp4" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-              </div>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Thumbnail URL</label><input id="videoThumbUrlInput" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Or Upload Thumbnail</label><input id="videoThumbFileInput" type="file" accept="image/*" class="mt-1.5 w-full rounded-lg border border-beige/20 bg-[#1c050c]/70 px-3 py-2 text-xs text-beige-muted file:mr-3 file:rounded-full file:border-0 file:bg-[#d4b98c] file:px-3 file:py-1 file:text-[10px] file:font-semibold file:uppercase file:text-[#23070e]" /></div>
-              </div>
-              <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Description</label><textarea id="videoDescInput" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea></div>
-              <div class="flex justify-end"><button type="submit" class="rounded-full bg-[#d4b98c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">Save Video</button></div>
-            </form>
-            <div id="adminVideoList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-          </div>
-
-          <div id="adminTab-drone" class="admin-tab-panel hidden space-y-6">
-            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <div><h3 class="font-serif text-xl text-beige-light">Drone Shots Manager</h3><p class="text-xs font-light text-beige-muted">Add, edit, or delete aerial shots shown in Slide 4.</p></div>
-              <button id="droneNewToggleBtn" type="button" class="w-fit rounded-full bg-[#d4b98c] px-5 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">+ Add New Drone Shot</button>
-            </div>
-            <form id="adminDroneForm" class="hidden space-y-4 rounded-xl border border-beige/20 bg-[#3a0d19]/50 p-5">
-              <div class="flex items-center justify-between"><h4 id="adminDroneFormTitle" class="font-serif text-lg text-beige-light">Add New Drone Shot</h4><button type="button" id="adminDroneCancelBtn" class="text-[10px] uppercase tracking-[0.2em] text-beige-muted hover:text-beige-light">Cancel</button></div>
-              <input type="hidden" id="droneItemId" />
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Title (Optional)</label><input id="droneTitleInput" type="text" placeholder="Optional title..." class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Location / Tag</label><input id="droneLocationInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Altitude Badge</label><input id="droneAltInput" type="text" required class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-              </div>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Image URL or Local Path</label><input id="droneImageInput" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Or Upload Image File</label><input id="droneFileInput" type="file" accept="image/*" class="mt-1.5 w-full rounded-lg border border-beige/20 bg-[#1c050c]/70 px-3 py-2 text-xs text-beige-muted file:mr-3 file:rounded-full file:border-0 file:bg-[#d4b98c] file:px-3 file:py-1 file:text-[10px] file:font-semibold file:uppercase file:text-[#23070e]" /></div>
-              </div>
-              <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Description</label><textarea id="droneDescInput" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea></div>
-              <div class="flex justify-end"><button type="submit" class="rounded-full bg-[#d4b98c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#23070e] transition hover:bg-[#e8dcc8]">Save Drone Shot</button></div>
-            </form>
-            <div id="adminDroneList" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-          </div>
-
-          <div id="adminTab-settings" class="admin-tab-panel hidden space-y-6">
-            <form id="adminSettingsForm" class="space-y-6">
-              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
-                <h4 class="font-serif text-lg text-beige-light">Hero Section (Slide 1)</h4>
-                <div class="mt-4 grid grid-cols-1 gap-4">
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Hero Headline (use | for line breaks)</label><input id="settingHeroHeadline" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Hero Subtitle</label><textarea id="settingHeroSubtitle" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea></div>
-                </div>
-              </div>
-              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
-                <h4 class="font-serif text-lg text-beige-light">The Profile (Slide 5)</h4>
-                <div class="mt-4 space-y-4">
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Profile Bio Paragraph 1</label><textarea id="settingProfileBio1" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea></div>
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Profile Bio Paragraph 2</label><textarea id="settingProfileBio2" rows="2" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea></div>
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Specialties (comma-separated)</label><input id="settingProfileSpecialties" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                </div>
-              </div>
-              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5"><h4 class="font-serif text-lg text-beige-light">Services (Slide 6)</h4><div id="adminServicesEditor" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"></div></div>
-              <div class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
-                <h4 class="font-serif text-lg text-beige-light">Contact Details (Slide 7)</h4>
-                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Direct Email</label><input id="settingContactEmail" type="email" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Phone / WhatsApp</label><input id="settingContactPhone" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                  <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Instagram Handle</label><input id="settingContactInstagram" type="text" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-4"><button type="submit" class="rounded-full bg-[#d4b98c] px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition hover:bg-[#e8dcc8]">Save Site Content</button></div>
-            </form>
-            <form id="adminPasswordChangeForm" class="rounded-xl border border-beige/20 bg-[#3a0d19]/45 p-5">
-              <h4 class="font-serif text-lg text-beige-light">Change Admin Password</h4>
-              <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">New Password</label><input id="newAdminPassword" type="password" required minlength="4" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-                <div><label class="block text-[10px] uppercase tracking-[0.2em] text-beige-muted">Confirm New Password</label><input id="confirmAdminPassword" type="password" required minlength="4" class="contact-input mt-1.5 w-full rounded-lg px-3.5 py-2.5 text-sm" /></div>
-              </div>
-              <button type="submit" class="mt-4 rounded-full border border-[#d4b98c]/60 px-5 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#d4b98c] transition hover:bg-[#d4b98c] hover:text-[#23070e]">Update Password</button>
-            </form>
-            <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose-400/25 bg-rose-950/20 p-5">
-              <div><h4 class="font-serif text-lg text-beige-light">Reset to Defaults</h4><p class="text-xs font-light text-beige-muted">Restore all original gallery photos, videos, drone shots, copy, and default password (<span class="text-[#d4b98c]">devu2026</span>).</p></div>
-              <div id="resetDefaultActions" class="flex items-center gap-2"><button id="resetDefaultsBtn" type="button" class="rounded-full border border-rose-300/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-rose-200 transition hover:bg-rose-400/20">Reset to Defaults</button></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-beige/30 bg-wine-darkest/95 px-5 py-3 text-xs tracking-wide text-beige-light opacity-0 shadow-2xl backdrop-blur-md" role="status" aria-live="polite"></div>
 
   <script>
-    // ==================== FIREBASE CLOUD FIRESTORE CONFIGURATION ====================
-    const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCX2t0WoKgWc9LWisOPYOxm2ZkX-Wp3xlY",
-      authDomain: "devu-photography.firebaseapp.com",
-      projectId: "devu-photography",
-      storageBucket: "devu-photography.firebasestorage.app",
-      messagingSenderId: "112793373543",
-      appId: "1:112793373543:web:64cb4340b725d51e157dc2",
-      measurementId: "G-PNNEJD3063"
-    };
-
-    let db = null;
-    let isCloudConnected = false;
-
-    function isFirebaseConfigured() {
-      return (
-        typeof FIREBASE_CONFIG === 'object' &&
-        FIREBASE_CONFIG !== null &&
-        typeof FIREBASE_CONFIG.apiKey === 'string' &&
-        FIREBASE_CONFIG.apiKey.trim() !== '' &&
-        !FIREBASE_CONFIG.apiKey.startsWith('PASTE_')
-      );
-    }
-
-    function updateSyncStatusBadge(connected) {
-      const badge = document.getElementById('adminSyncStatusBadge');
-      if (!badge) return;
-      if (connected) {
-        badge.textContent = 'Cloud Sync: Connected (Firestore)';
-        badge.className = 'rounded-full border border-emerald-400/40 bg-emerald-950/50 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-emerald-300';
-      } else {
-        badge.textContent = 'Local Mode';
-        badge.className = 'rounded-full border border-amber-300/35 bg-amber-950/40 px-2.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-[#e8dcc8]';
-      }
-    }
-
-    if (isFirebaseConfigured() && typeof firebase !== 'undefined') {
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        db = firebase.firestore();
-        isCloudConnected = true;
-      } catch (err) {
-        console.warn('Firebase initialization skipped:', err);
-        db = null;
-        isCloudConnected = false;
-      }
-    }
-
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenuBtn && mobileMenu) {
@@ -1211,8 +966,85 @@
       });
     });
 
+    function escapeHtml(text) {
+      const d = document.createElement('div');
+      d.textContent = text || '';
+      return d.innerHTML;
+    }
+
+    // ==================== EDIT YOUR PORTFOLIO CONTENT HERE ====================
+    const siteState = {
+      gallery: [
+        // Paste your Cloudinary URLs or local paths in `image: '...'`
+        { id: 'g1', title: 'Golden Hour Gaze', category: 'portraits', desc: 'Soft natural studio lighting framed in warm wine shadows.', image: '' },
+        { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', desc: 'An intimate sunset pre-wedding story captured in Bengaluru.', image: '' },
+        { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: '' },
+        { id: 'g4', title: 'Spotlight Icon', category: 'celebrity', desc: 'Magazine-grade portrait styling with dramatic key lighting.', image: '' },
+        { id: 'g5', title: 'Midnight Gala', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798460081/photo3.jpg' },
+        { id: 'g6', title: 'Artisan Essence', category: 'commercial', desc: 'Precision product and brand storytelling crafted for luxury labels.', image: '' },
+        { id: 'g7', title: 'Culinary Craft', category: 'food', desc: 'Moody tabletop styling highlighting textures, aroma, and warmth.', image: '' },
+        { id: 'g8', title: 'Misty Horizons', category: 'nature', desc: 'Quiet landscapes bathed in twilight hues and organic stillness.', image: '' },
+        { id: 'g9', title: 'Quiet Grace', category: 'portraits', desc: 'Monochrome-inspired tonal portrait celebrating genuine emotion.', image: '' },
+        { id: 'g10', title: 'Final Sprint', category: 'sports', desc: 'Dynamic action framing capturing peak speed, grit, and stadium energy.', image: '' },
+        { id: 'g11', title: 'Chrome & Shadow', category: 'auto-expo', desc: 'Sculpted showroom reflections, aggressive lines, and precision automotive lighting.', image: '' },
+      ],
+      videos: [
+        { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Pre-Wedding Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
+        { id: 'v2', title: 'Commercial Brand Story', category: 'Commercial', duration: '01:58', file: 'videos/commercial-brand-story.mp4', thumb: '', desc: 'Crisp macro motion and moody studio lighting crafted for modern luxury labels.' },
+        { id: 'v3', title: 'Live Event Aftermovie', category: 'Events', duration: '02:34', file: 'videos/live-event-aftermovie.mp4', thumb: '', desc: 'High-energy stage cuts, crowd euphoria, and rhythmic sound design from a live gala.' },
+        { id: 'v4', title: 'Editorial Model Teaser', category: 'Fashion & Model', duration: '01:15', file: 'videos/editorial-model-teaser.mp4', thumb: '', desc: 'Slow-motion fashion choreography bathed in sculpted deep-wine studio contrast.' },
+        { id: 'v5', title: 'Culinary Motion Reel', category: 'Food Film', duration: '01:42', file: 'videos/culinary-motion-reel.mp4', thumb: '', desc: 'Sensory tabletop pours, warm steam, and artisan plating filmed at 120fps.' },
+        { id: 'v6', title: 'Destination Wedding Highlights', category: 'Wedding Highlights', duration: '05:08', file: 'videos/destination-wedding-highlights.mp4', thumb: '', desc: 'Three days of celebration, heartfelt speeches, and royal twilight ceremonies.' },
+      ],
+      drone: [
+        { id: 'd1', title: 'Heritage Estate Top-Down', location: 'Mysuru · Top-Down', alt: '95m', image: '', desc: "Symmetrical bird's-eye framing of heritage courtyards, lawns, and warm stone architecture." },
+        { id: 'd2', title: 'Twilight City Skyline', location: 'Bengaluru · Dusk', alt: '115m', image: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
+        { id: 'd3', title: 'Misty Coffee Trails', location: 'Coorg · Morning', alt: '108m', image: '', desc: 'Winding plantation paths emerging softly through morning mountain mist.' },
+        { id: 'd4', title: 'Destination Wedding Lawn', location: 'Udaipur · Evening', alt: '75m', image: '', desc: 'An overhead view of candlelit mandap arrangements surrounded by regal gardens.' },
+        { id: 'd5', title: 'Mountain Highway Curve', location: 'Chikmagalur · Ridge', alt: '120m', image: '', desc: 'Dramatic S-curve asphalt sweeping across deep ridges and twilight shadows.' },
+        { id: 'd6', title: 'Temple Courtyard Symmetry', location: 'Hampi · Heritage', alt: '88m', image: '', desc: 'Geometric precision showcasing carved gopurams and timeless sandstone geometry.' },
+      ],
+      settings: {
+        heroHeadline: 'YOUR|STORY,|THROUGH|MY LENS',
+        heroSubtitle: 'We capture the little details, genuine emotions and unforgettable moments that make your story yours. Thoughtful photography, beautifully remembered.',
+        profileBio1: 'At Devu Photography, we believe the most unforgettable frames are never staged—they unfold quietly in the glance between two people, the warmth of golden-hour light, and the unscripted laughter that fills a room.',
+        profileBio2: 'Based in Bengaluru and traveling wherever stories lead us, we blend editorial artistry with documentary honesty across portraits, pre-weddings, cinematic films, and 4K aerial perspectives so every chapter you entrust to us feels deeply personal and built to last.',
+        profileSpecialties: 'Portraits, Pre-Weddings, Reel Making, Videography, Cinematography',
+        contactEmail: 'devuphotography07@gmail.com',
+        contactPhone: '+91 9591546214',
+        contactInstagram: '@i.g_dev_07',
+        services: [
+          { num: '01', title: 'Cinematography', desc: 'Film-style visual storytelling with dynamic framing, moody lighting, and expressive motion.' },
+          { num: '02', title: 'Model / Fashion', desc: 'Editorial-inspired imagery for models, brands, creators, and personal portfolios.' },
+          { num: '03', title: 'Commercials', desc: 'Polished visual campaigns crafted to showcase products, spaces, and brands with impact.' },
+          { num: '04', title: 'Events', desc: 'Thoughtful coverage of celebrations, milestones, and memorable gatherings.' },
+          { num: '05', title: 'Pre-wedding / Wedding', desc: 'Personal stories and heartfelt traditions, capturing every emotion from start to finish.' },
+          { num: '06', title: 'Custom Shoots', desc: "Have an idea in mind? Let's bring your creative concept to life." },
+        ],
+      },
+    };
+
+    const CATEGORY_LABELS = {
+      portraits: 'Portraits', 'pre-wedding': 'Pre-wedding shoots', model: 'Model shoot',
+      celebrity: 'Celebrity shoot', events: 'Events', commercial: 'Commercial',
+      food: 'Food', nature: 'Nature', sports: 'Sports', 'auto-expo': 'Auto Expo',
+    };
+    const GALLERY_GRADIENTS = {
+      portraits: 'radial-gradient(circle at 60% 28%, #6a1d32 0%, #3A0A16 55%, #19040A 100%)',
+      'pre-wedding': 'radial-gradient(circle at 35% 30%, #7a2c38 0%, #421220 55%, #1E070E 100%)',
+      model: 'radial-gradient(circle at 50% 25%, #691a30 0%, #360D19 55%, #1A050B 100%)',
+      celebrity: 'radial-gradient(circle at 50% 22%, #7d253b 0%, #3D0F1C 55%, #18040A 100%)',
+      events: 'radial-gradient(circle at 70% 35%, #5c162a 0%, #2B0A13 60%, #160409 100%)',
+      commercial: 'radial-gradient(circle at 45% 40%, #631c30 0%, #340C17 58%, #18040A 100%)',
+      food: 'radial-gradient(circle at 50% 45%, #752736 0%, #3B0E1A 56%, #1B050B 100%)',
+      nature: 'radial-gradient(circle at 50% 35%, #521829 0%, #2B0A13 58%, #140308 100%)',
+      sports: 'radial-gradient(circle at 65% 32%, #762036 0%, #380B17 56%, #160409 100%)',
+      'auto-expo': 'radial-gradient(circle at 42% 38%, #681c30 0%, #310A15 58%, #150308 100%)',
+    };
+    const MASONRY_PATTERN = ['size-portrait', 'size-tall', 'size-xtall', 'size-wide', 'size-portrait', 'size-tall'];
+
     function openWhatsAppChat(customMessage) {
-      const rawPhone = (siteState && siteState.settings && siteState.settings.contactPhone) ? siteState.settings.contactPhone.replace(/\D/g, '') : '919591546214';
+      const rawPhone = siteState.settings.contactPhone ? siteState.settings.contactPhone.replace(/\D/g, '') : '919591546214';
       const digits = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
       const greeting = customMessage || 'Hi Devu Photography, I would love to inquire about a shoot!';
       window.open(`https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`, '_blank', 'noopener,noreferrer');
@@ -1253,6 +1085,8 @@
         openWhatsAppChat(message);
       });
     }
+
+    // ==================== LIGHTBOX (FULLSCREEN + SWIPE) ====================
     const filterButtons = document.querySelectorAll('#portfolioFilters .filter-btn');
     const lightboxModal = document.getElementById('lightboxModal');
     const lightboxClose = document.getElementById('lightboxClose');
@@ -1325,7 +1159,6 @@
     if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); prevLightbox(); });
     if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); nextLightbox(); });
 
-    // Touch & pointer swipe support for mobile/desktop
     let swipeStartX = 0;
     let swipeStartY = 0;
     let isSwiping = false;
@@ -1363,7 +1196,8 @@
         if (e.target === lightboxModal || e.target === lightboxStage || e.target === lightboxArt) closeLightbox();
       });
     }
-    
+
+    // ==================== VIDEO PREVIEW MODAL ====================
     const videoModal = document.getElementById('videoModal');
     const videoModalClose = document.getElementById('videoModalClose');
     const videoModalArt = document.getElementById('videoModalArt');
@@ -1390,6 +1224,11 @@
 
     function formatTime(totalSec) {
       return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(Math.floor(totalSec % 60)).padStart(2, '0')}`;
+    }
+
+    function durationToSeconds(str) {
+      const parts = String(str || '03:00').split(':').map(Number);
+      return (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) ? parts[0] * 60 + parts[1] : 180;
     }
 
     function updateVideoUI() {
@@ -1463,6 +1302,7 @@
       });
     }
 
+    // ==================== HERO SLIDESHOW ====================
     const slideData = [
       { num: '01 / 05', caption: 'Intimate Wedding Portraits' },
       { num: '02 / 05', caption: 'Couple Golden Hour' },
@@ -1506,152 +1346,7 @@
     goToSlide(0);
     startSlideshow();
 
-    const STORAGE_KEY = 'devu_photography_state_v1';
-    const PASSWORD_KEY = 'devu_photography_admin_pw_v1';
-    const CATEGORY_LABELS = {
-      portraits: 'Portraits', 'pre-wedding': 'Pre-wedding shoots', model: 'Model shoot',
-      celebrity: 'Celebrity shoot', events: 'Events', commercial: 'Commercial',
-      food: 'Food', nature: 'Nature', sports: 'Sports', 'auto-expo': 'Auto Expo',
-    };
-    const GALLERY_GRADIENTS = {
-      portraits: 'radial-gradient(circle at 60% 28%, #6a1d32 0%, #3A0A16 55%, #19040A 100%)',
-      'pre-wedding': 'radial-gradient(circle at 35% 30%, #7a2c38 0%, #421220 55%, #1E070E 100%)',
-      model: 'radial-gradient(circle at 50% 25%, #691a30 0%, #360D19 55%, #1A050B 100%)',
-      celebrity: 'radial-gradient(circle at 50% 22%, #7d253b 0%, #3D0F1C 55%, #18040A 100%)',
-      events: 'radial-gradient(circle at 70% 35%, #5c162a 0%, #2B0A13 60%, #160409 100%)',
-      commercial: 'radial-gradient(circle at 45% 40%, #631c30 0%, #340C17 58%, #18040A 100%)',
-      food: 'radial-gradient(circle at 50% 45%, #752736 0%, #3B0E1A 56%, #1B050B 100%)',
-      nature: 'radial-gradient(circle at 50% 35%, #521829 0%, #2B0A13 58%, #140308 100%)',
-      sports: 'radial-gradient(circle at 65% 32%, #762036 0%, #380B17 56%, #160409 100%)',
-      'auto-expo': 'radial-gradient(circle at 42% 38%, #681c30 0%, #310A15 58%, #150308 100%)',
-    };
-    const MASONRY_PATTERN = ['size-portrait', 'size-tall', 'size-xtall', 'size-wide', 'size-portrait', 'size-tall'];
-
-    function getDefaultState() {
-      return {
-        gallery: [
-          { id: 'g1', title: 'Golden Hour Gaze', category: 'portraits', desc: 'Soft natural studio lighting framed in warm wine shadows.', image: '' },
-          { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', desc: 'An intimate sunset pre-wedding story captured in Bengaluru.', image: '' },
-          { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: '' },
-          { id: 'g4', title: 'Spotlight Icon', category: 'celebrity', desc: 'Magazine-grade portrait styling with dramatic key lighting.', image: '' },
-          { id: 'g5', title: 'Midnight Gala', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: '' },
-          { id: 'g6', title: 'Artisan Essence', category: 'commercial', desc: 'Precision product and brand storytelling crafted for luxury labels.', image: '' },
-          { id: 'g7', title: 'Culinary Craft', category: 'food', desc: 'Moody tabletop styling highlighting textures, aroma, and warmth.', image: '' },
-          { id: 'g8', title: 'Misty Horizons', category: 'nature', desc: 'Quiet landscapes bathed in twilight hues and organic stillness.', image: '' },
-          { id: 'g9', title: 'Quiet Grace', category: 'portraits', desc: 'Monochrome-inspired tonal portrait celebrating genuine emotion.', image: '' },
-          { id: 'g10', title: 'Final Sprint', category: 'sports', desc: 'Dynamic action framing capturing peak speed, grit, and stadium energy.', image: '' },
-          { id: 'g11', title: 'Chrome & Shadow', category: 'auto-expo', desc: 'Sculpted showroom reflections, aggressive lines, and precision automotive lighting.', image: '' },
-        ],
-        videos: [
-          { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Pre-Wedding Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
-          { id: 'v2', title: 'Commercial Brand Story', category: 'Commercial', duration: '01:58', file: 'videos/commercial-brand-story.mp4', thumb: '', desc: 'Crisp macro motion and moody studio lighting crafted for modern luxury labels.' },
-          { id: 'v3', title: 'Live Event Aftermovie', category: 'Events', duration: '02:34', file: 'videos/live-event-aftermovie.mp4', thumb: '', desc: 'High-energy stage cuts, crowd euphoria, and rhythmic sound design from a live gala.' },
-          { id: 'v4', title: 'Editorial Model Teaser', category: 'Fashion & Model', duration: '01:15', file: 'videos/editorial-model-teaser.mp4', thumb: '', desc: 'Slow-motion fashion choreography bathed in sculpted deep-wine studio contrast.' },
-          { id: 'v5', title: 'Culinary Motion Reel', category: 'Food Film', duration: '01:42', file: 'videos/culinary-motion-reel.mp4', thumb: '', desc: 'Sensory tabletop pours, warm steam, and artisan plating filmed at 120fps.' },
-          { id: 'v6', title: 'Destination Wedding Highlights', category: 'Wedding Highlights', duration: '05:08', file: 'videos/destination-wedding-highlights.mp4', thumb: '', desc: 'Three days of celebration, heartfelt speeches, and royal twilight ceremonies.' },
-        ],
-        drone: [
-          { id: 'd1', title: 'Heritage Estate Top-Down', location: 'Mysuru · Top-Down', alt: '95m', image: '', desc: "Symmetrical bird's-eye framing of heritage courtyards, lawns, and warm stone architecture." },
-          { id: 'd2', title: 'Twilight City Skyline', location: 'Bengaluru · Dusk', alt: '115m', image: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
-          { id: 'd3', title: 'Misty Coffee Trails', location: 'Coorg · Morning', alt: '108m', image: '', desc: 'Winding plantation paths emerging softly through morning mountain mist.' },
-          { id: 'd4', title: 'Destination Wedding Lawn', location: 'Udaipur · Evening', alt: '75m', image: '', desc: 'An overhead view of candlelit mandap arrangements surrounded by regal gardens.' },
-          { id: 'd5', title: 'Mountain Highway Curve', location: 'Chikmagalur · Ridge', alt: '120m', image: '', desc: 'Dramatic S-curve asphalt sweeping across deep ridges and twilight shadows.' },
-          { id: 'd6', title: 'Temple Courtyard Symmetry', location: 'Hampi · Heritage', alt: '88m', image: '', desc: 'Geometric precision showcasing carved gopurams and timeless sandstone geometry.' },
-        ],
-        settings: {
-          heroHeadline: 'YOUR|STORY,|THROUGH|MY LENS',
-          heroSubtitle: 'We capture the little details, genuine emotions and unforgettable moments that make your story yours. Thoughtful photography, beautifully remembered.',
-          profileBio1: 'At Devu Photography, we believe the most unforgettable frames are never staged—they unfold quietly in the glance between two people, the warmth of golden-hour light, and the unscripted laughter that fills a room.',
-          profileBio2: 'Based in Bengaluru and traveling wherever stories lead us, we blend editorial artistry with documentary honesty across portraits, pre-weddings, cinematic films, and 4K aerial perspectives so every chapter you entrust to us feels deeply personal and built to last.',
-          profileSpecialties: 'Portraits, Pre-Weddings, Reel Making, Videography, Cinematography',
-          contactEmail: 'devuphotography07@gmail.com',
-          contactPhone: '+91 9591546214',
-          contactInstagram: '@i.g_dev_07',
-          services: [
-            { num: '01', title: 'Cinematography', desc: 'Film-style visual storytelling with dynamic framing, moody lighting, and expressive motion.' },
-            { num: '02', title: 'Model / Fashion', desc: 'Editorial-inspired imagery for models, brands, creators, and personal portfolios.' },
-            { num: '03', title: 'Commercials', desc: 'Polished visual campaigns crafted to showcase products, spaces, and brands with impact.' },
-            { num: '04', title: 'Events', desc: 'Thoughtful coverage of celebrations, milestones, and memorable gatherings.' },
-            { num: '05', title: 'Pre-wedding / Wedding', desc: 'Personal stories and heartfelt traditions, capturing every emotion from start to finish.' },
-            { num: '06', title: 'Custom Shoots', desc: "Have an idea in mind? Let's bring your creative concept to life." },
-          ],
-        },
-      };
-    }
-
-    function loadSiteState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const def = getDefaultState();
-          const loadedSettings = { ...def.settings, ...(parsed.settings || {}) };
-          if (loadedSettings.heroHeadline === 'Every|moment|has a story.') {
-            loadedSettings.heroHeadline = 'YOUR|STORY,|THROUGH|MY LENS';
-          }
-          if (loadedSettings.contactInstagram === '@devuphotography07' || loadedSettings.contactInstagram === 'devuphotography07') {
-            loadedSettings.contactInstagram = '@i.g_dev_07';
-          }
-          return {
-            gallery: Array.isArray(parsed.gallery) ? parsed.gallery : def.gallery,
-            videos: Array.isArray(parsed.videos) ? parsed.videos : def.videos,
-            drone: Array.isArray(parsed.drone) ? parsed.drone : def.drone,
-            settings: loadedSettings,
-          };
-        }
-      } catch (e) {}
-      return getDefaultState();
-    }
-
-    function saveSiteState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState)); } catch (e) { showToast('Storage full — try smaller image files'); }
-      if (db && isCloudConnected) {
-        db.collection('devu_portfolio').doc('site_data').set({
-          gallery: siteState.gallery, videos: siteState.videos, drone: siteState.drone,
-          settings: siteState.settings, adminPassword: getAdminPassword(), updatedAt: new Date().toISOString(),
-        }).catch((err) => { console.warn('Firestore save failed:', err); showToast('Cloud sync failed — saved locally'); });
-      }
-    }
-
-    function getAdminPassword() { return localStorage.getItem(PASSWORD_KEY) || 'devu2026'; }
-    function durationToSeconds(str) {
-      const parts = String(str || '03:00').split(':').map(Number);
-      return (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) ? parts[0] * 60 + parts[1] : 180;
-    }
-    function escapeHtml(text) { const d = document.createElement('div'); d.textContent = text || ''; return d.innerHTML; }
-
-    // Auto-compress uploaded images to fit safely under Firestore's 1 MiB document limit
-    function readFileAsDataURL(fileInput) {
-      return new Promise((resolve) => {
-        const file = fileInput && fileInput.files && fileInput.files[0];
-        if (!file) return resolve('');
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const MAX_WIDTH = 1000;
-            let width = img.width;
-            let height = img.height;
-            if (width > MAX_WIDTH) {
-              height = Math.round((height * MAX_WIDTH) / width);
-              width = MAX_WIDTH;
-            }
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.7));
-          };
-          img.onerror = () => resolve(typeof e.target.result === 'string' ? e.target.result : '');
-          img.src = e.target.result;
-        };
-        reader.onerror = () => resolve('');
-        reader.readAsDataURL(file);
-      });
-    }
-
-    let siteState = loadSiteState();
+    // ==================== RENDER SECTIONS ====================
     let activeGalleryFilter = 'all';
 
     function renderGallerySection() {
@@ -1718,15 +1413,8 @@
       }).join('');
       grid.querySelectorAll('.drone-trigger').forEach((card) => {
         card.addEventListener('click', () => {
-          if (!lightboxModal) return;
-          const artDiv = card.querySelector('.drone-art');
-          lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
-          lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
-          lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
-          lightboxTitle.textContent = card.getAttribute('data-title') || '';
-          lightboxDesc.textContent = card.getAttribute('data-desc') || '';
-          lightboxModal.classList.remove('hidden');
-          lightboxModal.classList.add('flex');
+          const allDrones = Array.from(document.querySelectorAll('#drone-shots .drone-trigger'));
+          openLightbox(card, allDrones);
         });
       });
     }
@@ -1768,7 +1456,6 @@
       document.getElementById('contactInstagramCopyBtn').setAttribute('data-copy', igHandle);
     }
 
-    function renderAllLiveContent() { renderGallerySection(); renderVideographySection(); renderDroneSection(); renderSiteSettings(); }
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeGalleryFilter = btn.getAttribute('data-filter') || 'all';
@@ -1778,254 +1465,22 @@
       });
     });
 
-    renderAllLiveContent();
-    updateSyncStatusBadge(isCloudConnected);
+    renderGallerySection();
+    renderVideographySection();
+    renderDroneSection();
+    renderSiteSettings();
 
-    if (db && isCloudConnected) {
-      db.collection('devu_portfolio').doc('site_data').onSnapshot((docSnap) => {
-        if (docSnap.exists) {
-          const cloudData = docSnap.data() || {};
-          const def = getDefaultState();
-          const cloudSettings = { ...def.settings, ...(cloudData.settings || {}) };
-          let needsMigration = false;
-          if (cloudSettings.heroHeadline === 'Every|moment|has a story.') {
-            cloudSettings.heroHeadline = 'YOUR|STORY,|THROUGH|MY LENS';
-            needsMigration = true;
-          }
-          if (cloudSettings.contactInstagram === '@devuphotography07' || cloudSettings.contactInstagram === 'devuphotography07') {
-            cloudSettings.contactInstagram = '@i.g_dev_07';
-            needsMigration = true;
-          }
-          siteState = {
-            gallery: Array.isArray(cloudData.gallery) ? cloudData.gallery : def.gallery,
-            videos: Array.isArray(cloudData.videos) ? cloudData.videos : def.videos,
-            drone: Array.isArray(cloudData.drone) ? cloudData.drone : def.drone,
-            settings: cloudSettings,
-          };
-          if (typeof cloudData.adminPassword === 'string' && cloudData.adminPassword.length >= 4) try { localStorage.setItem(PASSWORD_KEY, cloudData.adminPassword); } catch (e) {}
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState)); } catch (e) {}
-          if (needsMigration) saveSiteState();
-          renderAllLiveContent();
-          if (isAdminUnlocked) { renderAdminGalleryList(); renderAdminVideoList(); renderAdminDroneList(); populateAdminSettingsForm(); }
-        } else { saveSiteState(); }
-        updateSyncStatusBadge(true);
-      }, () => updateSyncStatusBadge(false));
-    }
-
-    const adminModal = document.getElementById('adminModal');
-    const adminModalClose = document.getElementById('adminModalClose');
-    const adminLockBtn = document.getElementById('adminLockBtn');
-    const adminLoginView = document.getElementById('adminLoginView');
-    const adminDashboardView = document.getElementById('adminDashboardView');
-    const adminLoginForm = document.getElementById('adminLoginForm');
-    const adminPasswordInput = document.getElementById('adminPasswordInput');
-    const adminLoginError = document.getElementById('adminLoginError');
-    let isAdminUnlocked = false;
-
-    function openAdminModal() {
-      adminModal.classList.remove('hidden'); adminModal.classList.add('flex');
-      if (isAdminUnlocked) showAdminDashboard(); else showAdminLogin();
-    }
-    function closeAdminModal() { adminModal.classList.add('hidden'); adminModal.classList.remove('flex'); }
-    function showAdminLogin() {
-      adminLoginView.classList.remove('hidden'); adminDashboardView.classList.add('hidden'); adminDashboardView.classList.remove('flex');
-      adminLockBtn.classList.add('hidden'); adminLoginError.classList.add('hidden'); adminPasswordInput.value = '';
-    }
-    function showAdminDashboard() {
-      adminLoginView.classList.add('hidden'); adminDashboardView.classList.remove('hidden'); adminDashboardView.classList.add('flex');
-      adminLockBtn.classList.remove('hidden');
-      renderAdminGalleryList(); renderAdminVideoList(); renderAdminDroneList(); populateAdminSettingsForm();
-    }
-
-    document.querySelectorAll('[data-open-admin="true"]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openAdminModal(); }));
-    adminModalClose.addEventListener('click', closeAdminModal);
-    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) closeAdminModal(); });
-    adminLockBtn.addEventListener('click', () => { isAdminUnlocked = false; showAdminLogin(); showToast('Admin dashboard locked'); });
-    adminLoginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (adminPasswordInput.value === getAdminPassword()) { isAdminUnlocked = true; showAdminDashboard(); showToast('Welcome to Studio Admin'); }
-      else adminLoginError.classList.remove('hidden');
-    });
-
-    const adminTabBtns = document.querySelectorAll('.admin-tab-btn');
-    const adminTabPanels = document.querySelectorAll('.admin-tab-panel');
-    adminTabBtns.forEach((btn) => btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-admin-tab');
-      adminTabBtns.forEach((b) => b.classList.remove('active')); btn.classList.add('active');
-      adminTabPanels.forEach((panel) => panel.classList.toggle('hidden', panel.id !== `adminTab-${target}`));
-    }));
-
-    const adminGalleryForm = document.getElementById('adminGalleryForm');
-    document.getElementById('galleryNewToggleBtn').addEventListener('click', () => { adminGalleryForm.reset(); document.getElementById('galleryItemId').value = ''; adminGalleryForm.classList.toggle('hidden'); });
-    document.getElementById('adminGalleryCancelBtn').addEventListener('click', () => adminGalleryForm.classList.add('hidden'));
-    function renderAdminGalleryList() {
-      const container = document.getElementById('adminGalleryList');
-      const query = (document.getElementById('adminGallerySearch').value || '').toLowerCase().trim();
-      const catFilter = document.getElementById('adminGalleryFilter').value;
-      const filtered = siteState.gallery.filter((item) => (catFilter === 'all' || item.category === catFilter) && (!query || (item.title || '').toLowerCase().includes(query)));
-      container.innerHTML = filtered.map((item) => `
-        <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
-          <div class="relative h-32 w-full bg-[#1c050c]" style="background: ${GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits};">${item.image ? `<img src="${escapeHtml(item.image)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}</div>
-          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(item.title || CATEGORY_LABELS[item.category] || 'Untitled')}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-gallery="${escapeHtml(item.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
-        </div>`).join('');
-      container.querySelectorAll('[data-edit-gallery]').forEach((btn) => btn.addEventListener('click', () => {
-        const item = siteState.gallery.find((x) => x.id === btn.getAttribute('data-edit-gallery'));
-        if (!item) return;
-        document.getElementById('galleryItemId').value = item.id; document.getElementById('galleryTitleInput').value = item.title || '';
-        document.getElementById('galleryCategoryInput').value = item.category; document.getElementById('galleryImageInput').value = item.image || '';
-        document.getElementById('galleryDescInput').value = item.desc || ''; adminGalleryForm.classList.remove('hidden');
-      }));
-      container.querySelectorAll('[data-del-gallery]').forEach((btn) => btn.addEventListener('click', () => {
-        siteState.gallery = siteState.gallery.filter((x) => x.id !== btn.getAttribute('data-del-gallery'));
-        saveSiteState(); renderGallerySection(); renderAdminGalleryList(); showToast('Photo removed');
-      }));
-    }
-    document.getElementById('adminGallerySearch').addEventListener('input', renderAdminGalleryList);
-    document.getElementById('adminGalleryFilter').addEventListener('change', renderAdminGalleryList);
-    adminGalleryForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = document.getElementById('galleryItemId').value;
-      const uploaded = await readFileAsDataURL(document.getElementById('galleryFileInput'));
-      const payload = { id: id || `g_${Date.now()}`, title: document.getElementById('galleryTitleInput').value.trim(), category: document.getElementById('galleryCategoryInput').value, image: uploaded || document.getElementById('galleryImageInput').value.trim(), desc: document.getElementById('galleryDescInput').value.trim() };
-      if (id) { const idx = siteState.gallery.findIndex((x) => x.id === id); if (idx !== -1) siteState.gallery[idx] = payload; } else siteState.gallery.unshift(payload);
-      saveSiteState(); renderGallerySection(); renderAdminGalleryList(); adminGalleryForm.classList.add('hidden'); showToast('Photo saved');
-    });
-
-    const adminVideoForm = document.getElementById('adminVideoForm');
-    document.getElementById('videoNewToggleBtn').addEventListener('click', () => { adminVideoForm.reset(); document.getElementById('videoItemId').value = ''; adminVideoForm.classList.toggle('hidden'); });
-    document.getElementById('adminVideoCancelBtn').addEventListener('click', () => adminVideoForm.classList.add('hidden'));
-    function renderAdminVideoList() {
-      const container = document.getElementById('adminVideoList');
-      container.innerHTML = siteState.videos.map((v) => `
-        <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
-          <div class="relative h-28 w-full bg-[#1c050c]">${v.thumb ? `<img src="${escapeHtml(v.thumb)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}</div>
-          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(v.title || v.category || 'Untitled')}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-video="${escapeHtml(v.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
-        </div>`).join('');
-      container.querySelectorAll('[data-edit-video]').forEach((btn) => btn.addEventListener('click', () => {
-        const v = siteState.videos.find((x) => x.id === btn.getAttribute('data-edit-video'));
-        if (!v) return;
-        document.getElementById('videoItemId').value = v.id; document.getElementById('videoTitleInput').value = v.title || '';
-        document.getElementById('videoDurationInput').value = v.duration; document.getElementById('videoCategoryInput').value = v.category;
-        document.getElementById('videoFilePathInput').value = v.file || ''; document.getElementById('videoThumbUrlInput').value = v.thumb || '';
-        document.getElementById('videoDescInput').value = v.desc || ''; adminVideoForm.classList.remove('hidden');
-      }));
-      container.querySelectorAll('[data-del-video]').forEach((btn) => btn.addEventListener('click', () => {
-        siteState.videos = siteState.videos.filter((x) => x.id !== btn.getAttribute('data-del-video'));
-        saveSiteState(); renderVideographySection(); renderAdminVideoList(); showToast('Video removed');
-      }));
-    }
-    adminVideoForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = document.getElementById('videoItemId').value;
-      const uploaded = await readFileAsDataURL(document.getElementById('videoThumbFileInput'));
-      const payload = { id: id || `v_${Date.now()}`, title: document.getElementById('videoTitleInput').value.trim(), duration: document.getElementById('videoDurationInput').value.trim(), category: document.getElementById('videoCategoryInput').value.trim(), file: document.getElementById('videoFilePathInput').value.trim() || 'videos/reel.mp4', thumb: uploaded || document.getElementById('videoThumbUrlInput').value.trim(), desc: document.getElementById('videoDescInput').value.trim() };
-      if (id) { const idx = siteState.videos.findIndex((x) => x.id === id); if (idx !== -1) siteState.videos[idx] = payload; } else siteState.videos.unshift(payload);
-      saveSiteState(); renderVideographySection(); renderAdminVideoList(); adminVideoForm.classList.add('hidden'); showToast('Video saved');
-    });
-
-    const adminDroneForm = document.getElementById('adminDroneForm');
-    document.getElementById('droneNewToggleBtn').addEventListener('click', () => { adminDroneForm.reset(); document.getElementById('droneItemId').value = ''; adminDroneForm.classList.toggle('hidden'); });
-    document.getElementById('adminDroneCancelBtn').addEventListener('click', () => adminDroneForm.classList.add('hidden'));
-    function renderAdminDroneList() {
-      const container = document.getElementById('adminDroneList');
-      container.innerHTML = siteState.drone.map((d) => `
-        <div class="flex flex-col overflow-hidden rounded-xl border border-beige/20 bg-[#3a0d19]/40">
-          <div class="relative h-28 w-full bg-[#1c050c]">${d.image ? `<img src="${escapeHtml(d.image)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : ''}</div>
-          <div class="flex flex-1 flex-col p-3.5"><h5 class="font-serif text-lg text-beige-light">${escapeHtml(d.title || d.location || 'Untitled')}</h5><div class="mt-3 flex gap-2"><button type="button" data-edit-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-beige/30 py-1.5 text-[10px] uppercase text-beige">Edit</button><button type="button" data-del-drone="${escapeHtml(d.id)}" class="flex-1 rounded-full border border-rose-300/35 py-1.5 text-[10px] uppercase text-rose-200">Delete</button></div></div>
-        </div>`).join('');
-      container.querySelectorAll('[data-edit-drone]').forEach((btn) => btn.addEventListener('click', () => {
-        const d = siteState.drone.find((x) => x.id === btn.getAttribute('data-edit-drone'));
-        if (!d) return;
-        document.getElementById('droneItemId').value = d.id; document.getElementById('droneTitleInput').value = d.title || '';
-        document.getElementById('droneLocationInput').value = d.location; document.getElementById('droneAltInput').value = d.alt;
-        document.getElementById('droneImageInput').value = d.image || ''; document.getElementById('droneDescInput').value = d.desc || '';
-        adminDroneForm.classList.remove('hidden');
-      }));
-      container.querySelectorAll('[data-del-drone]').forEach((btn) => btn.addEventListener('click', () => {
-        siteState.drone = siteState.drone.filter((x) => x.id !== btn.getAttribute('data-del-drone'));
-        saveSiteState(); renderDroneSection(); renderAdminDroneList(); showToast('Drone shot removed');
-      }));
-    }
-    adminDroneForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const id = document.getElementById('droneItemId').value;
-      const uploaded = await readFileAsDataURL(document.getElementById('droneFileInput'));
-      const payload = { id: id || `d_${Date.now()}`, title: document.getElementById('droneTitleInput').value.trim(), location: document.getElementById('droneLocationInput').value.trim(), alt: document.getElementById('droneAltInput').value.trim(), image: uploaded || document.getElementById('droneImageInput').value.trim(), desc: document.getElementById('droneDescInput').value.trim() };
-      if (id) { const idx = siteState.drone.findIndex((x) => x.id === id); if (idx !== -1) siteState.drone[idx] = payload; } else siteState.drone.unshift(payload);
-      saveSiteState(); renderDroneSection(); renderAdminDroneList(); adminDroneForm.classList.add('hidden'); showToast('Drone shot saved');
-    });
-
-    function populateAdminSettingsForm() {
-      const s = siteState.settings;
-      document.getElementById('settingHeroHeadline').value = s.heroHeadline;
-      document.getElementById('settingHeroSubtitle').value = s.heroSubtitle;
-      document.getElementById('settingProfileBio1').value = s.profileBio1;
-      document.getElementById('settingProfileBio2').value = s.profileBio2;
-      document.getElementById('settingProfileSpecialties').value = s.profileSpecialties;
-      document.getElementById('settingContactEmail').value = s.contactEmail;
-      document.getElementById('settingContactPhone').value = s.contactPhone;
-      document.getElementById('settingContactInstagram').value = s.contactInstagram;
-      document.getElementById('adminServicesEditor').innerHTML = s.services.map((srv, idx) => `
-        <div class="rounded-lg border border-beige/15 bg-[#23070e]/60 p-3.5">
-          <span class="text-[10px] tracking-[0.2em] text-[#d4b98c]">Service ${escapeHtml(srv.num)}</span>
-          <input type="text" data-srv-title="${idx}" value="${escapeHtml(srv.title)}" class="contact-input mt-1.5 w-full rounded-lg px-3 py-2 text-sm" />
-          <textarea rows="2" data-srv-desc="${idx}" class="contact-input mt-2 w-full rounded-lg px-3 py-2 text-xs">${escapeHtml(srv.desc)}</textarea>
-        </div>`).join('');
-    }
-    document.getElementById('adminSettingsForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const s = siteState.settings;
-      s.heroHeadline = document.getElementById('settingHeroHeadline').value.trim() || s.heroHeadline;
-      s.heroSubtitle = document.getElementById('settingHeroSubtitle').value.trim();
-      s.profileBio1 = document.getElementById('settingProfileBio1').value.trim();
-      s.profileBio2 = document.getElementById('settingProfileBio2').value.trim();
-      s.profileSpecialties = document.getElementById('settingProfileSpecialties').value.trim();
-      s.contactEmail = document.getElementById('settingContactEmail').value.trim();
-      s.contactPhone = document.getElementById('settingContactPhone').value.trim();
-      s.contactInstagram = document.getElementById('settingContactInstagram').value.trim();
-      s.services = s.services.map((srv, idx) => ({ ...srv, title: document.querySelector(`[data-srv-title="${idx}"]`).value.trim(), desc: document.querySelector(`[data-srv-desc="${idx}"]`).value.trim() }));
-      saveSiteState(); renderSiteSettings(); showToast('Site content saved');
-    });
-    document.getElementById('adminPasswordChangeForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pw1 = document.getElementById('newAdminPassword').value;
-      if (pw1 !== document.getElementById('confirmAdminPassword').value) return showToast('Passwords do not match');
-      localStorage.setItem(PASSWORD_KEY, pw1); saveSiteState(); e.target.reset(); showToast('Admin password updated');
-    });
-
-    const resetDefaultActions = document.getElementById('resetDefaultActions');
-    function bindResetButton() {
-      const btn = document.getElementById('resetDefaultsBtn');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        resetDefaultActions.innerHTML = `<button id="confirmResetYes" type="button" class="rounded-full bg-rose-500 px-4 py-2 text-[10px] font-semibold uppercase text-white">Confirm Reset</button><button id="confirmResetNo" type="button" class="rounded-full border border-beige/30 px-4 py-2 text-[10px] uppercase text-beige">Cancel</button>`;
-        document.getElementById('confirmResetYes').addEventListener('click', () => {
-          localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(PASSWORD_KEY); siteState = getDefaultState();
-          if (db && isCloudConnected) saveSiteState();
-          renderAllLiveContent(); renderAdminGalleryList(); renderAdminVideoList(); renderAdminDroneList(); populateAdminSettingsForm();
-          resetDefaultActions.innerHTML = `<button id="resetDefaultsBtn" type="button" class="rounded-full border border-rose-300/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-rose-200">Reset to Defaults</button>`;
-          bindResetButton(); showToast('Restored all default content');
-        });
-        document.getElementById('confirmResetNo').addEventListener('click', () => {
-          resetDefaultActions.innerHTML = `<button id="resetDefaultsBtn" type="button" class="rounded-full border border-rose-300/40 px-4 py-2 text-[10px] uppercase tracking-[0.2em] text-rose-200">Reset to Defaults</button>`;
-          bindResetButton();
-        });
-      });
-    }
-    bindResetButton();
-  
     document.addEventListener('keydown', (e) => {
       const lightboxOpen = lightboxModal && !lightboxModal.classList.contains('hidden');
       if (e.key === 'Escape') {
         if (lightboxOpen) closeLightbox();
         if (videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
-        if (adminModal && !adminModal.classList.contains('hidden')) closeAdminModal();
       } else if (lightboxOpen && e.key === 'ArrowRight') {
         nextLightbox();
       } else if (lightboxOpen && e.key === 'ArrowLeft') {
         prevLightbox();
       }
-    });  
+    });
   </script>
 </body>
 </html>
