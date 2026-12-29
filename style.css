@@ -1,0 +1,454 @@
+/* Base setup */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #2B0A13;
+  color: #F5EFE4;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #2B0A13;
+}
+
+/* Moody dimmed camera-lens background with deep wine gradient overlay */
+.hero-bg {
+  background-image:
+    radial-gradient(circle at 28% 42%, rgba(61, 15, 28, 0.58) 0%, rgba(43, 10, 19, 0.90) 68%, rgba(28, 5, 12, 0.97) 100%),
+    linear-gradient(125deg, rgba(28, 5, 12, 0.88) 0%, rgba(61, 15, 28, 0.62) 55%, rgba(28, 5, 12, 0.92) 100%),
+    url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle film grain texture overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(234, 224, 206, 0.055) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* Fixed frosted glass header */
+.glass-header {
+  background: rgba(43, 10, 19, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(234, 224, 206, 0.14);
+}
+
+/* Animated warm beige underline for navigation links */
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background-color: #EAE0CE;
+  transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Strict 2-column side-by-side desktop grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.35fr);
+  gap: 2.25rem;
+  align-items: center;
+  width: 96%;
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+/* Prominent framed slideshow container */
+.slideshow-frame {
+  height: min(78vh, 660px);
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid rgba(234, 224, 206, 0.3);
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+  position: relative;
+  background-color: #1C050C;
+}
+
+/* Individual slide transitions: 2s crossfade + subtle Ken Burns zoom */
+.slide-item {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 0.85s ease-in-out;
+  pointer-events: none;
+}
+.slide-item.active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+.slide-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.0);
+  transition: transform 2.5s ease-out;
+}
+.slide-item.active img {
+  transform: scale(1.06);
+}
+
+/* Entrance animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.22s; }
+.delay-3 { animation-delay: 0.36s; }
+.delay-4 { animation-delay: 0.48s; }
+
+/* Responsive stacking for tablet / mobile */
+/* Responsive stacking for tablet / mobile (Desktop stays 100% unchanged) */
+@media (max-width: 900px) {
+  #home {
+    padding-top: 5.25rem;
+    padding-bottom: 1.5rem;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    width: 100%;
+  }
+  #heroEyebrowText {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+  }
+  #heroHeadlineText {
+    font-size: 2.35rem;
+    line-height: 1.02;
+    margin-top: 0.5rem;
+  }
+  #heroSubtitleText {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-top: 0.5rem;
+  }
+  #home .delay-4 {
+    margin-top: 0.9rem;
+  }
+  #home .delay-4 a {
+    padding: 0.7rem 1.25rem;
+    font-size: 10px;
+  }
+  .slideshow-frame {
+    height: min(38vh, 300px);
+  }
+}
+
+/* Toast notification */
+#toast {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Slide 2: Portfolio Section Styles */
+.portfolio-section {
+  background: linear-gradient(180deg, #2D0711 0%, #3F0C19 52%, #2B0A13 100%);
+  border-top: 1px solid rgba(234, 224, 206, 0.16);
+}
+
+.filter-btn {
+  position: relative;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #CFC2AA;
+  padding: 0.25rem 0;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.filter-btn:hover {
+  color: #F5EFE4;
+  background: transparent;
+  border-bottom-color: rgba(232, 220, 200, 0.55);
+}
+.filter-btn.active {
+  color: #F5EFE4;
+  background: transparent;
+  box-shadow: none;
+  border-bottom: 1.5px solid #E8DCC8;
+  font-weight: 500;
+}
+
+/* Natural Masonry Gallery Layout: 2 columns on mobile, 3 on desktop */
+.portfolio-masonry {
+  column-count: 2;
+  column-gap: 0.55rem;
+}
+@media (min-width: 640px) {
+  .portfolio-masonry {
+    column-count: 2;
+    column-gap: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .portfolio-masonry {
+    column-count: 3;
+    column-gap: 1.15rem;
+  }
+}
+
+.portfolio-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: 0.55rem;
+  break-inside: avoid;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgba(234, 224, 206, 0.2);
+  background-color: #1C050C;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+@media (min-width: 640px) {
+  .portfolio-card {
+    margin-bottom: 1.15rem;
+  }
+}
+
+/* Preset heights used ONLY for empty placeholder cards */
+.portfolio-card.size-portrait { aspect-ratio: 4 / 5; }
+.portfolio-card.size-tall { aspect-ratio: 3 / 4; }
+.portfolio-card.size-xtall { aspect-ratio: 2 / 3; }
+.portfolio-card.size-wide { aspect-ratio: 4 / 3; }
+
+/* Uploaded photos automatically keep their full natural aspect ratio (no cropping) */
+.portfolio-card.has-photo {
+  aspect-ratio: auto;
+}
+.portfolio-card.has-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portfolio-card.has-photo:hover img {
+  transform: scale(1.04);
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(234, 224, 206, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.portfolio-card .card-overlay {
+  background: linear-gradient(180deg, transparent 42%, rgba(28, 5, 12, 0.88) 100%);
+  transition: opacity 0.35s ease;
+}
+.portfolio-card .card-art {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portfolio-card:hover .card-art {
+  transform: scale(1.06);
+}
+.portfolio-card.has-photo:hover .card-art {
+  transform: none;
+}
+.portfolio-card.is-hidden {
+  display: none;
+}
+
+/* Slide 3: Videography Section Styles */
+.videography-section {
+  background: linear-gradient(180deg, #2B0A13 0%, #3A0B18 52%, #240710 100%);
+  border-top: 1px solid rgba(234, 224, 206, 0.16);
+}
+
+.reel-banner {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 220, 200, 0.25);
+  background-color: #1C050C;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.reel-banner:hover {
+  border-color: rgba(232, 220, 200, 0.55);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
+}
+.reel-banner .reel-art,
+.video-card .video-art {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reel-banner:hover .reel-art,
+.video-card:hover .video-art {
+  transform: scale(1.04);
+}
+
+.play-circle {
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.reel-banner:hover .play-circle,
+.video-card:hover .play-circle {
+  transform: scale(1.08);
+  background-color: #E8DCC8;
+  color: #2B0A13;
+  border-color: #E8DCC8;
+}
+
+.video-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.video-card:hover {
+  transform: translateY(-4px);
+}
+.video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 220, 200, 0.2);
+  background-color: #1C050C;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.video-card:hover .video-thumb {
+  border-color: rgba(232, 220, 200, 0.5);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Slide 4: Drone Shots Section Styles */
+.drone-section {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(74, 14, 30, 0.9) 0%, rgba(58, 11, 24, 0.96) 52%, #20050C 100%);
+  border-top: 1px solid rgba(234, 224, 206, 0.16);
+}
+
+.drone-banner {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 220, 200, 0.25);
+  background-color: #1C050C;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.drone-banner:hover {
+  border-color: rgba(232, 220, 200, 0.55);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
+}
+
+.drone-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 220, 200, 0.2);
+  background-color: #1C050C;
+  aspect-ratio: 16 / 9;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.drone-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 220, 200, 0.5);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.drone-banner .drone-art,
+.drone-card .drone-art {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drone-banner:hover .drone-art,
+.drone-card:hover .drone-art {
+  transform: scale(1.05);
+}
+
+/* Slide 5: Profile / About Section Styles */
+.profile-section {
+  background:
+    radial-gradient(circle at 20% 50%, rgba(88, 17, 36, 0.45) 0%, rgba(43, 10, 19, 0.96) 55%, #1F050C 100%);
+  border-top: 1px solid rgba(234, 224, 206, 0.16);
+}
+
+.profile-portrait-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 220, 200, 0.28);
+  background-color: #1C050C;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+}
+
+/* Slide 6: Services Section Styles */
+.services-section {
+  background: linear-gradient(180deg, #1F050C 0%, #380A16 50%, #240710 100%);
+  border-top: 1px solid rgba(234, 224, 206, 0.16);
+}
+
+.service-cell {
+  border-color: rgba(232, 220, 200, 0.22);
+  transition: background-color 0.35s ease;
+}
+.service-cell:hover {
+  background-color: rgba(84, 22, 40, 0.42);
+}
+
+/* Slide 7: Contact Section Styles */
+.contact-section {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(58, 13, 25, 0.65) 0%, rgba(35, 7, 14, 0.96) 58%, #1A040A 100%);
+  border-top: 1px solid rgba(232, 220, 200, 0.16);
+}
+
+.contact-card {
+  background-color: rgba(58, 13, 25, 0.45);
+  border: 1px solid rgba(232, 220, 200, 0.18);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.contact-card:hover {
+  border-color: rgba(232, 220, 200, 0.42);
+  background-color: rgba(58, 13, 25, 0.72);
+}
+
+.contact-input {
+  background-color: rgba(28, 5, 12, 0.72);
+  border: 1px solid rgba(232, 220, 200, 0.18);
+  color: #F5EFE4;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.contact-input::placeholder {
+  color: rgba(207, 194, 170, 0.48);
+}
+.contact-input:focus {
+  outline: none;
+  border-color: #d4b98c;
+  box-shadow: 0 0 0 1px rgba(212, 185, 140, 0.35);
+}
