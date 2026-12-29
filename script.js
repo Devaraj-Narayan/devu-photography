@@ -410,7 +410,7 @@ function renderGallerySection() {
     const catLabel = CATEGORY_LABELS[item.category] || item.category;
     const grad = GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits;
     const isHidden = activeGalleryFilter !== 'all' && item.category !== activeGalleryFilter ? 'is-hidden' : '';
-    const titleHtml = item.title ? `<h3 class="mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3>` : '';
+    const titleHtml = item.title ? `<h3 class="hidden sm:block mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3>` : '';
 
     if (item.image) {
       return `
@@ -418,8 +418,8 @@ function renderGallerySection() {
           <div class="card-art w-full" style="background: ${grad};">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || catLabel)}" class="block w-full h-auto" onerror="this.style.display='none';" />
           </div>
-          <div class="card-overlay hidden sm:block absolute inset-0 pointer-events-none"></div>
-          <div class="hidden sm:block absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+          <div class="card-overlay absolute inset-0 pointer-events-none"></div>
+          <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5"><span class="text-[8px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-beige leading-tight block">${escapeHtml(catLabel)}</span>${titleHtml}</div>
         </button>`;
     }
 
@@ -429,8 +429,8 @@ function renderGallerySection() {
         <div class="card-art absolute inset-0" style="background: ${grad};">
           <svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="76" stroke="#EAE0CE" stroke-width="1.1"/><circle cx="200" cy="200" r="46" stroke="#EAE0CE" stroke-width="0.7" stroke-dasharray="4 6"/></svg>
         </div>
-        <div class="card-overlay hidden sm:block absolute inset-0"></div>
-        <div class="hidden sm:block absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+        <div class="card-overlay absolute inset-0"></div>
+        <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5"><span class="text-[8px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-beige leading-tight block">${escapeHtml(catLabel)}</span>${titleHtml}</div>
       </button>`;
   }).join('');
   grid.querySelectorAll('.portfolio-card').forEach((card) => card.addEventListener('click', () => openLightbox(card)));
