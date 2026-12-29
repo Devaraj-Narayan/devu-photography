@@ -184,20 +184,9 @@ body {
     height: min(44vh, 360px);
   }
 
-  /* Smaller gallery card text on mobile (3-column layout) */
+  /* Hide gallery card titles & overlays on mobile (still visible in lightbox on tap) */
   .portfolio-card .card-overlay {
-    padding: 0.45rem !important;
-  }
-  .portfolio-card .card-overlay p {
-    font-size: 7px !important;
-    letter-spacing: 0.12em !important;
-    line-height: 1.2 !important;
-  }
-  .portfolio-card .card-overlay h3 {
-    font-size: 11px !important;
-    line-height: 1.15 !important;
-    margin-top: 0.15rem !important;
-    word-break: break-word;
+    display: none !important;
   }
 }
 
