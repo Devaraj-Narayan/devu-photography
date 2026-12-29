@@ -183,11 +183,6 @@ body {
   .slideshow-frame {
     height: min(44vh, 360px);
   }
-
-  /* Hide gallery card titles & overlays on mobile (still visible in lightbox on tap) */
-  .portfolio-card .card-overlay {
-    display: none !important;
-  }
 }
 
 /* Toast notification */
