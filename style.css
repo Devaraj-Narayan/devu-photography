@@ -10,6 +10,15 @@ html {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
+/* Keep section titles visible below the fixed header on anchor click */
+#portfolio,
+#videography,
+#about,
+#services,
+#contact {
+  scroll-margin-top: 76px;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -48,6 +57,7 @@ body {
   object-fit: cover;
   filter: contrast(1.08);
 }
+
 /* Animated warm beige underline for navigation links */
 .nav-link {
   position: relative;
@@ -188,9 +198,11 @@ body {
   padding-bottom: 3rem !important;
 }
 
-/* Tighten space above the filter row and grid */
+/* Tighten space above and between the filter rows */
 #portfolioFilters {
   margin-top: 1.5rem !important;
+  row-gap: 0.2rem !important;
+  column-gap: 1.15rem !important;
 }
 #portfolioGrid {
   margin-top: 1.75rem !important;
@@ -204,7 +216,8 @@ body {
   background: transparent;
   box-shadow: none;
   color: #CFC2AA;
-  padding: 0.25rem 0;
+  padding: 0.1rem 0;
+  line-height: 1.25;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 .filter-btn:hover {
