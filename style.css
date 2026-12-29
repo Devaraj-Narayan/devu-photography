@@ -134,8 +134,9 @@ body {
 /* Responsive stacking for tablet / mobile (Desktop stays unchanged) */
 @media (max-width: 900px) {
   #home {
-    padding-top: 5.25rem;
-    padding-bottom: 1.5rem;
+    align-items: flex-start;
+    padding-top: 4.5rem;
+    padding-bottom: 1.25rem;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -164,7 +165,7 @@ body {
     font-size: 10px;
   }
   .slideshow-frame {
-    height: min(38vh, 300px);
+    height: min(44vh, 360px);
   }
 }
 
