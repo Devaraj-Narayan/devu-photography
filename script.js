@@ -54,20 +54,16 @@ const siteState = {
     { id: 'g11', title: 'Chrome & Shadow', category: 'auto-expo', desc: 'Sculpted showroom reflections, aggressive lines, and precision automotive lighting.', image: '' },
   ],
   videos: [
-    { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Pre-Wedding Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
+    // 1st item = WIDE featured video
+    { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Featured Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
+    // 2nd & 3rd items = 2 SMALL video cards
     { id: 'v2', title: 'Commercial Brand Story', category: 'Commercial', duration: '01:58', file: 'videos/commercial-brand-story.mp4', thumb: '', desc: 'Crisp macro motion and moody studio lighting crafted for modern luxury labels.' },
     { id: 'v3', title: 'Live Event Aftermovie', category: 'Events', duration: '02:34', file: 'videos/live-event-aftermovie.mp4', thumb: '', desc: 'High-energy stage cuts, crowd euphoria, and rhythmic sound design from a live gala.' },
-    { id: 'v4', title: 'Editorial Model Teaser', category: 'Fashion & Model', duration: '01:15', file: 'videos/editorial-model-teaser.mp4', thumb: '', desc: 'Slow-motion fashion choreography bathed in sculpted deep-wine studio contrast.' },
-    { id: 'v5', title: 'Culinary Motion Reel', category: 'Food Film', duration: '01:42', file: 'videos/culinary-motion-reel.mp4', thumb: '', desc: 'Sensory tabletop pours, warm steam, and artisan plating filmed at 120fps.' },
-    { id: 'v6', title: 'Destination Wedding Highlights', category: 'Wedding Highlights', duration: '05:08', file: 'videos/destination-wedding-highlights.mp4', thumb: '', desc: 'Three days of celebration, heartfelt speeches, and royal twilight ceremonies.' },
   ],
   drone: [
-    { id: 'd1', title: 'Heritage Estate Top-Down', location: 'Mysuru · Top-Down', alt: '95m', image: '', desc: "Symmetrical bird's-eye framing of heritage courtyards, lawns, and warm stone architecture." },
-    { id: 'd2', title: 'Twilight City Skyline', location: 'Bengaluru · Dusk', alt: '115m', image: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
-    { id: 'd3', title: 'Misty Coffee Trails', location: 'Coorg · Morning', alt: '108m', image: '', desc: 'Winding plantation paths emerging softly through morning mountain mist.' },
-    { id: 'd4', title: 'Destination Wedding Lawn', location: 'Udaipur · Evening', alt: '75m', image: '', desc: 'An overhead view of candlelit mandap arrangements surrounded by regal gardens.' },
-    { id: 'd5', title: 'Mountain Highway Curve', location: 'Chikmagalur · Ridge', alt: '120m', image: '', desc: 'Dramatic S-curve asphalt sweeping across deep ridges and twilight shadows.' },
-    { id: 'd6', title: 'Temple Courtyard Symmetry', location: 'Hampi · Heritage', alt: '88m', image: '', desc: 'Geometric precision showcasing carved gopurams and timeless sandstone geometry.' },
+    // 2 Drone video cards
+    { id: 'd1', title: 'Coastal Cliffside Aerial', category: '4K Aerial · 120m', duration: '01:24', file: 'videos/drone-coastal.mp4', thumb: '', desc: 'Sweeping coastal panorama where warm golden light meets the deep ridges of the shoreline.' },
+    { id: 'd2', title: 'Twilight City Skyline', category: 'Bengaluru · Dusk', duration: '01:10', file: 'videos/drone-skyline.mp4', thumb: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
   ],
   settings: {
     heroHeadline: 'YOUR|STORY,|THROUGH|MY LENS',
@@ -248,13 +244,6 @@ if (lightboxStage) {
   }, { passive: true });
 }
 
-document.querySelectorAll('.drone-banner.drone-trigger').forEach((card) => {
-  card.addEventListener('click', () => {
-    const allDrones = Array.from(document.querySelectorAll('#drone-shots .drone-trigger'));
-    openLightbox(card, allDrones);
-  });
-});
-
 if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
 if (lightboxModal) {
   lightboxModal.addEventListener('click', (e) => {
@@ -429,8 +418,8 @@ function renderGallerySection() {
           <div class="card-art w-full" style="background: ${grad};">
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || catLabel)}" class="block w-full h-auto" onerror="this.style.display='none';" />
           </div>
-          <div class="card-overlay absolute inset-0 pointer-events-none"></div>
-          <div class="absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+          <div class="card-overlay hidden sm:block absolute inset-0 pointer-events-none"></div>
+          <div class="hidden sm:block absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
         </button>`;
     }
 
@@ -440,48 +429,91 @@ function renderGallerySection() {
         <div class="card-art absolute inset-0" style="background: ${grad};">
           <svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="76" stroke="#EAE0CE" stroke-width="1.1"/><circle cx="200" cy="200" r="46" stroke="#EAE0CE" stroke-width="0.7" stroke-dasharray="4 6"/></svg>
         </div>
-        <div class="card-overlay absolute inset-0"></div>
-        <div class="absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+        <div class="card-overlay hidden sm:block absolute inset-0"></div>
+        <div class="hidden sm:block absolute inset-x-0 bottom-0 p-5"><span class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(catLabel)}</span>${titleHtml}</div>
       </button>`;
   }).join('');
   grid.querySelectorAll('.portfolio-card').forEach((card) => card.addEventListener('click', () => openLightbox(card)));
 }
 
 function renderVideographySection() {
+  const featured = document.getElementById('videographyFeatured');
   const grid = document.getElementById('videographyGrid');
-  if (!grid) return;
-  grid.innerHTML = siteState.videos.map((v) => {
-    const mediaHtml = v.thumb ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title || v.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="240" cy="135" r="64" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
-    const titleHtml = v.title ? `<h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3>` : '';
-    return `
-      <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(v.title || '')}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc || '')}">
-        <div class="video-thumb"><div class="video-art absolute inset-0" style="background: radial-gradient(circle at 60% 35%, #6e2336 0%, #3A0B18 58%, #160409 100%);">${mediaHtml}</div><div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div><span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(v.duration)}</span><span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100"><svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg></span></div>
-        <div class="mt-3.5"><p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p>${titleHtml}</div>
+  if (!siteState.videos.length) return;
+
+  // 1st video: wide banner layout
+  if (featured) {
+    const v = siteState.videos[0];
+    const mediaHtml = v.thumb
+      ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title || v.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+      : `<svg class="h-full w-full opacity-25" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="480" cy="270" r="110" stroke="#E8DCC8" stroke-width="1.2"/></svg>`;
+
+    featured.innerHTML = `
+      <button type="button" class="video-trigger reel-banner group block w-full text-left focus:outline-none" data-title="${escapeHtml(v.title || '')}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc || '')}">
+        <div class="reel-art absolute inset-0" style="background: radial-gradient(circle at 65% 35%, #7c2b3c 0%, #4A0E1E 48%, #1C050C 100%);">${mediaHtml}</div>
+        <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+        <span class="absolute right-4 top-4 rounded-full border border-beige/40 bg-wine-darkest/75 px-3 py-1 text-[10px] tracking-[0.18em] text-beige-light backdrop-blur-sm">${escapeHtml(v.duration)}</span>
+        <span class="play-circle absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/70 bg-wine-darkest/55 text-beige-light backdrop-blur-sm">
+          <svg class="ml-0.5 h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+        </span>
+        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+          <p class="text-[10px] uppercase tracking-[0.26em] text-beige">${escapeHtml(v.category)}</p>
+          <h3 class="mt-1 font-serif text-2xl tracking-wide text-beige-light sm:text-3xl">${escapeHtml(v.title)}</h3>
+        </div>
       </button>`;
-  }).join('');
-  grid.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
+    featured.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
+  }
+
+  // Remaining 2 videos: small cards side-by-side
+  if (grid) {
+    grid.innerHTML = siteState.videos.slice(1, 3).map((v) => {
+      const mediaHtml = v.thumb
+        ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title || v.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+        : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="240" cy="135" r="64" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+      return `
+        <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(v.title || '')}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc || '')}">
+          <div class="video-thumb">
+            <div class="video-art absolute inset-0" style="background: radial-gradient(circle at 60% 35%, #6e2336 0%, #3A0B18 58%, #160409 100%);">${mediaHtml}</div>
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div>
+            <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(v.duration)}</span>
+            <span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100">
+              <svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+            </span>
+          </div>
+          <div class="mt-3.5">
+            <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p>
+            <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3>
+          </div>
+        </button>`;
+    }).join('');
+    grid.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
+  }
 }
 
 function renderDroneSection() {
   const grid = document.getElementById('droneGrid');
   if (!grid) return;
-  grid.innerHTML = siteState.drone.map((d) => {
-    const mediaHtml = d.image ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(d.title || d.location)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />` : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="45" width="260" height="180" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
-    const titleHtml = d.title ? `<h3 class="mt-0.5 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3>` : '';
+  grid.innerHTML = siteState.drone.slice(0, 2).map((d) => {
+    const mediaHtml = d.thumb
+      ? `<img src="${escapeHtml(d.thumb)}" alt="${escapeHtml(d.title || d.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+      : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="45" width="260" height="180" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
     return `
-      <button type="button" class="drone-trigger drone-card group w-full text-left focus:outline-none" data-title="${escapeHtml(d.title || '')}" data-category-label="${escapeHtml(d.location)} · ${escapeHtml(d.alt)}" data-desc="${escapeHtml(d.desc || '')}">
-        <div class="drone-art absolute inset-0 object-cover" style="background: radial-gradient(circle at 50% 50%, #6b1d33 0%, #3A0B18 60%, #170409 100%);">${mediaHtml}</div>
-        <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
-        <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[9px] uppercase tracking-[0.18em] text-beige-light">${escapeHtml(d.alt)}</span>
-        <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5"><p class="text-[10px] uppercase tracking-[0.22em] text-beige">${escapeHtml(d.location)}</p>${titleHtml}</div>
+      <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(d.title || '')}" data-category="${escapeHtml(d.category)}" data-duration="${escapeHtml(d.duration)}" data-seconds="${durationToSeconds(d.duration)}" data-file="${escapeHtml(d.file || 'videos/drone.mp4')}" data-desc="${escapeHtml(d.desc || '')}">
+        <div class="video-thumb">
+          <div class="video-art absolute inset-0" style="background: radial-gradient(circle at 50% 50%, #6b1d33 0%, #3A0B18 60%, #170409 100%);">${mediaHtml}</div>
+          <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div>
+          <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(d.duration)}</span>
+          <span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100">
+            <svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+          </span>
+        </div>
+        <div class="mt-3.5">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(d.category)}</p>
+          <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3>
+        </div>
       </button>`;
   }).join('');
-  grid.querySelectorAll('.drone-trigger').forEach((card) => {
-    card.addEventListener('click', () => {
-      const allDrones = Array.from(document.querySelectorAll('#drone-shots .drone-trigger'));
-      openLightbox(card, allDrones);
-    });
-  });
+  grid.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
 }
 
 function renderSiteSettings() {
