@@ -131,8 +131,7 @@ body {
 .delay-3 { animation-delay: 0.36s; }
 .delay-4 { animation-delay: 0.48s; }
 
-/* Responsive stacking for tablet / mobile */
-/* Responsive stacking for tablet / mobile (Desktop stays 100% unchanged) */
+/* Responsive stacking for tablet / mobile (Desktop stays unchanged) */
 @media (max-width: 900px) {
   #home {
     padding-top: 5.25rem;
@@ -149,7 +148,7 @@ body {
   }
   #heroHeadlineText {
     font-size: 2.35rem;
-    line-height: 1.02;
+    line-height: 0.96;
     margin-top: 0.5rem;
   }
   #heroSubtitleText {
@@ -451,4 +450,13 @@ body {
   outline: none;
   border-color: #d4b98c;
   box-shadow: 0 0 0 1px rgba(212, 185, 140, 0.35);
+}
+
+/* Bold condensed hero headline font */
+#heroHeadlineText {
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: 0.015em;
+  color: #FFFFFF;
 }
