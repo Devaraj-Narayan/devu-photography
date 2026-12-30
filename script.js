@@ -41,19 +41,19 @@ function escapeHtml(text) {
 const siteState = {
   gallery: [
     // Paste your Cloudinary URLs or local paths in `image: '...'`
-    { id: 'g1', title: 'Golden Hour Gaze', category: 'portraits', desc: 'Soft natural studio lighting framed in warm wine shadows.', image: '' },
+    { id: 'g1', title: 'Where Devotion Meets the Lens', category: 'portraits', desc: 'Soft natural studio lighting framed in warm wine shadows.', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798627622/2024_03_04_04_39_IMG_7161.jpg' },
     { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', desc: 'An intimate sunset pre-wedding story captured in Bengaluru.', image: '' },
-    { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_27_IMG_5305' },
-    { id: 'g4', title: 'Spotlight Icon', category: 'celebrity', desc: 'Magazine-grade portrait styling with dramatic key lighting.', image: '' },
-    { id: 'g5', title: 'Midnight Gala', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798460081/photo3.jpg' },
+    { id: 'g3', title: 'The Outtake That Won', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_27_IMG_5305' },
+    { id: 'g4', title: 'The Legend Off-Camera', category: 'celebrity', desc: 'Magazine-grade portrait styling with dramatic key lighting.', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629083/4I6A4237.jpg' },
+    { id: 'g5', title: 'The Story in His Hands', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798460081/photo3.jpg' },
     { id: 'g6', title: 'Artisan Essence', category: 'commercial', desc: 'Precision product and brand storytelling crafted for luxury labels.', image: '' },
     { id: 'g7', title: 'Culinary Craft', category: 'food', desc: 'Moody tabletop styling highlighting textures, aroma, and warmth.', image: '' },
     { id: 'g8', title: 'Misty Horizons', category: 'nature', desc: 'Quiet landscapes bathed in twilight hues and organic stillness.', image: '' },
     { id: 'g9', title: 'Quiet Grace', category: 'portraits', desc: 'Monochrome-inspired tonal portrait celebrating genuine emotion.', image: '' },
     { id: 'g10', title: 'Final Sprint', category: 'sports', desc: 'Dynamic action framing capturing peak speed, grit, and stadium energy.', image: '' },
     { id: 'g11', title: 'Chrome & Shadow', category: 'auto-expo', desc: 'Sculpted showroom reflections, aggressive lines, and precision automotive lighting.', image: '' },
-    { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_32_IMG_5514' },
-
+    { id: 'g12', title: 'The Pause in Monochrome', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_32_IMG_5514' },
+    { id: 'g13', title: 'When the Whole Stage Moved as One', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628963/4I6A0180_copy.jpg' },
   ],
   videos: [
     // 1st item = WIDE featured video
@@ -412,7 +412,7 @@ function renderGallerySection() {
     const catLabel = CATEGORY_LABELS[item.category] || item.category;
     const grad = GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits;
     const isHidden = activeGalleryFilter !== 'all' && item.category !== activeGalleryFilter ? 'is-hidden' : '';
-    const titleHtml = item.title ? `<h3 class="hidden sm:block mt-1 font-serif text-2xl text-beige-light">${escapeHtml(item.title)}</h3>` : '';
+    const titleHtml = item.title ? `<h3 class="hidden sm:block mt-0.5 font-serif text-base lg:text-lg leading-snug text-beige-light">${escapeHtml(item.title)}</h3>` : '';
 
     if (item.image) {
       return `
