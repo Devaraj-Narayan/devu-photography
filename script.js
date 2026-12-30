@@ -1,460 +1,596 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>i.g_devu photography | Visual Storytelling</title>
-  <!-- Tailwind CSS for responsive utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cormorant Garamond / Playfair Display & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            wine: {
-              DEFAULT: '#3D0F1C',
-              deep: '#2B0A13',
-              darkest: '#1C050C',
-              soft: '#541628',
-            },
-            beige: {
-              DEFAULT: '#EAE0CE',
-              light: '#F5EFE4',
-              muted: '#CFC2AA',
-            },
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-  <!-- Your External Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=15" />
-</head>
-<body class="bg-wine-deep text-beige-light antialiased selection:bg-beige selection:text-wine-deep">
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+if (mobileMenuBtn && mobileMenu) {
+  mobileMenuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+}
 
-  <!-- ==================== FIXED HEADER ==================== -->
-  <header class="glass-header fixed top-0 left-0 right-0 z-50 w-full">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.remove('opacity-0', 'translate-y-4');
+  toast.classList.add('opacity-100', 'translate-y-0');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('opacity-100', 'translate-y-0');
+    toast.classList.add('opacity-0', 'translate-y-4');
+  }, 2600);
+}
 
-      <!-- Top Left: Rounded-Square Logo Badge + Stacked Brand Name -->
-      <a href="#home" class="group flex items-center gap-3.5 focus:outline-none sm:gap-4">
-        <div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl bg-[#F5EFE4] shadow-md sm:h-13 sm:w-13">
-          <img
-            src="devu-logo.png"
-            alt="i.g_devu Photography Logo"
-            class="brand-logo-badge h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+
+function escapeHtml(text) {
+  const d = document.createElement('div');
+  d.textContent = text || '';
+  return d.innerHTML;
+}
+
+// ==================== EDIT YOUR PORTFOLIO CONTENT HERE ====================
+const siteState = {
+  gallery: [
+    // Paste your Cloudinary URLs or local paths in `image: '...'`
+    { id: 'g1', title: 'Where Devotion Meets the Lens', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798627622/2024_03_04_04_39_IMG_7161.jpg' },
+    { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', image: '' },
+    { id: 'g3', title: 'When the Whole Stage Moved as One', category: 'events', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628963/4I6A0180_copy.jpg' },
+
+    { id: 'g4', title: 'The Outtake That Won', category: 'model', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_27_IMG_5305' },
+    { id: 'g5', title: 'The Legend Off-Camera', category: 'celebrity', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629083/4I6A4237.jpg' },
+    { id: 'g4', title: 'Old-School Elegance', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628272/2024_07_06_11_58_IMG_3732.jpg' },
+
+    { id: 'g6', title: 'Artisan Essence', category: 'commercial', image: '' },
+    { id: 'g7', title: 'Culinary Craft', category: 'food', image: '' },
+    { id: 'g14', title: 'Framed The Calm Moment', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628385/2024_07_06_12_21_IMG_3601.jpg' },
+    { id: 'g18', title: 'Shivanna in The Frame', category: 'celebrity', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629153/4I6A4625.jpg' },
+    { id: 'g4', title: 'Daylight on Urban Texture', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798627487/2024_02_21_23_30_IMG_6084.jpg' },
+
+    { id: 'g8', title: 'Misty Horizons', category: 'nature', image: '' },
+    { id: 'g4', title: 'A Voice in Focus', category: 'celebrity', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628072/2024_05_20_02_45_IMG_1035.jpg' },
+
+    { id: 'g9', title: 'Quiet Grace', category: 'portraits', image: '' },
+    { id: 'g10', title: 'Final Sprint', category: 'sports', image: '' },
+    { id: 'g11', title: 'Close-Up on Red Bull', category: 'auto-expo', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629198/4I6A4836.jpg' },
+    { id: 'g16', title: 'A Calm Path Ahead', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628734/4I6A8916.jpg' },
+    { id: 'g17', title: 'The Story in His Hands', category: 'events', image: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798460081/photo3.jpg' },
+
+    { id: 'g12', title: 'The Pause in Monochrome', category: 'model', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_32_IMG_5514' },
+    { id: 'g15', title: 'Captured in natural light', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628238/2024_07_05_16_40_IMG_3352.jpg' },
+  ],
+  videos: [
+    // 1st item = WIDE featured video
+    { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Featured Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
+    // 2nd & 3rd items = 2 SMALL video cards
+    { id: 'v2', title: 'Commercial Brand Story', category: 'Commercial', duration: '01:58', file: 'videos/commercial-brand-story.mp4', thumb: '', desc: 'Crisp macro motion and moody studio lighting crafted for modern luxury labels.' },
+    { id: 'v3', title: 'Live Event Aftermovie', category: 'Events', duration: '02:34', file: 'videos/live-event-aftermovie.mp4', thumb: '', desc: 'High-energy stage cuts, crowd euphoria, and rhythmic sound design from a live gala.' },
+  ],
+  drone: [
+    // 2 Drone video cards
+    { id: 'd1', title: 'Coastal Cliffside Aerial', category: '4K Aerial · 120m', duration: '01:24', file: 'videos/drone-coastal.mp4', thumb: '', desc: 'Sweeping coastal panorama where warm golden light meets the deep ridges of the shoreline.' },
+    { id: 'd2', title: 'Twilight City Skyline', category: 'Bengaluru · Dusk', duration: '01:10', file: 'videos/drone-skyline.mp4', thumb: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
+  ],
+  settings: {
+    heroHeadline: 'YOUR|STORY,|THROUGH|MY LENS',
+    heroSubtitle: 'We capture the little details, genuine emotions and unforgettable moments that make your story yours.',
+    profileBio1: "I'm a photographer based in Bengaluru with a passion for capturing moments and turning them into lasting memories. For me, photography is more than just taking pictures; it's about noticing the little details, capturing genuine emotions, and telling stories through my lens.",
+    profileBio2: "Through Devu Photography, I work across different styles of photography, including weddings, events, portraits, fashion, nature, and creative shoots. I enjoy meeting new people, understanding their ideas, and bringing their vision to life through my work.",
+    profileSpecialties: 'Photography, Videography, Cinematography, Editing',
+    contactEmail: 'devuphotography07@gmail.com',
+    contactPhone: '+91 9591546214',
+    contactInstagram: '@i.g_dev_07',
+    services: [
+      { num: '01', title: 'Cinematography', desc: 'Film-style visual storytelling with dynamic framing, moody lighting, and expressive motion.' },
+      { num: '02', title: 'Model / Fashion', desc: 'Editorial-inspired imagery for models, brands, creators, and personal portfolios.' },
+      { num: '03', title: 'Commercials', desc: 'Polished visual campaigns crafted to showcase products, spaces, and brands with impact.' },
+      { num: '04', title: 'Events', desc: 'Thoughtful coverage of celebrations, milestones, and memorable gatherings.' },
+      { num: '05', title: 'Pre-wedding / Wedding', desc: 'Personal stories and heartfelt traditions, capturing every emotion from start to finish.' },
+      { num: '06', title: 'Custom Shoots', desc: "Have an idea in mind? Let's bring your creative concept to life." },
+    ],
+  },
+};
+
+const CATEGORY_LABELS = {
+  portraits: 'Portraits', 'pre-wedding': 'Pre-wedding shoots', model: 'Model shoot',
+  celebrity: 'Celebrity shoot', events: 'Events', commercial: 'Commercial',
+  food: 'Food', nature: 'Nature', sports: 'Sports', 'auto-expo': 'Auto Expo',
+};
+const GALLERY_GRADIENTS = {
+  portraits: 'radial-gradient(circle at 60% 28%, #6a1d32 0%, #3A0A16 55%, #19040A 100%)',
+  'pre-wedding': 'radial-gradient(circle at 35% 30%, #7a2c38 0%, #421220 55%, #1E070E 100%)',
+  model: 'radial-gradient(circle at 50% 25%, #691a30 0%, #360D19 55%, #1A050B 100%)',
+  celebrity: 'radial-gradient(circle at 50% 22%, #7d253b 0%, #3D0F1C 55%, #18040A 100%)',
+  events: 'radial-gradient(circle at 70% 35%, #5c162a 0%, #2B0A13 60%, #160409 100%)',
+  commercial: 'radial-gradient(circle at 45% 40%, #631c30 0%, #340C17 58%, #18040A 100%)',
+  food: 'radial-gradient(circle at 50% 45%, #752736 0%, #3B0E1A 56%, #1B050B 100%)',
+  nature: 'radial-gradient(circle at 50% 35%, #521829 0%, #2B0A13 58%, #140308 100%)',
+  sports: 'radial-gradient(circle at 65% 32%, #762036 0%, #380B17 56%, #160409 100%)',
+  'auto-expo': 'radial-gradient(circle at 42% 38%, #681c30 0%, #310A15 58%, #150308 100%)',
+};
+const MASONRY_PATTERN = ['size-portrait', 'size-tall', 'size-xtall', 'size-wide', 'size-portrait', 'size-tall'];
+
+function openWhatsAppChat(customMessage) {
+  const rawPhone = siteState.settings.contactPhone ? siteState.settings.contactPhone.replace(/\D/g, '') : '919591546214';
+  const digits = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+  const greeting = customMessage || 'Hi Devu Photography, I would love to inquire about a shoot!';
+  window.open(`https://wa.me/${digits}?text=${encodeURIComponent(greeting)}`, '_blank', 'noopener,noreferrer');
+}
+
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const text = btn.getAttribute('data-copy') || '';
+    const originalLabel = btn.getAttribute('data-label') || 'COPY';
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      btn.textContent = 'COPIED';
+      showToast(`Copied: ${text}`);
+    } catch (err) {
+      showToast('Copy unavailable');
+    }
+    document.body.removeChild(textarea);
+    setTimeout(() => { btn.textContent = originalLabel; }, 1600);
+  });
+});
+
+const contactInquiryForm = document.getElementById('contactInquiryForm');
+if (contactInquiryForm) {
+  contactInquiryForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('inquiryName').value.trim();
+    const email = document.getElementById('inquiryEmail').value.trim();
+    const service = document.getElementById('inquiryService').value;
+    const details = document.getElementById('inquiryDetails').value.trim();
+    const message = `Hi Devu Photography! I would like to inquire about a shoot.\n\nName: ${name}\nEmail: ${email}\nPackage / Service: ${service}\nProject Details: ${details}`;
+    showToast('Opening WhatsApp chat...');
+    openWhatsAppChat(message);
+  });
+}
+
+// ==================== LIGHTBOX (FULLSCREEN + SWIPE) ====================
+const filterButtons = document.querySelectorAll('#portfolioFilters .filter-btn');
+const lightboxModal = document.getElementById('lightboxModal');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+const lightboxCounter = document.getElementById('lightboxCounter');
+const lightboxStage = document.getElementById('lightboxStage');
+const lightboxArt = document.getElementById('lightboxArt');
+const lightboxCategory = document.getElementById('lightboxCategory');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxDesc = document.getElementById('lightboxDesc');
+
+let lightboxItems = [];
+let currentLightboxIndex = 0;
+
+function showLightboxSlide(index) {
+  if (!lightboxItems.length) return;
+  currentLightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+  const card = lightboxItems[currentLightboxIndex];
+  const artDiv = card.querySelector('.card-art, .drone-art');
+  const imgEl = artDiv ? artDiv.querySelector('img') : null;
+
+  if (imgEl && imgEl.getAttribute('src')) {
+    lightboxArt.style.background = 'transparent';
+    lightboxArt.innerHTML = `<img src="${imgEl.getAttribute('src')}" alt="${escapeHtml(card.getAttribute('data-title') || '')}" class="max-h-[82vh] max-w-full w-auto h-auto object-contain select-none rounded-sm shadow-2xl" draggable="false" />`;
+  } else {
+    lightboxArt.style.background = artDiv ? artDiv.style.background : '#1C050C';
+    lightboxArt.innerHTML = artDiv ? artDiv.innerHTML : '';
+  }
+
+  lightboxCategory.textContent = card.getAttribute('data-category-label') || '';
+  lightboxTitle.textContent = card.getAttribute('data-title') || '';
+  lightboxDesc.textContent = card.getAttribute('data-desc') || '';
+
+  const hasMultiple = lightboxItems.length > 1;
+  if (lightboxCounter) lightboxCounter.textContent = `${String(currentLightboxIndex + 1).padStart(2, '0')} / ${String(lightboxItems.length).padStart(2, '0')}`;
+  if (lightboxPrev) lightboxPrev.classList.toggle('hidden', !hasMultiple);
+  if (lightboxNext) lightboxNext.classList.toggle('hidden', !hasMultiple);
+}
+
+function openLightbox(card, groupCards) {
+  if (!lightboxModal) return;
+  lightboxItems = Array.isArray(groupCards) && groupCards.length
+    ? groupCards
+    : Array.from(document.querySelectorAll('#portfolioGrid .portfolio-card:not(.is-hidden)'));
+  const idx = lightboxItems.indexOf(card);
+  currentLightboxIndex = idx >= 0 ? idx : 0;
+
+  showLightboxSlide(currentLightboxIndex);
+  lightboxModal.classList.remove('hidden');
+  lightboxModal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  if (!lightboxModal) return;
+  lightboxModal.classList.add('hidden');
+  lightboxModal.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function nextLightbox() {
+  if (lightboxItems.length > 1) showLightboxSlide(currentLightboxIndex + 1);
+}
+
+function prevLightbox() {
+  if (lightboxItems.length > 1) showLightboxSlide(currentLightboxIndex - 1);
+}
+
+if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); prevLightbox(); });
+if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); nextLightbox(); });
+
+let swipeStartX = 0;
+let swipeStartY = 0;
+let isSwiping = false;
+
+if (lightboxStage) {
+  lightboxStage.addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
+    swipeStartX = e.touches[0].clientX;
+    swipeStartY = e.touches[0].clientY;
+    isSwiping = true;
+  }, { passive: true });
+
+  lightboxStage.addEventListener('touchend', (e) => {
+    if (!isSwiping || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - swipeStartX;
+    const dy = e.changedTouches[0].clientY - swipeStartY;
+    isSwiping = false;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) nextLightbox();
+      else prevLightbox();
+    }
+  }, { passive: true });
+}
+
+if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+if (lightboxModal) {
+  lightboxModal.addEventListener('click', (e) => {
+    if (e.target === lightboxModal || e.target === lightboxStage || e.target === lightboxArt) closeLightbox();
+  });
+}
+
+// ==================== VIDEO PREVIEW MODAL ====================
+const videoModal = document.getElementById('videoModal');
+const videoModalClose = document.getElementById('videoModalClose');
+const videoModalArt = document.getElementById('videoModalArt');
+const videoModalTitle = document.getElementById('videoModalTitle');
+const videoModalCategory = document.getElementById('videoModalCategory');
+const videoModalDesc = document.getElementById('videoModalDesc');
+const videoFileHint = document.getElementById('videoFileHint');
+const videoPlayStateLabel = document.getElementById('videoPlayStateLabel');
+const videoPlayToggle = document.getElementById('videoPlayToggle');
+const videoPlayIcon = document.getElementById('videoPlayIcon');
+const videoPauseIcon = document.getElementById('videoPauseIcon');
+const videoMuteToggle = document.getElementById('videoMuteToggle');
+const videoVolIcon = document.getElementById('videoVolIcon');
+const videoMuteIcon = document.getElementById('videoMuteIcon');
+const videoProgressTrack = document.getElementById('videoProgressTrack');
+const videoProgressFill = document.getElementById('videoProgressFill');
+const videoTimeDisplay = document.getElementById('videoTimeDisplay');
+
+let isVideoPlaying = false;
+let isVideoMuted = false;
+let videoElapsed = 0;
+let videoTotalSeconds = 225;
+let videoTimer = null;
+
+function formatTime(totalSec) {
+  return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(Math.floor(totalSec % 60)).padStart(2, '0')}`;
+}
+
+function durationToSeconds(str) {
+  const parts = String(str || '03:00').split(':').map(Number);
+  return (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) ? parts[0] * 60 + parts[1] : 180;
+}
+
+function updateVideoUI() {
+  const pct = videoTotalSeconds > 0 ? (videoElapsed / videoTotalSeconds) * 100 : 0;
+  if (videoProgressFill) videoProgressFill.style.width = `${Math.min(100, pct)}%`;
+  if (videoTimeDisplay) videoTimeDisplay.textContent = `${formatTime(videoElapsed)} / ${formatTime(videoTotalSeconds)}`;
+  if (videoPlayIcon && videoPauseIcon) {
+    videoPlayIcon.classList.toggle('hidden', isVideoPlaying);
+    videoPauseIcon.classList.toggle('hidden', !isVideoPlaying);
+  }
+  if (videoPlayStateLabel) videoPlayStateLabel.textContent = isVideoPlaying ? 'Playing Offline Preview' : 'Paused · Offline Preview';
+}
+
+function stopVideoTimer() { if (videoTimer) { clearInterval(videoTimer); videoTimer = null; } }
+
+function toggleVideoPlayback(forceState) {
+  isVideoPlaying = typeof forceState === 'boolean' ? forceState : !isVideoPlaying;
+  stopVideoTimer();
+  if (isVideoPlaying) {
+    videoTimer = setInterval(() => {
+      videoElapsed += 1;
+      if (videoElapsed >= videoTotalSeconds) videoElapsed = 0;
+      updateVideoUI();
+    }, 1000);
+  }
+  updateVideoUI();
+}
+
+function openVideoModal(trigger) {
+  if (!videoModal) return;
+  const artDiv = trigger.querySelector('.reel-art, .video-art');
+  if (videoModalTitle) videoModalTitle.textContent = trigger.getAttribute('data-title') || '';
+  if (videoModalCategory) videoModalCategory.textContent = trigger.getAttribute('data-category') || '';
+  if (videoModalDesc) videoModalDesc.textContent = trigger.getAttribute('data-desc') || '';
+  if (videoFileHint) videoFileHint.innerHTML = `Drop local file at: <span class="text-beige">${escapeHtml(trigger.getAttribute('data-file') || 'videos/reel.mp4')}</span>`;
+  if (videoModalArt && artDiv) {
+    videoModalArt.style.background = artDiv.style.background;
+    videoModalArt.innerHTML = artDiv.innerHTML;
+  }
+  videoTotalSeconds = Number(trigger.getAttribute('data-seconds')) || 180;
+  videoElapsed = 0;
+  videoModal.classList.remove('hidden');
+  videoModal.classList.add('flex');
+  toggleVideoPlayback(true);
+}
+
+function closeVideoModal() {
+  if (!videoModal) return;
+  toggleVideoPlayback(false);
+  videoModal.classList.add('hidden');
+  videoModal.classList.remove('flex');
+}
+
+if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
+if (videoModal) videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+if (videoPlayToggle) videoPlayToggle.addEventListener('click', () => toggleVideoPlayback());
+if (videoMuteToggle) {
+  videoMuteToggle.addEventListener('click', () => {
+    isVideoMuted = !isVideoMuted;
+    if (videoVolIcon && videoMuteIcon) {
+      videoVolIcon.classList.toggle('hidden', isVideoMuted);
+      videoMuteIcon.classList.toggle('hidden', !isVideoMuted);
+    }
+  });
+}
+if (videoProgressTrack) {
+  videoProgressTrack.addEventListener('click', (e) => {
+    const rect = videoProgressTrack.getBoundingClientRect();
+    videoElapsed = Math.floor(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * videoTotalSeconds);
+    updateVideoUI();
+  });
+}
+
+// ==================== HERO SLIDESHOW ====================
+const slideData = [
+  { num: '01 / 05', caption: 'Live Concert Frames' },
+  { num: '02 / 05', caption: 'Celebrity Frames' },
+  { num: '03 / 05', caption: 'Modern Bridal Frames' },
+  { num: '04 / 05', caption: 'Cultural Frames' },
+  { num: '05 / 05', caption: 'Moody Landscapes' },
+];
+const slides = document.querySelectorAll('#heroSlideshow .slide-item');
+const barButtons = document.querySelectorAll('#slideBars button');
+const slideCounter = document.getElementById('slideCounter');
+const slideCaption = document.getElementById('slideCaption');
+const slideshowContainer = document.getElementById('heroSlideshow');
+const slideshowStatus = document.getElementById('slideshowStatus');
+let currentSlide = 0;
+let slideInterval = null;
+
+function goToSlide(index) {
+  slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+  barButtons.forEach((btn, i) => {
+    const bar = btn.querySelector('span');
+    if (!bar) return;
+    bar.classList.toggle('bg-beige', i === index);
+    bar.classList.toggle('bg-beige/30', i !== index);
+  });
+  if (slideCounter) slideCounter.textContent = slideData[index].num;
+  if (slideCaption) slideCaption.textContent = slideData[index].caption;
+  currentSlide = index;
+}
+
+function startSlideshow() {
+  stopSlideshow();
+  slideInterval = setInterval(() => goToSlide((currentSlide + 1) % slides.length), 2000);
+  if (slideshowStatus) slideshowStatus.textContent = 'Auto · 2s';
+}
+function stopSlideshow() { if (slideInterval) { clearInterval(slideInterval); slideInterval = null; } }
+barButtons.forEach((btn) => btn.addEventListener('click', () => { goToSlide(Number(btn.getAttribute('data-index'))); startSlideshow(); }));
+if (slideshowContainer) {
+  slideshowContainer.addEventListener('mouseenter', () => { stopSlideshow(); if (slideshowStatus) slideshowStatus.textContent = 'Paused'; });
+  slideshowContainer.addEventListener('mouseleave', startSlideshow);
+}
+goToSlide(0);
+startSlideshow();
+
+// ==================== RENDER SECTIONS ====================
+let activeGalleryFilter = 'all';
+
+function renderGallerySection() {
+  const grid = document.getElementById('portfolioGrid');
+  if (!grid) return;
+  grid.innerHTML = siteState.gallery.map((item, idx) => {
+    const catLabel = CATEGORY_LABELS[item.category] || item.category;
+    const grad = GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits;
+    const isHidden = activeGalleryFilter !== 'all' && item.category !== activeGalleryFilter ? 'is-hidden' : '';
+    const titleHtml = item.title
+      ? `<h3 class="hidden sm:block mt-0.5 font-sans text-sm lg:text-[15px] font-normal tracking-wide leading-snug text-beige-light [text-shadow:0_1px_4px_rgba(0,0,0,0.9)]">${escapeHtml(item.title)}</h3>`
+      : '';
+
+    if (item.image) {
+      return `
+        <button type="button" class="portfolio-card has-photo group w-full text-left focus:outline-none ${isHidden}" data-category="${escapeHtml(item.category)}" data-title="${escapeHtml(item.title || '')}" data-category-label="${escapeHtml(catLabel)}" data-desc="${escapeHtml(item.desc || '')}">
+          <div class="card-art w-full" style="background: ${grad};">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || catLabel)}" class="block w-full h-auto" onerror="this.style.display='none';" />
+          </div>
+          <div class="card-overlay absolute inset-0 pointer-events-none"></div>
+          <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5"><span class="text-[8px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-beige leading-tight block">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+        </button>`;
+    }
+
+    const sizeClass = MASONRY_PATTERN[idx % MASONRY_PATTERN.length];
+    return `
+      <button type="button" class="portfolio-card ${sizeClass} group w-full text-left focus:outline-none ${isHidden}" data-category="${escapeHtml(item.category)}" data-title="${escapeHtml(item.title || '')}" data-category-label="${escapeHtml(catLabel)}" data-desc="${escapeHtml(item.desc || '')}">
+        <div class="card-art absolute inset-0" style="background: ${grad};">
+          <svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="76" stroke="#EAE0CE" stroke-width="1.1"/><circle cx="200" cy="200" r="46" stroke="#EAE0CE" stroke-width="0.7" stroke-dasharray="4 6"/></svg>
         </div>
+        <div class="card-overlay absolute inset-0"></div>
+        <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5"><span class="text-[8px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-beige leading-tight block">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+      </button>`;
+  }).join('');
+  grid.querySelectorAll('.portfolio-card').forEach((card) => card.addEventListener('click', () => openLightbox(card)));
+}
 
-        <!-- Stacked Typography: i.g_devu / PHOTOGRAPHY -->
-        <div class="flex flex-col leading-none">
-          <span class="font-serif text-xl font-normal tracking-wide text-beige-light sm:text-2xl">
-            i.g_devu
+function renderVideographySection() {
+  const featured = document.getElementById('videographyFeatured');
+  const grid = document.getElementById('videographyGrid');
+  if (!siteState.videos.length) return;
+
+  // 1st video: wide banner layout
+  if (featured) {
+    const v = siteState.videos[0];
+    const mediaHtml = v.thumb
+      ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title || v.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+      : `<svg class="h-full w-full opacity-25" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="480" cy="270" r="110" stroke="#E8DCC8" stroke-width="1.2"/></svg>`;
+
+    featured.innerHTML = `
+      <button type="button" class="video-trigger reel-banner group block w-full text-left focus:outline-none" data-title="${escapeHtml(v.title || '')}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc || '')}">
+        <div class="reel-art absolute inset-0" style="background: radial-gradient(circle at 65% 35%, #7c2b3c 0%, #4A0E1E 48%, #1C050C 100%);">${mediaHtml}</div>
+        <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
+        <span class="absolute right-4 top-4 rounded-full border border-beige/40 bg-wine-darkest/75 px-3 py-1 text-[10px] tracking-[0.18em] text-beige-light backdrop-blur-sm">${escapeHtml(v.duration)}</span>
+        <span class="play-circle absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/70 bg-wine-darkest/55 text-beige-light backdrop-blur-sm">
+          <svg class="ml-0.5 h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+        </span>
+        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+          <p class="text-[10px] uppercase tracking-[0.26em] text-beige">${escapeHtml(v.category)}</p>
+          <h3 class="mt-1 font-serif text-2xl tracking-wide text-beige-light sm:text-3xl">${escapeHtml(v.title)}</h3>
+        </div>
+      </button>`;
+    featured.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
+  }
+
+  // Remaining 2 videos: small cards side-by-side
+  if (grid) {
+    grid.innerHTML = siteState.videos.slice(1, 3).map((v) => {
+      const mediaHtml = v.thumb
+        ? `<img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title || v.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+        : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="240" cy="135" r="64" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+      return `
+        <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(v.title || '')}" data-category="${escapeHtml(v.category)}" data-duration="${escapeHtml(v.duration)}" data-seconds="${durationToSeconds(v.duration)}" data-file="${escapeHtml(v.file || 'videos/reel.mp4')}" data-desc="${escapeHtml(v.desc || '')}">
+          <div class="video-thumb">
+            <div class="video-art absolute inset-0" style="background: radial-gradient(circle at 60% 35%, #6e2336 0%, #3A0B18 58%, #160409 100%);">${mediaHtml}</div>
+            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div>
+            <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(v.duration)}</span>
+            <span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100">
+              <svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+            </span>
+          </div>
+          <div class="mt-3.5">
+            <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p>
+            <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3>
+          </div>
+        </button>`;
+    }).join('');
+    grid.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
+  }
+}
+
+function renderDroneSection() {
+  const grid = document.getElementById('droneGrid');
+  if (!grid) return;
+  grid.innerHTML = siteState.drone.slice(0, 2).map((d) => {
+    const mediaHtml = d.thumb
+      ? `<img src="${escapeHtml(d.thumb)}" alt="${escapeHtml(d.title || d.category)}" class="h-full w-full object-cover" onerror="this.style.display='none';" />`
+      : `<svg class="h-full w-full opacity-30" viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="110" y="45" width="260" height="180" stroke="#E8DCC8" stroke-width="1.1"/></svg>`;
+    return `
+      <button type="button" class="video-trigger video-card group w-full text-left focus:outline-none" data-title="${escapeHtml(d.title || '')}" data-category="${escapeHtml(d.category)}" data-duration="${escapeHtml(d.duration)}" data-seconds="${durationToSeconds(d.duration)}" data-file="${escapeHtml(d.file || 'videos/drone.mp4')}" data-desc="${escapeHtml(d.desc || '')}">
+        <div class="video-thumb">
+          <div class="video-art absolute inset-0" style="background: radial-gradient(circle at 50% 50%, #6b1d33 0%, #3A0B18 60%, #170409 100%);">${mediaHtml}</div>
+          <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/80 via-transparent to-transparent"></div>
+          <span class="absolute right-3 top-3 rounded-full border border-beige/35 bg-wine-darkest/75 px-2.5 py-0.5 text-[10px] tracking-[0.18em] text-beige-light">${escapeHtml(d.duration)}</span>
+          <span class="play-circle absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-beige/65 bg-wine-darkest/55 text-beige-light opacity-85 group-hover:opacity-100">
+            <svg class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
           </span>
-          <span class="mt-1 text-[9px] font-normal uppercase tracking-[0.32em] text-beige/85 sm:text-[10px]">
-            Photography
-          </span>
         </div>
-      </a>
-
-      <!-- Top Right: Navigation Links -->
-      <nav class="hidden items-center gap-8 md:flex lg:gap-10" aria-label="Primary Navigation">
-        <a href="#portfolio" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Portfolio</a>
-        <a href="#about" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">About</a>
-        <a href="#services" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Services</a>
-        <a href="#contact" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Contact</a>
-      </nav>
-
-      <!-- Mobile Menu Button -->
-      <button
-        id="mobileMenuBtn"
-        type="button"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige/30 text-beige-light transition hover:bg-beige/10 md:hidden"
-      >
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Dropdown -->
-    <div id="mobileMenu" class="hidden border-t border-beige/15 bg-wine-deep/95 px-6 py-4 backdrop-blur-lg md:hidden">
-      <nav class="flex flex-col space-y-4">
-        <a href="#portfolio" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Portfolio</a>
-        <a href="#about" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">About</a>
-        <a href="#services" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Services</a>
-        <a href="#contact" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ==================== SLIDE 1: HERO SECTION (100vh Side-by-Side) ==================== -->
-  <main
-    id="home"
-    class="hero-bg relative flex min-h-screen w-full items-center px-3 pt-24 pb-16 sm:px-5 lg:h-screen lg:min-h-[620px] lg:px-6 lg:pt-20 lg:pb-10"
-  >
-    <div class="grain-overlay absolute inset-0"></div>
-
-    <div class="hero-grid relative z-10">
-      <!-- LEFT COLUMN: Typography & CTA -->
-      <div class="flex flex-col items-start text-left">
-        <p id="heroEyebrowText" class="animate-fade-up delay-1 text-[11px] font-normal uppercase tracking-[0.25em] text-beige-muted sm:text-xs">
-          PHOTOGRAPHY &middot; BENGALURU &middot; AVAILABLE FOR BOOKINGS
-        </p>
-
-        <h1 id="heroHeadlineText" class="animate-fade-up delay-2 mt-4 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-beige-light sm:text-6xl lg:text-[4.6rem] xl:text-[5.25rem]">
-          YOUR<br />
-          STORY,<br />
-          <span class="text-orange-400">THROUGH</span><br />
-          MY LENS
-        </h1>
-
-        <p id="heroSubtitleText" class="animate-fade-up delay-3 mt-5 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px] sm:leading-[1.7]">
-          We capture the little details, genuine emotions and unforgettable moments that make your story yours.
-        </p>
-
-        <div class="animate-fade-up delay-4 mt-7">
-          <a
-            href="#portfolio"
-            class="group inline-flex items-center gap-3 rounded-sm bg-beige px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-wine-deep transition-all duration-300 hover:bg-beige-light hover:shadow-lg"
-          >
-            <span>Explore the Portfolio</span>
-            <span class="inline-block text-sm leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&#8599;</span>
-          </a>
+        <div class="mt-3.5">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(d.category)}</p>
+          <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3>
         </div>
-      </div>
+      </button>`;
+  }).join('');
+  grid.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
+}
 
-      <!-- RIGHT COLUMN: Prominent Framed 5-Photo Automatic Slideshow -->
-      <div class="animate-fade-up delay-3 w-full">
-        <div
-          id="heroSlideshow"
-          class="slideshow-frame"
-          aria-roledescription="carousel"
-          aria-label="Featured Photography Slideshow"
-        >
-          <div class="slide-item active" style="background: radial-gradient(circle at 65% 40%, #5c162a 0%, #2B0A13 60%, #19040A 100%);">
-            <img src="https://res.cloudinary.com/jng8rx7w/image/upload/v1798473671/photo12.jpg" alt="Live Concert Frames" onerror="this.style.display='none';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
-          </div>
-          <div class="slide-item" style="background: radial-gradient(circle at 65% 40%, #5c162a 0%, #2B0A13 60%, #19040A 100%);">
-            <img src="https://res.cloudinary.com/jng8rx7w/image/upload/v1798473352/photo002.jpg" alt="Celebrity Frames" onerror="this.style.display='none';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
-          </div>
-          <div class="slide-item" style="background: radial-gradient(circle at 30% 30%, #7a2c38 0%, #421220 55%, #1E070E 100%);">
-            <img src="https://res.cloudinary.com/jng8rx7w/image/upload/v1798470750/2025_03_27_17_14_IMG_7936.jpg" alt="Modern Bridal Frames" onerror="this.style.display='none';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
-          </div>
-          <div class="slide-item" style="background: radial-gradient(circle at 40% 25%, #691a30 0%, #360D19 55%, #1A050B 100%);">
-            <img src="https://res.cloudinary.com/jng8rx7w/image/upload/v1798474710/photo07.jpg" alt="Cultural Frames" onerror="this.style.display='none';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
-          </div>
-          <div class="slide-item" style="background: radial-gradient(circle at 50% 60%, #521829 0%, #2B0A13 58%, #160409 100%);">
-            <img src="nature/YOUR_NATURE_IMAGE.jpg" alt="Moody Landscapes" onerror="this.style.display='none';" />
-            <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
-          </div>
+function renderSiteSettings() {
+  const s = siteState.settings;
+  const heroHeadlineEl = document.getElementById('heroHeadlineText');
+  if (heroHeadlineEl) {
+    heroHeadlineEl.innerHTML = s.heroHeadline
+      .split('|')
+      .map((line) => escapeHtml(line).replace(/\bTHROUGH\b/g, '<span class="text-orange-400">THROUGH</span>'))
+      .join('<br />');
+  }
+  const heroSubEl = document.getElementById('heroSubtitleText');
+  if (heroSubEl) heroSubEl.textContent = s.heroSubtitle;
+  const bio1El = document.getElementById('profileBio1Text');
+  if (bio1El) bio1El.textContent = s.profileBio1;
+  const bio2El = document.getElementById('profileBio2Text');
+  if (bio2El) bio2El.textContent = s.profileBio2;
+  const specEl = document.getElementById('profileSpecialtiesList');
+  if (specEl) specEl.innerHTML = s.profileSpecialties.split(',').map((x) => x.trim()).filter(Boolean).map((x) => `<span>${escapeHtml(x)}</span>`).join('<span class="text-beige/35">&middot;</span>');
+  const servicesGrid = document.getElementById('servicesGrid');
+  const inquiryServiceSelect = document.getElementById('inquiryService');
+  if (servicesGrid && Array.isArray(s.services)) {
+    servicesGrid.innerHTML = s.services.map((srv, idx) => {
+      const borders = ['border-b sm:border-r', 'border-b lg:border-r', 'border-b sm:border-r lg:border-r-0', 'border-b lg:border-b-0 lg:border-r', 'border-b sm:border-b-0 sm:border-r', ''][idx] || 'border-b';
+      return `<div class="service-cell ${borders} p-8 sm:p-10 lg:p-12"><span class="text-[11px] font-normal tracking-[0.26em] text-beige-muted">${escapeHtml(srv.num)}</span><h3 class="mt-4 font-serif text-2xl font-normal text-beige-light sm:text-[26px]">${escapeHtml(srv.title)}</h3><p class="mt-3 text-sm font-light leading-relaxed text-beige-muted">${escapeHtml(srv.desc)}</p></div>`;
+    }).join('');
+  }
+  if (inquiryServiceSelect && Array.isArray(s.services)) inquiryServiceSelect.innerHTML = s.services.map((srv) => `<option value="${escapeHtml(srv.title)}">${escapeHtml(srv.title)}</option>`).join('');
+  document.getElementById('contactEmailText').textContent = s.contactEmail;
+  document.getElementById('contactEmailLink').href = `mailto:${s.contactEmail}`;
+  document.getElementById('contactEmailCopyBtn').setAttribute('data-copy', s.contactEmail);
+  document.getElementById('contactPhoneText').textContent = s.contactPhone;
+  document.getElementById('contactPhoneCopyBtn').setAttribute('data-copy', s.contactPhone);
+  const igHandle = s.contactInstagram.startsWith('@') ? s.contactInstagram : `@${s.contactInstagram}`;
+  document.getElementById('contactInstagramText').textContent = igHandle;
+  document.getElementById('contactInstagramLink').href = `https://instagram.com/${igHandle.replace(/^@/, '')}`;
+  document.getElementById('contactInstagramCopyBtn').setAttribute('data-copy', igHandle);
+}
 
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-            <div class="mb-3 flex items-end justify-between gap-4">
-              <div>
-                <p id="slideCounter" class="hidden text-[10px] font-medium uppercase tracking-[0.26em] text-beige">01 / 05</p>
-                <p id="slideCaption" class="mt-0.5 font-serif text-xl tracking-wide text-beige-light sm:text-2xl">Live Concert Frames</p>
-              </div>
-              <span id="slideshowStatus" class="hidden rounded-full border border-beige/30 bg-wine-darkest/50 px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-beige-muted backdrop-blur-sm">Auto &middot; 2s</span>
-            </div>
-            <div class="pointer-events-auto grid grid-cols-5 gap-2" id="slideBars" aria-label="Slide progress indicators">
-              <button type="button" data-index="0" aria-label="Slide 1" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige transition-all duration-300"></span></button>
-              <button type="button" data-index="1" aria-label="Slide 2" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-              <button type="button" data-index="2" aria-label="Slide 3" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-              <button type="button" data-index="3" aria-label="Slide 4" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-              <button type="button" data-index="4" aria-label="Slide 5" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeGalleryFilter = btn.getAttribute('data-filter') || 'all';
+    filterButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGallerySection();
+  });
+});
 
-    <a href="#portfolio" aria-label="Scroll to next section" class="absolute bottom-5 left-1/2 z-20 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-darkest/50 text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
-      </svg>
-    </a>
-  </main>
+renderGallerySection();
+renderVideographySection();
+renderDroneSection();
+renderSiteSettings();
 
-  <!-- ==================== SLIDE 2: PORTFOLIO SECTION (NATURAL MASONRY COLLAGE) ==================== -->
-  <section
-    id="portfolio"
-    class="portfolio-section relative w-full px-4 py-20 sm:px-6 lg:px-10 lg:py-24"
-  >
-    <div class="grain-overlay absolute inset-0"></div>
-
-    <div class="relative z-10 mx-auto max-w-[1600px]">
-      <div class="text-center">
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
-          The Gallery
-        </h2>
-        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
-      </div>
-
-      <div
-        id="portfolioFilters"
-        class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-8"
-        role="tablist"
-        aria-label="Portfolio Categories"
-      >
-        <button type="button" class="filter-btn active text-[11px] uppercase tracking-[0.2em]" data-filter="all">All</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="portraits">Portraits</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="pre-wedding">Pre-wedding shoots</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="model">Model shoot</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="celebrity">Celebrity shoot</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="events">Events</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="commercial">Commercial</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="food">Food</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="nature">Nature</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="sports">Sports</button>
-        <button type="button" class="filter-btn text-[11px] uppercase tracking-[0.2em]" data-filter="auto-expo">Auto Expo</button>
-      </div>
-
-      <!-- Natural Aspect-Ratio Masonry Grid (3 cols mobile, 4 cols desktop via style.css) -->
-      <div id="portfolioGrid" class="portfolio-masonry mt-12"></div>
-    </div>
-  </section>
-
-  <!-- ==================== SLIDE 3: VIDEOGRAPHY & DRONE SHOTS ==================== -->
-  <section
-    id="videography"
-    class="videography-section relative w-full px-5 py-16 sm:px-8 lg:px-12 lg:py-20"
-  >
-    <div class="grain-overlay absolute inset-0"></div>
-
-    <div class="relative z-10 mx-auto max-w-4xl">
-      <!-- THE VIDEOGRAPHY -->
-      <div class="text-center">
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
-          The Videography
-        </h2>
-        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
-      </div>
-
-      <!-- 1 Wide Featured Video -->
-      <div id="videographyFeatured" class="mt-7"></div>
-
-      <!-- 2 Small Videos Side-by-Side -->
-      <div id="videographyGrid" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
-
-      <!-- THE DRONE SHOTS -->
-      <div class="mt-14 text-center">
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
-          The Drone Shots
-        </h2>
-        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
-      </div>
-
-      <!-- 2 Drone Video Layouts Side-by-Side -->
-      <div id="droneGrid" class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
-
-      <p class="mt-10 text-center text-[11px] uppercase tracking-[0.22em] text-beige-muted/75">
-        Click any film to open the preview player
-      </p>
-    </div>
-  </section>
-
-  <!-- ==================== SLIDE 4: THE PROFILE / ABOUT SECTION ==================== -->
-  <section id="about" class="profile-section relative flex min-h-screen w-full items-center px-5 pt-24 pb-10 sm:px-8 lg:h-screen lg:min-h-[620px] lg:px-12 lg:pt-20 lg:pb-8">
-    <div class="grain-overlay absolute inset-0"></div>
-    <div class="relative z-10 mx-auto w-full max-w-6xl">
-      <div class="text-center">
-        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">The Story Behind the Lens</p>
-        <h2 class="mt-1.5 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">The Profile</h2>
-        <div class="mx-auto mt-2.5 h-[1px] w-16 bg-beige/40"></div>
-      </div>
-
-      <div class="mt-8 grid grid-cols-1 items-center gap-8 lg:mt-9 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
-          <div class="profile-portrait-card mx-auto w-full max-w-sm lg:max-h-[62vh] lg:max-w-[360px]">
-            <div class="absolute inset-0 flex items-center justify-center" style="background: radial-gradient(circle at 50% 35%, #6a1d32 0%, #3A0A16 58%, #18040A 100%);"></div>
-            <img src="images/profile.jpg" alt="Devaraj N., Founder and Photographer at Devu Photography" class="relative z-[1] h-full w-full object-cover" onerror="this.style.display='none';" />
-            <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-wine-darkest/92 via-wine-darkest/20 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 z-[3] p-4 sm:p-5">
-              <span class="inline-block rounded-full border border-beige/35 bg-wine-darkest/75 px-3 py-1 text-[10px] font-normal uppercase tracking-[0.18em] text-beige-light backdrop-blur-sm">Devaraj N. &middot; Photographer &middot; Bengaluru</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col items-start lg:col-span-7">
-          <h3 id="profileHeadingText" class="font-serif text-3xl font-normal leading-snug tracking-wide text-beige-light sm:text-4xl">Hi! I&rsquo;m Devaraj N.</h3>
-          <div class="mt-4 space-y-3 text-sm font-light leading-relaxed text-beige-muted sm:text-[14.5px] sm:leading-[1.68]">
-            <p id="profileBio1Text">I'm a photographer based in Bengaluru with a passion for capturing moments and turning them into lasting memories. For me, photography is more than just taking pictures; it's about noticing the little details, capturing genuine emotions, and telling stories through my lens.</p>
-            <p id="profileBio2Text">Through Devu Photography, I work across different styles of photography, including weddings, events, portraits, fashion, nature, and creative shoots. I enjoy meeting new people, understanding their ideas, and bringing their vision to life through my work.</p>
-            <p id="profileBio3Text">My goal is to make every photoshoot a comfortable experience and create photographs that people will love looking back on for years to come.</p>
-            <p id="profileSignoffText" class="pt-0.5 font-serif text-lg italic tracking-wide text-beige-light sm:text-xl">Every picture has a story, and I&rsquo;d love to capture yours!</p>
-          </div>
-          <div class="mt-5 w-full border-t border-beige/20 pt-4">
-            <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted/80">What I Shoot</p>
-            <div id="profileSpecialtiesList" class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] uppercase tracking-[0.18em] text-beige"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SLIDE 5: SERVICES ==================== -->
-  <section id="services" class="services-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-    <div class="grain-overlay absolute inset-0"></div>
-    <div class="relative z-10 mx-auto max-w-6xl">
-      <div class="text-center">
-        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">What We Offer</p>
-        <h2 class="mt-2 font-serif text-3xl font-normal tracking-wide text-beige-light sm:text-4xl lg:text-5xl">Photography &amp; Videography Services</h2>
-        <p class="mx-auto mt-3 max-w-xl text-sm font-light text-beige-muted sm:text-[15px]">Made for your moments, your people and your story.</p>
-      </div>
-      <div class="mt-14 overflow-hidden border border-beige/20">
-        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SLIDE 6: CONTACT ==================== -->
-  <section id="contact" class="contact-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-    <div class="grain-overlay absolute inset-0"></div>
-    <div class="relative z-10 mx-auto max-w-6xl">
-      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-        <div class="lg:col-span-6">
-          <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">Bookings &amp; Availability</p>
-          <h2 class="mt-3 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-beige-light sm:text-5xl lg:text-[3.4rem]">Let&rsquo;s create something lasting.</h2>
-          <p class="mt-4 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px]">Reach out directly below to open a chat, email, or Instagram profile&mdash;or copy contact details in one click.</p>
-          <div class="mt-9 space-y-4">
-            <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
-              <a id="contactEmailLink" href="mailto:devuphotography07@gmail.com" class="group min-w-0 flex-1 focus:outline-none">
-                <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">Direct Email</span>
-                <span id="contactEmailText" class="mt-1 block truncate text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">devuphotography07@gmail.com</span>
-              </a>
-              <button id="contactEmailCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep" data-copy="devuphotography07@gmail.com" data-label="COPY EMAIL">COPY EMAIL</button>
-            </div>
-            <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
-              <button type="button" onclick="openWhatsAppChat()" class="group min-w-0 flex-1 text-left focus:outline-none">
-                <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">Phone / WhatsApp</span>
-                <span id="contactPhoneText" class="mt-1 block text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">+91 9591546214</span>
-              </button>
-              <button id="contactPhoneCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep" data-copy="+91 9591546214" data-label="COPY PHONE">COPY PHONE</button>
-            </div>
-            <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
-              <a id="contactInstagramLink" href="https://instagram.com/i.g_dev_07" target="_blank" rel="noopener noreferrer" class="group min-w-0 flex-1 focus:outline-none">
-                <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">Instagram</span>
-                <span id="contactInstagramText" class="mt-1 block text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">@i.g_dev_07</span>
-              </a>
-              <button id="contactInstagramCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep" data-copy="@i.g_dev_07" data-label="COPY HANDLE">COPY HANDLE</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="rounded-2xl border border-beige/20 bg-[#3a0d19]/55 p-6 shadow-2xl backdrop-blur-sm sm:p-8 lg:p-9">
-            <form id="contactInquiryForm" class="space-y-5">
-              <div><label for="inquiryName" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Your Name</label><input id="inquiryName" name="name" type="text" required placeholder="Clara Sterling" class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm" /></div>
-              <div><label for="inquiryEmail" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Email Address</label><input id="inquiryEmail" name="email" type="email" required placeholder="clara@company.com" class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm" /></div>
-              <div><label for="inquiryService" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Package / Service</label><select id="inquiryService" name="service" class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm"></select></div>
-              <div><label for="inquiryDetails" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Project Details</label><textarea id="inquiryDetails" name="details" rows="4" required placeholder="Tell me about your vision, location, and timeline..." class="contact-input mt-2 w-full resize-none rounded-lg px-4 py-3 text-sm"></textarea></div>
-              <button type="submit" class="w-full rounded-full bg-[#d4b98c] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition-all duration-300 hover:bg-[#e8dcc8] hover:shadow-lg">Send Via WhatsApp</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="border-t border-beige/15 bg-[#19040a] px-5 py-8 sm:px-8 lg:px-12">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-      <p class="text-[11px] uppercase tracking-[0.22em] text-beige-muted">&copy; 2026 Devu Photography &middot; Bengaluru</p>
-      <nav class="flex flex-wrap items-center justify-center gap-6 text-[10px] uppercase tracking-[0.22em] text-beige-muted">
-        <a href="#home" class="transition-colors hover:text-beige-light">Home</a>
-        <a href="#portfolio" class="transition-colors hover:text-beige-light">Portfolio</a>
-        <a href="#videography" class="transition-colors hover:text-beige-light">Videography</a>
-        <a href="#about" class="transition-colors hover:text-beige-light">About</a>
-        <a href="#services" class="transition-colors hover:text-beige-light">Services</a>
-        <a href="#contact" class="transition-colors hover:text-beige-light">Contact</a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- ==================== VIDEO PREVIEW MODAL ==================== -->
-  <div id="videoModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-wine-darkest/92 p-5 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-    <div class="relative w-full max-w-3xl overflow-hidden rounded-lg border border-beige/30 bg-wine-deep shadow-2xl">
-      <button id="videoModalClose" type="button" aria-label="Close video player" class="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-beige/40 bg-wine-darkest/80 text-beige-light transition hover:bg-beige hover:text-wine-deep">&times;</button>
-      <div class="relative aspect-video w-full overflow-hidden bg-wine-darkest">
-        <div id="videoModalArt" class="absolute inset-0" style="background: radial-gradient(circle at 50% 45%, #5e182c 0%, #2B0A13 60%, #140308 100%);"></div>
-        <div class="grain-overlay absolute inset-0"></div>
-        <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-          <span id="videoPlayStateLabel" class="rounded-full border border-beige/35 bg-wine-darkest/65 px-3 py-1 text-[10px] uppercase tracking-[0.26em] text-beige">Offline Cinema Preview</span>
-          <p id="videoFileHint" class="mt-3 text-xs tracking-wide text-beige-muted/90">Drop local file at: <span class="text-beige">videos/reel.mp4</span></p>
-        </div>
-        <div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-5 pb-4 pt-8">
-          <div id="videoProgressTrack" class="mb-3 h-1.5 w-full cursor-pointer overflow-hidden rounded-full bg-beige/25"><div id="videoProgressFill" class="h-full w-0 rounded-full bg-beige transition-all duration-150"></div></div>
-          <div class="flex items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <button id="videoPlayToggle" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-beige/50 text-beige-light transition hover:bg-beige hover:text-wine-deep">
-                <svg id="videoPlayIcon" class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
-                <svg id="videoPauseIcon" class="hidden h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
-              </button>
-              <button id="videoMuteToggle" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-beige/30 text-beige transition hover:border-beige hover:text-beige-light">
-                <svg id="videoVolIcon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07" /></svg>
-                <svg id="videoMuteIcon" class="hidden h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" /></svg>
-              </button>
-              <span id="videoTimeDisplay" class="text-[11px] tracking-[0.16em] text-beige-muted">00:00 / 03:45</span>
-            </div>
-            <span class="hidden text-[10px] uppercase tracking-[0.22em] text-beige-muted/80 sm:inline">Ready for Local .MP4</span>
-          </div>
-        </div>
-      </div>
-      <div class="p-6 sm:p-7">
-        <p id="videoModalCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
-        <h3 id="videoModalTitle" class="mt-1 font-serif text-2xl text-beige-light sm:text-3xl"></h3>
-        <p id="videoModalDesc" class="mt-2 text-sm font-light leading-relaxed text-beige-muted"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== LIGHTBOX PREVIEW MODAL (FULLSCREEN + SWIPE) ==================== -->
-  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-wine-darkest/95 p-3 backdrop-blur-md sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
-      <span id="lightboxCounter" class="rounded-full border border-beige/25 bg-wine-deep/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-beige backdrop-blur-sm"></span>
-      <button id="lightboxClose" type="button" aria-label="Close preview" class="flex h-10 w-10 items-center justify-center rounded-full border border-beige/40 bg-wine-deep/75 text-xl leading-none text-beige-light transition hover:bg-beige hover:text-wine-deep">&times;</button>
-    </div>
-
-    <button id="lightboxPrev" type="button" aria-label="Previous photo" class="fixed left-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-deep/75 text-beige-light transition hover:border-beige hover:bg-beige hover:text-wine-deep sm:left-5 sm:h-12 sm:w-12">
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-    </button>
-
-    <button id="lightboxNext" type="button" aria-label="Next photo" class="fixed right-2 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-deep/75 text-beige-light transition hover:border-beige hover:bg-beige hover:text-wine-deep sm:right-5 sm:h-12 sm:w-12">
-      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-    </button>
-
-    <div id="lightboxStage" class="relative flex h-full w-full flex-col items-center justify-center pt-12 pb-20">
-      <div id="lightboxArt" class="relative flex h-full w-full items-center justify-center overflow-hidden rounded-md"></div>
-    </div>
-
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-wine-darkest/95 via-wine-darkest/60 to-transparent px-5 pb-5 pt-10 text-center">
-      <p id="lightboxCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
-      <h3 id="lightboxTitle" class="mt-0.5 font-sans text-base font-normal tracking-wide text-beige-light sm:text-lg [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]"></h3>
-      <p id="lightboxDesc" class="hidden mx-auto mt-1 max-w-2xl text-xs font-light leading-relaxed text-beige-muted sm:text-sm"></p>
-    </div>
-  </div>
-
-  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-beige/30 bg-wine-darkest/95 px-5 py-3 text-xs tracking-wide text-beige-light opacity-0 shadow-2xl backdrop-blur-md" role="status" aria-live="polite"></div>
-
-  <!-- Your External JavaScript -->
-  <script src="script.js?v=4"></script>
-</body>
-</html>
+document.addEventListener('keydown', (e) => {
+  const lightboxOpen = lightboxModal && !lightboxModal.classList.contains('hidden');
+  if (e.key === 'Escape') {
+    if (lightboxOpen) closeLightbox();
+    if (videoModal && !videoModal.classList.contains('hidden')) closeVideoModal();
+  } else if (lightboxOpen && e.key === 'ArrowRight') {
+    nextLightbox();
+  } else if (lightboxOpen && e.key === 'ArrowLeft') {
+    prevLightbox();
+  }
+});
