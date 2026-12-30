@@ -43,7 +43,7 @@ const siteState = {
     // Paste your Cloudinary URLs or local paths in `image: '...'`
     { id: 'g1', title: 'Golden Hour Gaze', category: 'portraits', desc: 'Soft natural studio lighting framed in warm wine shadows.', image: '' },
     { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', desc: 'An intimate sunset pre-wedding story captured in Bengaluru.', image: '' },
-    { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: '' },
+    { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_27_IMG_5305' },
     { id: 'g4', title: 'Spotlight Icon', category: 'celebrity', desc: 'Magazine-grade portrait styling with dramatic key lighting.', image: '' },
     { id: 'g5', title: 'Midnight Gala', category: 'events', desc: 'Candid energy, warm stage lights, and unforgettable celebrations.', image: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798460081/photo3.jpg' },
     { id: 'g6', title: 'Artisan Essence', category: 'commercial', desc: 'Precision product and brand storytelling crafted for luxury labels.', image: '' },
@@ -52,6 +52,8 @@ const siteState = {
     { id: 'g9', title: 'Quiet Grace', category: 'portraits', desc: 'Monochrome-inspired tonal portrait celebrating genuine emotion.', image: '' },
     { id: 'g10', title: 'Final Sprint', category: 'sports', desc: 'Dynamic action framing capturing peak speed, grit, and stadium energy.', image: '' },
     { id: 'g11', title: 'Chrome & Shadow', category: 'auto-expo', desc: 'Sculpted showroom reflections, aggressive lines, and precision automotive lighting.', image: '' },
+    { id: 'g3', title: 'Velvet Silhouette', category: 'model', desc: 'High-contrast editorial fashion frame with timeless poise.', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_32_IMG_5514' },
+
   ],
   videos: [
     // 1st item = WIDE featured video
