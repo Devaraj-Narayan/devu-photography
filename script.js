@@ -425,8 +425,9 @@ function renderGallerySection() {
     const grad = GALLERY_GRADIENTS[item.category] || GALLERY_GRADIENTS.portraits;
     const isHidden = activeGalleryFilter !== 'all' && item.category !== activeGalleryFilter ? 'is-hidden' : '';
     const titleHtml = item.title
-      ? `<h3 class="hidden sm:block mt-0.5 font-sans text-sm lg:text-[15px] font-normal tracking-wide leading-snug text-beige-light [text-shadow:0_1px_4px_rgba(0,0,0,0.9)]">${escapeHtml(item.title)}</h3>`
+      ? `<h3 class="hidden sm:block mt-0.5 font-serif text-sm italic font-normal leading-snug tracking-wide text-beige-light sm:text-base [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]">${escapeHtml(item.title)}</h3>`
       : '';
+    const categoryHtml = `<p class="flex items-center text-[8px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.2em] text-beige-light/90 leading-tight"><span class="gallery-cat-dash"></span>${escapeHtml(catLabel)}</p>`;
 
     if (item.image) {
       return `
@@ -435,7 +436,7 @@ function renderGallerySection() {
             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || catLabel)}" class="block w-full h-auto" onerror="this.style.display='none';" />
           </div>
           <div class="card-overlay absolute inset-0 pointer-events-none"></div>
-          <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5"><span class="text-[8px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-beige leading-tight block">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+          <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5">${categoryHtml}${titleHtml}</div>
         </button>`;
     }
 
@@ -446,7 +447,7 @@ function renderGallerySection() {
           <svg class="h-full w-full opacity-30" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="200" r="76" stroke="#EAE0CE" stroke-width="1.1"/><circle cx="200" cy="200" r="46" stroke="#EAE0CE" stroke-width="0.7" stroke-dasharray="4 6"/></svg>
         </div>
         <div class="card-overlay absolute inset-0"></div>
-        <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5"><span class="text-[8px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.22em] text-beige leading-tight block">${escapeHtml(catLabel)}</span>${titleHtml}</div>
+        <div class="absolute inset-x-0 bottom-0 p-2 sm:p-5">${categoryHtml}${titleHtml}</div>
       </button>`;
   }).join('');
   grid.querySelectorAll('.portfolio-card').forEach((card) => card.addEventListener('click', () => openLightbox(card)));
@@ -473,8 +474,8 @@ function renderVideographySection() {
           <svg class="ml-0.5 h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
         </span>
         <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-          <p class="text-[10px] uppercase tracking-[0.26em] text-beige">${escapeHtml(v.category)}</p>
-          <h3 class="mt-1 font-serif text-2xl tracking-wide text-beige-light sm:text-3xl">${escapeHtml(v.title)}</h3>
+          <p class="flex items-center text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-beige-light/90 leading-tight"><span class="gallery-cat-dash"></span>${escapeHtml(v.category)}</p>
+          <h3 class="mt-0.5 font-serif text-base italic font-normal leading-snug tracking-wide text-beige-light sm:text-xl [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]">${escapeHtml(v.title)}</h3>
         </div>
       </button>`;
     featured.querySelectorAll('.video-trigger').forEach((btn) => btn.addEventListener('click', () => openVideoModal(btn)));
@@ -497,8 +498,8 @@ function renderVideographySection() {
             </span>
           </div>
           <div class="mt-3.5">
-            <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(v.category)}</p>
-            <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(v.title)}</h3>
+            <p class="flex items-center text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-beige-light/90 leading-tight"><span class="gallery-cat-dash"></span>${escapeHtml(v.category)}</p>
+            <h3 class="mt-0.5 font-serif text-sm italic font-normal leading-snug tracking-wide text-beige-light sm:text-base [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]">${escapeHtml(v.title)}</h3>
           </div>
         </button>`;
     }).join('');
@@ -524,8 +525,8 @@ function renderDroneSection() {
           </span>
         </div>
         <div class="mt-3.5">
-          <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted">${escapeHtml(d.category)}</p>
-          <h3 class="mt-1 font-serif text-xl text-beige-light">${escapeHtml(d.title)}</h3>
+          <p class="flex items-center text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-beige-light/90 leading-tight"><span class="gallery-cat-dash"></span>${escapeHtml(d.category)}</p>
+          <h3 class="mt-0.5 font-serif text-sm italic font-normal leading-snug tracking-wide text-beige-light sm:text-base [text-shadow:0_2px_6px_rgba(0,0,0,0.9)]">${escapeHtml(d.title)}</h3>
         </div>
       </button>`;
   }).join('');
@@ -554,7 +555,7 @@ function renderSiteSettings() {
   if (servicesGrid && Array.isArray(s.services)) {
     servicesGrid.innerHTML = s.services.map((srv, idx) => {
       const borders = ['border-b sm:border-r', 'border-b lg:border-r', 'border-b sm:border-r lg:border-r-0', 'border-b lg:border-b-0 lg:border-r', 'border-b sm:border-b-0 sm:border-r', ''][idx] || 'border-b';
-      return `<div class="service-cell ${borders} p-8 sm:p-10 lg:p-12"><span class="text-[11px] font-normal tracking-[0.26em] text-beige-muted">${escapeHtml(srv.num)}</span><h3 class="mt-4 font-serif text-2xl font-normal text-beige-light sm:text-[26px]">${escapeHtml(srv.title)}</h3><p class="mt-3 text-sm font-light leading-relaxed text-beige-muted">${escapeHtml(srv.desc)}</p></div>`;
+      return `<div class="service-cell ${borders} p-8 sm:p-10 lg:p-12"><span class="flex items-center text-[11px] font-medium tracking-[0.26em] text-beige-light/90"><span class="gallery-cat-dash"></span>${escapeHtml(srv.num)}</span><h3 class="mt-3 font-serif text-2xl italic font-normal text-beige-light sm:text-[26px]">${escapeHtml(srv.title)}</h3><p class="mt-3 text-sm font-light leading-relaxed text-beige-muted">${escapeHtml(srv.desc)}</p></div>`;
     }).join('');
   }
   if (inquiryServiceSelect && Array.isArray(s.services)) inquiryServiceSelect.innerHTML = s.services.map((srv) => `<option value="${escapeHtml(srv.title)}">${escapeHtml(srv.title)}</option>`).join('');
