@@ -631,6 +631,90 @@ body {
   box-shadow: 0 0 0 1px rgba(212, 185, 140, 0.35);
 }
 
+/* Compact mobile layout for Contact (fits in one screen) */
+@media (max-width: 900px) {
+  .contact-section {
+    padding: 1.5rem 1rem 1.75rem !important;
+  }
+
+  /* Tighten gap between left contact info and right form */
+  #contact .grid {
+    gap: 1rem !important;
+  }
+
+  #contact h2 {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+    margin-top: 0.35rem !important;
+  }
+
+  #contact p.mt-4 {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin-top: 0.45rem !important;
+  }
+
+  /* Compact contact cards */
+  #contact .mt-9 {
+    margin-top: 0.85rem !important;
+  }
+
+  #contact .space-y-4 > * + * {
+    margin-top: 0.5rem !important;
+  }
+
+  .contact-card {
+    padding: 0.55rem 0.85rem !important;
+    border-radius: 0.5rem !important;
+  }
+
+  .contact-card span:first-child {
+    font-size: 8.5px !important;
+  }
+
+  #contactEmailText,
+  #contactPhoneText,
+  #contactInstagramText {
+    font-size: 0.9rem !important;
+    margin-top: 0.1rem !important;
+  }
+
+  .contact-card .copy-btn {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 8.5px !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  /* Compact inquiry form */
+  #contact .rounded-2xl {
+    padding: 0.9rem !important;
+    border-radius: 0.75rem !important;
+  }
+
+  #contactInquiryForm.space-y-5 > * + * {
+    margin-top: 0.55rem !important;
+  }
+
+  #contactInquiryForm label {
+    font-size: 8.5px !important;
+  }
+
+  #contactInquiryForm .contact-input {
+    margin-top: 0.25rem !important;
+    padding: 0.45rem 0.75rem !important;
+    font-size: 12px !important;
+  }
+
+  #inquiryDetails {
+    height: 3.25rem !important;
+  }
+
+  #contactInquiryForm button[type="submit"] {
+    padding: 0.65rem 1rem !important;
+    font-size: 10px !important;
+  }
+}
+
 /* Editorial serif hero headline font */
 #heroHeadlineText {
   font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
