@@ -100,36 +100,38 @@
       </nav>
     </div>
   </header>
-
-  <!-- ==================== SLIDE 1: HERO SECTION (100vh Side-by-Side) ==================== -->
+<!-- ==================== SLIDE 1: HERO SECTION (100vh Side-by-Side) ==================== -->
   <main
     id="home"
-    class="hero-bg relative flex min-h-screen w-full items-center px-3 pt-24 pb-16 sm:px-5 lg:h-screen lg:min-h-[620px] lg:px-6 lg:pt-20 lg:pb-10"
+    class="hero-bg relative flex min-h-screen w-full items-center px-3 pt-24 pb-16 sm:px-5 lg:h-screen lg:min-h-[620px] lg:px-6 lg:pt-20 lg:pb-12"
   >
     <div class="grain-overlay absolute inset-0"></div>
 
     <div class="hero-grid relative z-10">
-      <!-- LEFT COLUMN: Typography & CTA -->
+      <!-- LEFT COLUMN: Typography & Outlined CTA -->
       <div class="flex flex-col items-start text-left">
-        <p id="heroEyebrowText" class="animate-fade-up delay-1 text-[11px] font-normal uppercase tracking-[0.25em] text-beige-muted sm:text-xs">
+        <p id="heroEyebrowText" class="animate-fade-up delay-1 text-[10px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-[11px]">
           PHOTOGRAPHY &middot; BENGALURU &middot; AVAILABLE FOR BOOKINGS
         </p>
 
-        <h1 id="heroHeadlineText" class="animate-fade-up delay-2 mt-4 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-beige-light sm:text-6xl lg:text-[4.6rem] xl:text-[5.25rem]">
+        <h1 id="heroHeadlineText" class="animate-fade-up delay-2 mt-5 font-serif text-5xl font-normal leading-[1.02] tracking-tight text-beige-light sm:text-6xl lg:text-[4.6rem] xl:text-[5.25rem]">
           YOUR<br />
           STORY,<br />
           <span class="text-orange-400">THROUGH</span><br />
           MY LENS
         </h1>
 
-        <p id="heroSubtitleText" class="animate-fade-up delay-3 mt-5 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px] sm:leading-[1.7]">
+        <!-- Short Editorial Divider Line -->
+        <div class="animate-fade-up delay-3 mt-6 h-[1px] w-12 bg-beige/40"></div>
+
+        <p id="heroSubtitleText" class="animate-fade-up delay-3 mt-5 max-w-md font-serif text-base italic font-normal leading-relaxed text-beige-muted sm:text-[17px] sm:leading-[1.6]">
           We capture the little details, genuine emotions and unforgettable moments that make your story yours.
         </p>
 
-        <div class="animate-fade-up delay-4 mt-7">
+        <div class="animate-fade-up delay-4 mt-8">
           <a
             href="#portfolio"
-            class="group inline-flex items-center gap-3 rounded-sm bg-beige px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-wine-deep transition-all duration-300 hover:bg-beige-light hover:shadow-lg"
+            class="group inline-flex items-center gap-4 border border-beige/45 bg-transparent px-7 py-3.5 text-[11px] font-normal uppercase tracking-[0.24em] text-beige-light transition-all duration-300 hover:border-beige hover:bg-beige/10"
           >
             <span>Explore the Portfolio</span>
             <span class="inline-block text-sm leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&#8599;</span>
@@ -166,33 +168,36 @@
             <div class="absolute inset-0 bg-gradient-to-t from-wine-darkest/90 via-wine-darkest/20 to-transparent"></div>
           </div>
 
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-            <div class="mb-3 flex items-end justify-between gap-4">
-              <div>
-                <p id="slideCounter" class="hidden text-[10px] font-medium uppercase tracking-[0.26em] text-beige">01 / 05</p>
-                <p id="slideCaption" class="mt-0.5 font-serif text-xl tracking-wide text-beige-light sm:text-2xl">Live Concert Frames</p>
+          <!-- Caption + Inline Progress Bar + Counter -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 sm:p-7">
+            <p id="slideCaption" class="font-serif italic text-xl tracking-wide text-beige-light sm:text-2xl [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]">Live Concert Frames</p>
+            <div class="pointer-events-auto mt-2.5 flex items-center gap-4">
+              <div class="grid w-40 grid-cols-5 gap-1.5 sm:w-48" id="slideBars" aria-label="Slide progress indicators">
+                <button type="button" data-index="0" aria-label="Slide 1" class="group py-2 focus:outline-none"><span class="block h-[1.5px] w-full bg-beige transition-all duration-300"></span></button>
+                <button type="button" data-index="1" aria-label="Slide 2" class="group py-2 focus:outline-none"><span class="block h-[1.5px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
+                <button type="button" data-index="2" aria-label="Slide 3" class="group py-2 focus:outline-none"><span class="block h-[1.5px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
+                <button type="button" data-index="3" aria-label="Slide 4" class="group py-2 focus:outline-none"><span class="block h-[1.5px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
+                <button type="button" data-index="4" aria-label="Slide 5" class="group py-2 focus:outline-none"><span class="block h-[1.5px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
               </div>
-              <span id="slideshowStatus" class="hidden rounded-full border border-beige/30 bg-wine-darkest/50 px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-beige-muted backdrop-blur-sm">Auto &middot; 2s</span>
-            </div>
-            <div class="pointer-events-auto grid grid-cols-5 gap-2" id="slideBars" aria-label="Slide progress indicators">
-              <button type="button" data-index="0" aria-label="Slide 1" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige transition-all duration-300"></span></button>
-              <button type="button" data-index="1" aria-label="Slide 2" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-              <button type="button" data-index="2" aria-label="Slide 3" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-              <button type="button" data-index="3" aria-label="Slide 4" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
-              <button type="button" data-index="4" aria-label="Slide 5" class="group py-2 focus:outline-none"><span class="block h-[2px] w-full bg-beige/30 transition-all duration-300 group-hover:bg-beige/60"></span></button>
+              <p id="slideCounter" class="text-[10px] font-normal tracking-[0.26em] text-beige/80">01 / 05</p>
+              <span id="slideshowStatus" class="hidden">Auto &middot; 2s</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <a href="#portfolio" aria-label="Scroll to next section" class="absolute bottom-5 left-1/2 z-20 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-beige/30 bg-wine-darkest/50 text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">
-      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
-      </svg>
-    </a>
+    <!-- Centered Scroll Button with Flanking Horizontal Lines -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex items-center justify-center gap-4 px-8 sm:px-16">
+      <div class="h-[1px] flex-1 max-w-xs bg-beige/25 sm:max-w-sm"></div>
+      <a href="#portfolio" aria-label="Scroll to next section" class="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-beige/35 bg-wine-darkest/50 text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">
+        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+        </svg>
+      </a>
+      <div class="h-[1px] flex-1 max-w-xs bg-beige/25 sm:max-w-sm"></div>
+    </div>
   </main>
-
   <!-- ==================== SLIDE 2: PORTFOLIO SECTION (NATURAL MASONRY COLLAGE) ==================== -->
   <section
     id="portfolio"
@@ -455,6 +460,6 @@
   <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-beige/30 bg-wine-darkest/95 px-5 py-3 text-xs tracking-wide text-beige-light opacity-0 shadow-2xl backdrop-blur-md" role="status" aria-live="polite"></div>
 
   <!-- Your External JavaScript -->
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
