@@ -316,60 +316,33 @@ body {
 .videography-section {
   background: linear-gradient(180deg, #2B0A13 0%, #3A0B18 52%, #240710 100%);
   border-top: 1px solid rgba(234, 224, 206, 0.16);
+  padding-top: 2.25rem !important;
+  padding-bottom: 3rem !important;
 }
 
 .reel-banner {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 21 / 9;
+  max-height: 360px;
+  width: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 12px;
   border: 1px solid rgba(232, 220, 200, 0.25);
   background-color: #1C050C;
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
-.reel-banner:hover {
-  border-color: rgba(232, 220, 200, 0.55);
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
-}
-.reel-banner .reel-art,
-.video-card .video-art {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reel-banner:hover .reel-art,
-.video-card:hover .video-art {
-  transform: scale(1.04);
-}
 
-.play-circle {
-  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-.reel-banner:hover .play-circle,
-.video-card:hover .play-circle {
-  transform: scale(1.08);
-  background-color: #E8DCC8;
-  color: #2B0A13;
-  border-color: #E8DCC8;
-}
-
-.video-card {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.video-card:hover {
-  transform: translateY(-4px);
-}
 .video-thumb {
   position: relative;
   aspect-ratio: 16 / 9;
+  max-height: 240px;
+  width: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 12px;
   border: 1px solid rgba(232, 220, 200, 0.2);
   background-color: #1C050C;
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-.video-card:hover .video-thumb {
-  border-color: rgba(232, 220, 200, 0.5);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
 }
 
 /* Slide 4: Drone Shots Section Styles */
@@ -482,11 +455,11 @@ body {
   box-shadow: 0 0 0 1px rgba(212, 185, 140, 0.35);
 }
 
-/* Bold condensed hero headline font */
+/* Editorial serif hero headline font */
 #heroHeadlineText {
-  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   text-transform: uppercase;
-  line-height: 0.94;
-  letter-spacing: 0.015em;
-  color: #FFFFFF;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
 }
