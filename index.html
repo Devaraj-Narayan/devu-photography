@@ -306,12 +306,14 @@
       </div>
     </div>
   </section>
-<!-- ==================== SLIDE 5: ABOUT SECTION ==================== -->
+
+  <!-- ==================== SLIDE 5: ABOUT SECTION ==================== -->
   <section id="about" class="profile-section relative w-full px-5 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
     <div class="relative z-10 mx-auto w-full max-w-6xl">
       <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
+        <!-- Photo Column: 2nd (under About) on mobile, 1st (left) on desktop -->
+        <div class="order-2 lg:order-1 lg:col-span-5">
           <div class="profile-portrait-card mx-auto w-full max-w-md lg:max-w-full">
             <div class="absolute inset-0 flex items-center justify-center" style="background: radial-gradient(circle at 50% 35%, #6a1d32 0%, #3A0A16 58%, #18040A 100%);"></div>
             <img src="https://res.cloudinary.com/jng8rx7w/image/upload/v1798728671/Screenshot_2026-12-31_202030.png" alt="Devaraj N., Founder and Photographer at Devu Photography" class="relative z-[1] h-full w-full object-cover" onerror="this.style.display='none';" />
@@ -321,7 +323,8 @@
           </p>
         </div>
 
-        <div class="flex flex-col items-start lg:col-span-7">
+        <!-- Text Column: 1st (top) on mobile, 2nd (right) on desktop -->
+        <div class="order-1 lg:order-2 flex flex-col items-start lg:col-span-7">
           <p class="text-[11px] font-medium uppercase tracking-[0.26em] text-beige-light">
             About
           </p>
@@ -382,6 +385,7 @@
       </div>
     </div>
   </section>
+
   <!-- ==================== SLIDE 6: CONTACT ==================== -->
   <section id="contact" class="contact-section relative w-full px-5 pt-14 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
