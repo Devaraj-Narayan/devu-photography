@@ -146,42 +146,59 @@ body {
 .delay-3 { animation-delay: 0.36s; }
 .delay-4 { animation-delay: 0.48s; }
 
-/* Responsive stacking for tablet / mobile (Desktop stays unchanged) */
+/* Responsive 2-slide hero for tablet / mobile (Desktop stays unchanged) */
 @media (max-width: 900px) {
   #home {
-    align-items: flex-start !important;
-    padding-top: 4.75rem !important;
-    padding-bottom: 1.25rem !important;
+    display: block !important;
+    min-height: auto !important;
+    padding: 0 !important;
   }
+
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
+    display: block !important;
     width: 100%;
+    margin: 0;
   }
+
+  /* Mobile Slide 1: Editorial Text */
+  .hero-slide-text {
+    min-height: 100svh;
+    padding: 5.5rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   #heroEyebrowText {
-    font-size: 8.5px;
-    letter-spacing: 0.12em;
-    white-space: nowrap;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    white-space: normal;
+    line-height: 1.5;
   }
+
   #heroHeadlineText {
-    font-size: 2.35rem;
-    line-height: 0.96;
-    margin-top: 0.5rem;
+    font-size: 3.1rem;
+    line-height: 1.02;
+    margin-top: 1.25rem;
   }
+
   #heroSubtitleText {
-    font-size: 13px;
-    line-height: 1.45;
-    margin-top: 0.5rem;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 1.25rem;
   }
-  #home .delay-4 {
-    margin-top: 0.9rem;
+
+  /* Mobile Slide 2: Full-Screen Slideshow */
+  .hero-slide-media {
+    min-height: 100svh;
+    padding: 5rem 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
   }
-  #home .delay-4 a {
-    padding: 0.7rem 1.25rem;
-    font-size: 10px;
-  }
+
   .slideshow-frame {
-    height: min(44vh, 360px);
+    height: min(76svh, 580px);
+    width: 100%;
   }
 }
 
