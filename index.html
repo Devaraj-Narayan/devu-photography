@@ -39,7 +39,7 @@
     };
   </script>
   <!-- Your External Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=24" />
+  <link rel="stylesheet" href="style.css?v=27" />
 </head>
 <body class="bg-wine-deep text-beige-light antialiased selection:bg-beige selection:text-wine-deep">
 
@@ -69,10 +69,12 @@
       </a>
 
       <!-- Top Right: Navigation Links -->
-      <nav class="hidden items-center gap-8 md:flex lg:gap-10" aria-label="Primary Navigation">
+      <nav class="hidden items-center gap-7 md:flex lg:gap-9" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Home</a>
         <a href="#portfolio" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Portfolio</a>
-        <a href="#about" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">About</a>
+        <a href="#videography" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Videography</a>
         <a href="#services" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Services</a>
+        <a href="#about" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">About</a>
         <a href="#contact" class="nav-link text-xs font-normal uppercase tracking-[0.2em] text-beige transition-colors hover:text-beige-light">Contact</a>
       </nav>
 
@@ -93,9 +95,11 @@
     <!-- Mobile Dropdown -->
     <div id="mobileMenu" class="hidden border-t border-beige/15 bg-wine-deep/95 px-6 py-4 backdrop-blur-lg md:hidden">
       <nav class="flex flex-col space-y-4">
+        <a href="#home" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Home</a>
         <a href="#portfolio" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Portfolio</a>
-        <a href="#about" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">About</a>
+        <a href="#videography" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Videography</a>
         <a href="#services" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Services</a>
+        <a href="#about" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">About</a>
         <a href="#contact" class="text-sm uppercase tracking-[0.2em] text-beige hover:text-beige-light">Contact</a>
       </nav>
     </div>
@@ -266,7 +270,7 @@
 
       <!-- 2 Small Videos Side-by-Side -->
       <div id="videographyGrid" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
-     <!-- THE DRONE SHOTS -->
+      <!-- THE DRONE SHOTS -->
       <div class="mt-14 text-center">
         <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
           The <span class="text-orange-400">Drone Shots</span>
@@ -282,57 +286,14 @@
       </p>
     </div>
   </section>
-<!-- ==================== SLIDE 4: THE PROFILE / ABOUT SECTION ==================== -->
-  <section id="about" class="profile-section relative w-full px-5 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
-    <div class="grain-overlay absolute inset-0"></div>
-    <div class="relative z-10 mx-auto w-full max-w-6xl">
-      <div class="text-center">
-        <p class="flex items-center justify-center text-[10px] font-medium uppercase tracking-[0.26em] text-beige-light/90 sm:text-[11px]">
-          <span class="gallery-cat-dash"></span>The Story Behind the Lens
-        </p>
-        <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
-          The <span class="text-orange-400">Profile</span>
-        </h2>
-        <div class="mx-auto mt-3 h-[2px] w-14 bg-orange-400/80"></div>
-      </div>
 
-      <div class="mt-8 grid grid-cols-1 items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
-        <div class="lg:col-span-5">
-          <div class="profile-portrait-card mx-auto w-full max-w-sm lg:max-h-[62vh] lg:max-w-[360px]">
-            <div class="absolute inset-0 flex items-center justify-center" style="background: radial-gradient(circle at 50% 35%, #6a1d32 0%, #3A0A16 58%, #18040A 100%);"></div>
-            <img src="images/profile.jpg" alt="Devaraj N., Founder and Photographer at Devu Photography" class="relative z-[1] h-full w-full object-cover" onerror="this.style.display='none';" />
-            <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-wine-darkest/92 via-wine-darkest/20 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 z-[3] p-4 sm:p-5">
-              <span class="inline-block rounded-full border border-beige/35 bg-wine-darkest/75 px-3 py-1 text-[10px] font-normal uppercase tracking-[0.18em] text-beige-light backdrop-blur-sm">Devaraj N. &middot; Photographer &middot; Bengaluru</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-col items-start lg:col-span-7">
-          <h3 id="profileHeadingText" class="font-serif text-3xl italic font-normal leading-snug tracking-wide text-beige-light sm:text-4xl">Hi! I&rsquo;m Devaraj N.</h3>
-          <div class="mt-4 space-y-3 text-sm font-light leading-relaxed text-beige-muted sm:text-[14.5px] sm:leading-[1.68]">
-            <p id="profileBio1Text">I'm a photographer based in Bengaluru with a passion for capturing moments and turning them into lasting memories. For me, photography is more than just taking pictures; it's about noticing the little details, capturing genuine emotions, and telling stories through my lens.</p>
-            <p id="profileBio2Text">Through Devu Photography, I work across different styles of photography, including weddings, events, portraits, fashion, nature, and creative shoots. I enjoy meeting new people, understanding their ideas, and bringing their vision to life through my work.</p>
-            <p id="profileBio3Text">My goal is to make every photoshoot a comfortable experience and create photographs that people will love looking back on for years to come.</p>
-            <p id="profileSignoffText" class="pt-0.5 font-serif text-lg italic tracking-wide text-beige-light sm:text-xl">Every picture has a story, and I&rsquo;d love to capture yours!</p>
-          </div>
-          <div class="mt-5 w-full border-t border-beige/20 pt-4">
-            <p class="flex items-center text-[10px] font-medium uppercase tracking-[0.24em] text-beige-light/90">
-              <span class="gallery-cat-dash"></span>What I Shoot
-            </p>
-            <div id="profileSpecialtiesList" class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] uppercase tracking-[0.18em] text-beige"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- ==================== SLIDE 5: SERVICES ==================== -->
+  <!-- ==================== SLIDE 4: SERVICES ==================== -->
   <section id="services" class="services-section relative w-full px-5 pt-14 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
     <div class="relative z-10 mx-auto max-w-6xl">
       <div class="text-center">
-        <p class="flex items-center justify-center text-[10px] font-medium uppercase tracking-[0.26em] text-beige-light/90 sm:text-[11px]">
-          <span class="gallery-cat-dash"></span>What We Offer
+        <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-beige-light/90 sm:text-[11px]">
+          What We Offer
         </p>
         <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
           Photography &amp; Videography <span class="text-orange-400">Services</span>
@@ -345,8 +306,83 @@
       </div>
     </div>
   </section>
+<!-- ==================== SLIDE 5: ABOUT SECTION ==================== -->
+  <section id="about" class="profile-section relative w-full px-5 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
+    <div class="grain-overlay absolute inset-0"></div>
+    <div class="relative z-10 mx-auto w-full max-w-6xl">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <div class="profile-portrait-card mx-auto w-full max-w-md lg:max-w-full">
+            <div class="absolute inset-0 flex items-center justify-center" style="background: radial-gradient(circle at 50% 35%, #6a1d32 0%, #3A0A16 58%, #18040A 100%);"></div>
+            <img src="https://res.cloudinary.com/jng8rx7w/image/upload/v1798728671/Screenshot_2026-12-31_202030.png" alt="Devaraj N., Founder and Photographer at Devu Photography" class="relative z-[1] h-full w-full object-cover" onerror="this.style.display='none';" />
+          </div>
+          <p class="mt-3.5 text-center text-[10.5px] font-normal uppercase tracking-[0.22em] text-beige-muted sm:text-[11px]">
+            Devaraj N. &middot; Photographer &middot; Bengaluru
+          </p>
+        </div>
 
- <!-- ==================== SLIDE 6: CONTACT ==================== -->
+        <div class="flex flex-col items-start lg:col-span-7">
+          <p class="text-[11px] font-medium uppercase tracking-[0.26em] text-beige-light">
+            About
+          </p>
+          <div class="mt-2.5 h-[2px] w-10 bg-orange-400"></div>
+
+          <h3 id="profileHeadingText" class="mt-4 font-serif text-4xl italic font-normal leading-[1.08] tracking-wide text-beige-light sm:text-5xl lg:text-[3.25rem]">
+            Behind<br />
+            <span class="text-orange-400">the Lens</span>
+          </h3>
+          <div class="mt-4 h-[2px] w-10 bg-orange-400"></div>
+
+          <div class="mt-5 space-y-3.5 text-sm font-light leading-relaxed text-beige-muted sm:text-[14.5px] sm:leading-[1.68]">
+            <p id="profileBio1Text">I&rsquo;m a photographer and visual storyteller drawn to the moments, details, and emotions that make every story unique. Through photography and film, I create thoughtful, cinematic work that feels genuine and timeless. Whether I&rsquo;m capturing a portrait, an event, or a brand, my goal is to create images that feel distinctly yours.</p>
+          </div>
+
+          <div class="mt-6 w-full border-t border-beige/20 pt-5">
+            <p class="flex items-center text-[10px] font-medium uppercase tracking-[0.24em] text-beige-light/90">
+              <span class="gallery-cat-dash"></span>What I Do
+            </p>
+            <div class="mt-4 grid grid-cols-2 divide-x divide-beige/20 sm:grid-cols-4">
+              <div class="flex flex-col items-center justify-center px-2 py-2 text-center">
+                <svg class="h-6 w-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <span class="mt-2 text-[9.5px] font-medium uppercase tracking-[0.18em] text-beige-light">Photography</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center px-2 py-2 text-center">
+                <svg class="h-6 w-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 9.5l4.5 2.5-4.5 2.5v-5z" />
+                </svg>
+                <span class="mt-2 text-[9.5px] font-medium uppercase tracking-[0.18em] text-beige-light">Videography</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center px-2 py-2 text-center">
+                <svg class="h-6 w-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 11h16v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 11l-.5-2.5A1.5 1.5 0 014.95 6.7l13.7-2.6a1.5 1.5 0 011.75 1.2l.5 2.5L4 11z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 6l1.5 4.2M13.5 5l1.5 4.2" />
+                </svg>
+                <span class="mt-2 text-[9.5px] font-medium uppercase tracking-[0.18em] text-beige-light">Cinematography</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center px-2 py-2 text-center">
+                <svg class="h-6 w-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                  <circle cx="9" cy="6" r="2" fill="#2B0A13" />
+                  <circle cx="15" cy="12" r="2" fill="#2B0A13" />
+                  <circle cx="10" cy="18" r="2" fill="#2B0A13" />
+                </svg>
+                <span class="mt-2 text-[9.5px] font-medium uppercase tracking-[0.18em] text-beige-light">Editing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== SLIDE 6: CONTACT ==================== -->
   <section id="contact" class="contact-section relative w-full px-5 pt-14 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
     <div class="relative z-10 mx-auto max-w-6xl">
@@ -406,8 +442,8 @@
         <a href="#home" class="transition-colors hover:text-beige-light">Home</a>
         <a href="#portfolio" class="transition-colors hover:text-beige-light">Portfolio</a>
         <a href="#videography" class="transition-colors hover:text-beige-light">Videography</a>
-        <a href="#about" class="transition-colors hover:text-beige-light">About</a>
         <a href="#services" class="transition-colors hover:text-beige-light">Services</a>
+        <a href="#about" class="transition-colors hover:text-beige-light">About</a>
         <a href="#contact" class="transition-colors hover:text-beige-light">Contact</a>
       </nav>
     </div>
@@ -479,6 +515,6 @@
   <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-beige/30 bg-wine-darkest/95 px-5 py-3 text-xs tracking-wide text-beige-light opacity-0 shadow-2xl backdrop-blur-md" role="status" aria-live="polite"></div>
 
   <!-- Your External JavaScript -->
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
