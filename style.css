@@ -146,58 +146,89 @@ body {
 .delay-3 { animation-delay: 0.36s; }
 .delay-4 { animation-delay: 0.48s; }
 
-/* Responsive 2-slide hero for tablet / mobile (Desktop stays unchanged) */
+/* Responsive single-slide hero for tablet / mobile (Desktop stays unchanged) */
 @media (max-width: 900px) {
   #home {
-    display: block !important;
-    min-height: auto !important;
-    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh !important;
+    padding: 5.25rem 1.25rem 1.5rem !important;
+  }
+
+  /* Soften background lens photo on mobile */
+  .hero-bg {
+    background-image:
+      radial-gradient(circle at 30% 35%, rgba(43, 10, 19, 0.78) 0%, rgba(43, 10, 19, 0.94) 68%, rgba(28, 5, 12, 0.98) 100%),
+      url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1920&q=80');
   }
 
   .hero-grid {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 1.5rem;
     width: 100%;
     margin: 0;
   }
 
-  /* Mobile Slide 1: Editorial Text */
+  /* Compact text block at the top */
   .hero-slide-text {
-    min-height: 100svh;
-    padding: 5.5rem 1.5rem 3rem;
+    min-height: auto !important;
+    padding: 0 !important;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: flex-start;
   }
 
   #heroEyebrowText {
-    font-size: 9px;
-    letter-spacing: 0.22em;
-    white-space: normal;
-    line-height: 1.5;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
   }
 
   #heroHeadlineText {
-    font-size: 3.1rem;
+    font-size: 2.35rem;
     line-height: 1.02;
-    margin-top: 1.25rem;
+    margin-top: 0.6rem;
+  }
+
+  /* Divider line */
+  .hero-slide-text .w-12 {
+    margin-top: 0.85rem;
   }
 
   #heroSubtitleText {
-    font-size: 15px;
-    line-height: 1.6;
-    margin-top: 1.25rem;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 0.75rem;
   }
 
-  /* Mobile Slide 2: Full-Screen Slideshow */
+  /* Compact button */
+  #home .delay-4 {
+    margin-top: 1.15rem;
+  }
+
+  #home .delay-4 a {
+    padding: 0.65rem 1.25rem;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    gap: 0.6rem;
+  }
+
+  /* Hide the extra arrow between text and slideshow */
+  .hero-slide-text a[href="#heroMediaSlide"] {
+    display: none !important;
+  }
+
+  /* Slideshow right below the text on the same slide */
   .hero-slide-media {
-    min-height: 100svh;
-    padding: 5rem 1.25rem 2.5rem;
-    display: flex;
-    align-items: center;
+    min-height: auto !important;
+    padding: 0 !important;
+    width: 100%;
   }
 
   .slideshow-frame {
-    height: min(76svh, 580px);
+    height: min(44svh, 340px);
     width: 100%;
   }
 }
