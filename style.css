@@ -538,6 +538,67 @@ body {
   background-color: rgba(84, 22, 40, 0.42);
 }
 
+/* Compact mobile layout for Services (fits in one screen) */
+@media (max-width: 900px) {
+  .services-section {
+    padding: 1.5rem 1rem 1.75rem !important;
+  }
+
+  #services h2 {
+    font-size: 1.65rem !important;
+    line-height: 1.15 !important;
+    margin-top: 0.35rem !important;
+  }
+
+  #services p.mx-auto {
+    font-size: 12.5px !important;
+    margin-top: 0.45rem !important;
+  }
+
+  /* Tighten space between heading and grid */
+  #services .mt-14 {
+    margin-top: 1.25rem !important;
+  }
+
+  /* 2 columns x 3 rows on mobile so all 6 fit on one screen */
+  #servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .service-cell {
+    padding: 0.9rem 0.75rem !important;
+    border-bottom: 1px solid rgba(232, 220, 200, 0.22) !important;
+    border-right: none !important;
+  }
+
+  /* Add vertical divider between left and right columns */
+  .service-cell:nth-child(odd) {
+    border-right: 1px solid rgba(232, 220, 200, 0.22) !important;
+  }
+
+  /* Remove bottom border from the last row (items 5 & 6) */
+  .service-cell:nth-last-child(-n+2) {
+    border-bottom: none !important;
+  }
+
+  .service-cell span {
+    font-size: 9px !important;
+    letter-spacing: 0.2em !important;
+  }
+
+  .service-cell h3 {
+    font-size: 1.02rem !important;
+    line-height: 1.2 !important;
+    margin-top: 0.35rem !important;
+  }
+
+  .service-cell p {
+    font-size: 11px !important;
+    line-height: 1.38 !important;
+    margin-top: 0.35rem !important;
+  }
+}
+
 /* Slide 7: Contact Section Styles */
 .contact-section {
   background:
