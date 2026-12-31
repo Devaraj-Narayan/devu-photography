@@ -460,15 +460,15 @@ body {
 /* Compact mobile layout for The Profile (fits in one screen) */
 @media (max-width: 900px) {
   .profile-section {
-    min-height: 100svh !important;
-    padding: 4.75rem 1.25rem 1.25rem !important;
-    align-items: center !important;
+    min-height: auto !important;
+    padding: 1.5rem 1.25rem 1.5rem !important;
+    align-items: flex-start !important;
   }
 
   /* Tighten spacing under "The Profile" heading */
   #about .mt-8 {
-    margin-top: 1rem !important;
-    gap: 1rem !important;
+    margin-top: 0.9rem !important;
+    gap: 0.9rem !important;
   }
 
   /* Smaller, centered portrait card */
@@ -479,13 +479,15 @@ body {
   }
 
   .profile-portrait-card .p-4 {
-    padding: 0.5rem !important;
+    padding: 0.45rem !important;
   }
 
   .profile-portrait-card span {
-    font-size: 7.5px !important;
-    letter-spacing: 0.1em !important;
-    padding: 0.25rem 0.6rem !important;
+    font-size: 6.2px !important;
+    letter-spacing: 0.06em !important;
+    padding: 0.22rem 0.45rem !important;
+    white-space: nowrap !important;
+    display: inline-block !important;
   }
 
   /* Smaller heading & bio text */
