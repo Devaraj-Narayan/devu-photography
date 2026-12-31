@@ -268,17 +268,29 @@ body {
   line-height: 1.25;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
+/* Gallery filter tabs: orange active accent */
 .filter-btn:hover {
   color: #F5EFE4;
   background: transparent;
-  border-bottom-color: rgba(232, 220, 200, 0.55);
+  border-bottom-color: rgba(251, 146, 60, 0.55);
 }
 .filter-btn.active {
-  color: #F5EFE4;
+  color: #FB923C;
   background: transparent;
   box-shadow: none;
-  border-bottom: 1.5px solid #E8DCC8;
+  border-bottom: 2px solid #FB923C;
   font-weight: 500;
+}
+
+/* Small orange dash before each gallery card category label */
+.gallery-cat-dash {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background-color: #FB923C;
+  vertical-align: middle;
+  margin-right: 6px;
+  margin-bottom: 2px;
 }
 
 /* Natural Masonry Gallery Layout: 3 columns on mobile, 4 on desktop */
