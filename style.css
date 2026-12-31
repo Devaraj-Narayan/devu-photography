@@ -457,6 +457,71 @@ body {
   box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
 }
 
+/* Compact mobile layout for The Profile (fits in one screen) */
+@media (max-width: 900px) {
+  .profile-section {
+    min-height: 100svh !important;
+    padding: 4.75rem 1.25rem 1.25rem !important;
+    align-items: center !important;
+  }
+
+  /* Tighten spacing under "The Profile" heading */
+  #about .mt-8 {
+    margin-top: 1rem !important;
+    gap: 1rem !important;
+  }
+
+  /* Smaller, centered portrait card */
+  .profile-portrait-card {
+    max-width: 190px !important;
+    aspect-ratio: 4 / 4.2 !important;
+    margin: 0 auto !important;
+  }
+
+  .profile-portrait-card .p-4 {
+    padding: 0.5rem !important;
+  }
+
+  .profile-portrait-card span {
+    font-size: 7.5px !important;
+    letter-spacing: 0.1em !important;
+    padding: 0.25rem 0.6rem !important;
+  }
+
+  /* Smaller heading & bio text */
+  #profileHeadingText {
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #about .mt-4.space-y-3 {
+    margin-top: 0.5rem !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  #about .mt-4.space-y-3 > * + * {
+    margin-top: 0.45rem !important;
+  }
+
+  #profileSignoffText {
+    font-size: 0.95rem !important;
+    padding-top: 0.15rem !important;
+  }
+
+  /* Compact "What I Shoot" row */
+  #about .mt-5.border-t {
+    margin-top: 0.75rem !important;
+    padding-top: 0.6rem !important;
+  }
+
+  #profileSpecialtiesList {
+    margin-top: 0.35rem !important;
+    font-size: 9px !important;
+    gap: 0.25rem 0.6rem !important;
+  }
+}
+
 /* Slide 6: Services Section Styles */
 .services-section {
   background: linear-gradient(180deg, #1F050C 0%, #380A16 50%, #240710 100%);
