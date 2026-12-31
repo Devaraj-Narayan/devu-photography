@@ -82,8 +82,8 @@ const siteState = {
   settings: {
     heroHeadline: 'YOUR|STORY,|THROUGH|MY LENS',
     heroSubtitle: 'We capture the little details, genuine emotions and unforgettable moments that make your story yours.',
-    profileBio1: "I'm a photographer based in Bengaluru with a passion for capturing moments and turning them into lasting memories. For me, photography is more than just taking pictures; it's about noticing the little details, capturing genuine emotions, and telling stories through my lens.",
-    profileBio2: "Through Devu Photography, I work across different styles of photography, including weddings, events, portraits, fashion, nature, and creative shoots. I enjoy meeting new people, understanding their ideas, and bringing their vision to life through my work.",
+    profileBio1: "I’m a photographer and visual storyteller drawn to the moments, details, and emotions that make every story unique. Through photography and film, I create thoughtful, cinematic work that feels genuine and timeless. Whether I’m capturing a portrait, an event, or a brand, my goal is to create images that feel distinctly yours.",
+    profileBio2: "",
     profileSpecialties: 'Photography, Videography, Cinematography, Editing',
     contactEmail: 'devuphotography07@gmail.com',
     contactPhone: '+91 9591546214',
