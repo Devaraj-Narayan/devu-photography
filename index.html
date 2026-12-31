@@ -39,7 +39,7 @@
     };
   </script>
   <!-- Your External Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=17" />
 </head>
 <body class="bg-wine-deep text-beige-light antialiased selection:bg-beige selection:text-wine-deep">
 
@@ -100,7 +100,8 @@
       </nav>
     </div>
   </header>
-<!-- ==================== SLIDE 1: HERO SECTION (100vh Side-by-Side) ==================== -->
+
+  <!-- ==================== SLIDE 1: HERO SECTION (100vh Side-by-Side / 2 Slides on Mobile) ==================== -->
   <main
     id="home"
     class="hero-bg relative flex min-h-screen w-full items-center px-3 pt-24 pb-16 sm:px-5 lg:h-screen lg:min-h-[620px] lg:px-6 lg:pt-20 lg:pb-12"
@@ -108,8 +109,8 @@
     <div class="grain-overlay absolute inset-0"></div>
 
     <div class="hero-grid relative z-10">
-      <!-- LEFT COLUMN: Typography & Outlined CTA -->
-      <div class="flex flex-col items-start text-left">
+      <!-- LEFT COLUMN (Desktop Left / Mobile Slide 1) -->
+      <div class="hero-slide-text relative flex flex-col items-start text-left">
         <p id="heroEyebrowText" class="animate-fade-up delay-1 text-[10px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-[11px]">
           PHOTOGRAPHY &middot; BENGALURU &middot; AVAILABLE FOR BOOKINGS
         </p>
@@ -137,10 +138,17 @@
             <span class="inline-block text-sm leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">&#8599;</span>
           </a>
         </div>
+
+        <!-- Mobile-only Scroll Arrow to Slide 2 -->
+        <a href="#heroMediaSlide" aria-label="Scroll to featured photos" class="mt-12 self-center flex h-9 w-9 items-center justify-center rounded-full border border-beige/35 bg-wine-darkest/50 text-beige md:hidden">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+          </svg>
+        </a>
       </div>
 
-      <!-- RIGHT COLUMN: Prominent Framed 5-Photo Automatic Slideshow -->
-      <div class="animate-fade-up delay-3 w-full">
+      <!-- RIGHT COLUMN (Desktop Right / Mobile Slide 2) -->
+      <div id="heroMediaSlide" class="hero-slide-media animate-fade-up delay-3 w-full">
         <div
           id="heroSlideshow"
           class="slideshow-frame"
@@ -187,8 +195,8 @@
       </div>
     </div>
 
-    <!-- Centered Scroll Button with Flanking Horizontal Lines -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex items-center justify-center gap-4 px-8 sm:px-16">
+    <!-- Centered Scroll Button with Flanking Horizontal Lines (Desktop) -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-5 z-20 hidden md:flex items-center justify-center gap-4 px-8 sm:px-16">
       <div class="h-[1px] flex-1 max-w-xs bg-beige/25 sm:max-w-sm"></div>
       <a href="#portfolio" aria-label="Scroll to next section" class="pointer-events-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-beige/35 bg-wine-darkest/50 text-beige transition-all duration-300 hover:border-beige hover:bg-beige hover:text-wine-deep">
         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -198,6 +206,7 @@
       <div class="h-[1px] flex-1 max-w-xs bg-beige/25 sm:max-w-sm"></div>
     </div>
   </main>
+
   <!-- ==================== SLIDE 2: PORTFOLIO SECTION (NATURAL MASONRY COLLAGE) ==================== -->
   <section
     id="portfolio"
