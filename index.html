@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <script>
@@ -39,7 +39,7 @@
     };
   </script>
   <!-- Your External Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=24" />
 </head>
 <body class="bg-wine-deep text-beige-light antialiased selection:bg-beige selection:text-wine-deep">
 
@@ -216,10 +216,10 @@
 
     <div class="relative z-10 mx-auto max-w-[1600px]">
       <div class="text-center">
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
-          The Gallery
+        <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
+          The <span class="text-orange-400">Gallery</span>
         </h2>
-        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+        <div class="mx-auto mt-3 h-[2px] w-14 bg-orange-400/80"></div>
       </div>
 
       <div
@@ -256,24 +256,22 @@
     <div class="relative z-10 mx-auto max-w-4xl">
       <!-- THE VIDEOGRAPHY -->
       <div class="text-center">
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
-          The Videography
+        <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
+          The <span class="text-orange-400">Videography</span>
         </h2>
-        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+        <div class="mx-auto mt-3 h-[2px] w-14 bg-orange-400/80"></div>
       </div>
-
       <!-- 1 Wide Featured Video -->
       <div id="videographyFeatured" class="mt-7"></div>
 
       <!-- 2 Small Videos Side-by-Side -->
       <div id="videographyGrid" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2"></div>
-
-      <!-- THE DRONE SHOTS -->
+     <!-- THE DRONE SHOTS -->
       <div class="mt-14 text-center">
-        <h2 class="mt-2 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">
-          The Drone Shots
+        <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
+          The <span class="text-orange-400">Drone Shots</span>
         </h2>
-        <div class="mx-auto mt-3 h-[1px] w-16 bg-beige/40"></div>
+        <div class="mx-auto mt-3 h-[2px] w-14 bg-orange-400/80"></div>
       </div>
 
       <!-- 2 Drone Video Layouts Side-by-Side -->
@@ -284,18 +282,21 @@
       </p>
     </div>
   </section>
-
-  <!-- ==================== SLIDE 4: THE PROFILE / ABOUT SECTION ==================== -->
-  <section id="about" class="profile-section relative flex min-h-screen w-full items-center px-5 pt-24 pb-10 sm:px-8 lg:h-screen lg:min-h-[620px] lg:px-12 lg:pt-20 lg:pb-8">
+<!-- ==================== SLIDE 4: THE PROFILE / ABOUT SECTION ==================== -->
+  <section id="about" class="profile-section relative w-full px-5 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
     <div class="relative z-10 mx-auto w-full max-w-6xl">
       <div class="text-center">
-        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">The Story Behind the Lens</p>
-        <h2 class="mt-1.5 font-serif text-2xl font-normal tracking-[0.18em] text-beige-light md:text-3xl">The Profile</h2>
-        <div class="mx-auto mt-2.5 h-[1px] w-16 bg-beige/40"></div>
+        <p class="flex items-center justify-center text-[10px] font-medium uppercase tracking-[0.26em] text-beige-light/90 sm:text-[11px]">
+          <span class="gallery-cat-dash"></span>The Story Behind the Lens
+        </p>
+        <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
+          The <span class="text-orange-400">Profile</span>
+        </h2>
+        <div class="mx-auto mt-3 h-[2px] w-14 bg-orange-400/80"></div>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 items-center gap-8 lg:mt-9 lg:grid-cols-12 lg:gap-12">
+      <div class="mt-8 grid grid-cols-1 items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-5">
           <div class="profile-portrait-card mx-auto w-full max-w-sm lg:max-h-[62vh] lg:max-w-[360px]">
             <div class="absolute inset-0 flex items-center justify-center" style="background: radial-gradient(circle at 50% 35%, #6a1d32 0%, #3A0A16 58%, #18040A 100%);"></div>
@@ -308,7 +309,7 @@
         </div>
 
         <div class="flex flex-col items-start lg:col-span-7">
-          <h3 id="profileHeadingText" class="font-serif text-3xl font-normal leading-snug tracking-wide text-beige-light sm:text-4xl">Hi! I&rsquo;m Devaraj N.</h3>
+          <h3 id="profileHeadingText" class="font-serif text-3xl italic font-normal leading-snug tracking-wide text-beige-light sm:text-4xl">Hi! I&rsquo;m Devaraj N.</h3>
           <div class="mt-4 space-y-3 text-sm font-light leading-relaxed text-beige-muted sm:text-[14.5px] sm:leading-[1.68]">
             <p id="profileBio1Text">I'm a photographer based in Bengaluru with a passion for capturing moments and turning them into lasting memories. For me, photography is more than just taking pictures; it's about noticing the little details, capturing genuine emotions, and telling stories through my lens.</p>
             <p id="profileBio2Text">Through Devu Photography, I work across different styles of photography, including weddings, events, portraits, fashion, nature, and creative shoots. I enjoy meeting new people, understanding their ideas, and bringing their vision to life through my work.</p>
@@ -316,59 +317,68 @@
             <p id="profileSignoffText" class="pt-0.5 font-serif text-lg italic tracking-wide text-beige-light sm:text-xl">Every picture has a story, and I&rsquo;d love to capture yours!</p>
           </div>
           <div class="mt-5 w-full border-t border-beige/20 pt-4">
-            <p class="text-[10px] uppercase tracking-[0.24em] text-beige-muted/80">What I Shoot</p>
+            <p class="flex items-center text-[10px] font-medium uppercase tracking-[0.24em] text-beige-light/90">
+              <span class="gallery-cat-dash"></span>What I Shoot
+            </p>
             <div id="profileSpecialtiesList" class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] uppercase tracking-[0.18em] text-beige"></div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
   <!-- ==================== SLIDE 5: SERVICES ==================== -->
-  <section id="services" class="services-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+  <section id="services" class="services-section relative w-full px-5 pt-14 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
     <div class="relative z-10 mx-auto max-w-6xl">
       <div class="text-center">
-        <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">What We Offer</p>
-        <h2 class="mt-2 font-serif text-3xl font-normal tracking-wide text-beige-light sm:text-4xl lg:text-5xl">Photography &amp; Videography Services</h2>
+        <p class="flex items-center justify-center text-[10px] font-medium uppercase tracking-[0.26em] text-beige-light/90 sm:text-[11px]">
+          <span class="gallery-cat-dash"></span>What We Offer
+        </p>
+        <h2 class="mt-2 font-['Anton'] text-4xl font-normal tracking-wide text-beige-light sm:text-5xl">
+          Photography &amp; Videography <span class="text-orange-400">Services</span>
+        </h2>
+        <div class="mx-auto mt-3 h-[2px] w-14 bg-orange-400/80"></div>
         <p class="mx-auto mt-3 max-w-xl text-sm font-light text-beige-muted sm:text-[15px]">Made for your moments, your people and your story.</p>
       </div>
-      <div class="mt-14 overflow-hidden border border-beige/20">
+      <div class="mt-10 overflow-hidden border border-beige/20">
         <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SLIDE 6: CONTACT ==================== -->
-  <section id="contact" class="contact-section relative w-full px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
+ <!-- ==================== SLIDE 6: CONTACT ==================== -->
+  <section id="contact" class="contact-section relative w-full px-5 pt-14 pb-16 sm:px-8 lg:px-12 lg:pt-12 lg:pb-16">
     <div class="grain-overlay absolute inset-0"></div>
     <div class="relative z-10 mx-auto max-w-6xl">
       <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
         <div class="lg:col-span-6">
-          <p class="text-[11px] font-normal uppercase tracking-[0.28em] text-beige-muted sm:text-xs">Bookings &amp; Availability</p>
-          <h2 class="mt-3 font-serif text-4xl font-normal leading-[1.08] tracking-tight text-beige-light sm:text-5xl lg:text-[3.4rem]">Let&rsquo;s create something lasting.</h2>
+          <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-beige-light/90 sm:text-[11px]">Bookings &amp; Availability</p>
+          <h2 class="mt-2 font-['Anton'] text-4xl font-normal leading-[1.06] tracking-wide text-beige-light sm:text-5xl lg:text-[3.4rem]">
+            Let&rsquo;s create something <span class="text-orange-400">lasting.</span>
+          </h2>
+          <div class="mt-3 h-[2px] w-14 bg-orange-400/80"></div>
           <p class="mt-4 max-w-md text-sm font-light leading-relaxed text-beige-muted sm:text-[15px]">Reach out directly below to open a chat, email, or Instagram profile&mdash;or copy contact details in one click.</p>
-          <div class="mt-9 space-y-4">
+          <div class="mt-8 space-y-4">
             <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
               <a id="contactEmailLink" href="mailto:devuphotography07@gmail.com" class="group min-w-0 flex-1 focus:outline-none">
                 <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">Direct Email</span>
-                <span id="contactEmailText" class="mt-1 block truncate text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">devuphotography07@gmail.com</span>
+                <span id="contactEmailText" class="mt-1 block truncate font-serif text-lg italic font-normal text-beige-light transition-colors group-hover:text-orange-400 sm:text-xl">devuphotography07@gmail.com</span>
               </a>
-              <button id="contactEmailCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep" data-copy="devuphotography07@gmail.com" data-label="COPY EMAIL">COPY EMAIL</button>
+              <button id="contactEmailCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-orange-400 hover:bg-orange-400 hover:text-wine-deep" data-copy="devuphotography07@gmail.com" data-label="COPY EMAIL">COPY EMAIL</button>
             </div>
             <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
               <button type="button" onclick="openWhatsAppChat()" class="group min-w-0 flex-1 text-left focus:outline-none">
                 <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">Phone / WhatsApp</span>
-                <span id="contactPhoneText" class="mt-1 block text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">+91 9591546214</span>
+                <span id="contactPhoneText" class="mt-1 block font-serif text-lg italic font-normal text-beige-light transition-colors group-hover:text-orange-400 sm:text-xl">+91 9591546214</span>
               </button>
-              <button id="contactPhoneCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep" data-copy="+91 9591546214" data-label="COPY PHONE">COPY PHONE</button>
+              <button id="contactPhoneCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-orange-400 hover:bg-orange-400 hover:text-wine-deep" data-copy="+91 9591546214" data-label="COPY PHONE">COPY PHONE</button>
             </div>
             <div class="contact-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-5 py-4 sm:px-6 sm:py-5">
               <a id="contactInstagramLink" href="https://instagram.com/i.g_dev_07" target="_blank" rel="noopener noreferrer" class="group min-w-0 flex-1 focus:outline-none">
                 <span class="block text-[10px] font-normal uppercase tracking-[0.24em] text-beige-muted">Instagram</span>
-                <span id="contactInstagramText" class="mt-1 block text-base font-medium text-beige-light transition-colors group-hover:text-[#d4b98c] sm:text-lg">@i.g_dev_07</span>
+                <span id="contactInstagramText" class="mt-1 block font-serif text-lg italic font-normal text-beige-light transition-colors group-hover:text-orange-400 sm:text-xl">@i.g_dev_07</span>
               </a>
-              <button id="contactInstagramCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-beige hover:bg-beige hover:text-wine-deep" data-copy="@i.g_dev_07" data-label="COPY HANDLE">COPY HANDLE</button>
+              <button id="contactInstagramCopyBtn" type="button" class="copy-btn shrink-0 rounded-full border border-beige/30 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-beige transition-all duration-200 hover:border-orange-400 hover:bg-orange-400 hover:text-wine-deep" data-copy="@i.g_dev_07" data-label="COPY HANDLE">COPY HANDLE</button>
             </div>
           </div>
         </div>
@@ -380,7 +390,7 @@
               <div><label for="inquiryEmail" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Email Address</label><input id="inquiryEmail" name="email" type="email" required placeholder="clara@company.com" class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm" /></div>
               <div><label for="inquiryService" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Package / Service</label><select id="inquiryService" name="service" class="contact-input mt-2 w-full rounded-lg px-4 py-3 text-sm"></select></div>
               <div><label for="inquiryDetails" class="block text-[10px] font-medium uppercase tracking-[0.22em] text-beige-muted">Project Details</label><textarea id="inquiryDetails" name="details" rows="4" required placeholder="Tell me about your vision, location, and timeline..." class="contact-input mt-2 w-full resize-none rounded-lg px-4 py-3 text-sm"></textarea></div>
-              <button type="submit" class="w-full rounded-full bg-[#d4b98c] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition-all duration-300 hover:bg-[#e8dcc8] hover:shadow-lg">Send Via WhatsApp</button>
+              <button type="submit" class="w-full rounded-full bg-orange-400 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#23070e] transition-all duration-300 hover:bg-orange-300 hover:shadow-lg">Send Via WhatsApp</button>
             </form>
           </div>
         </div>
@@ -461,7 +471,7 @@
 
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-wine-darkest/95 via-wine-darkest/60 to-transparent px-5 pb-5 pt-10 text-center">
       <p id="lightboxCategory" class="text-[10px] uppercase tracking-[0.26em] text-beige"></p>
-      <h3 id="lightboxTitle" class="mt-0.5 font-sans text-base font-normal tracking-wide text-beige-light sm:text-lg [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]"></h3>
+      <h3 id="lightboxTitle" class="mt-0.5 font-serif text-base italic font-normal tracking-wide text-beige-light sm:text-lg [text-shadow:0_2px_6px_rgba(0,0,0,0.95)]"></h3>
       <p id="lightboxDesc" class="hidden mx-auto mt-1 max-w-2xl text-xs font-light leading-relaxed text-beige-muted sm:text-sm"></p>
     </div>
   </div>
@@ -469,6 +479,6 @@
   <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-lg border border-beige/30 bg-wine-darkest/95 px-5 py-3 text-xs tracking-wide text-beige-light opacity-0 shadow-2xl backdrop-blur-md" role="status" aria-live="polite"></div>
 
   <!-- Your External JavaScript -->
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
