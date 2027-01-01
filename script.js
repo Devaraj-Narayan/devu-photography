@@ -69,14 +69,14 @@ const siteState = {
   ],
   videos: [
     // 1st item = WIDE featured video
-    { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Featured Film', duration: '04:12', file: 'videos/pre-wedding-coorg.mp4', thumb: '', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
+    { id: 'v1', title: 'Pre-Wedding Film — Coorg', category: 'Featured Film', duration: '04:12', file: 'https://res.cloudinary.com/jng8rx7w/video/upload/v1798818652/Rashmika_Kriti_Hor.mp4', thumb: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798819414/Screenshot_2027-01-01_213317.png', desc: 'Misty coffee estates and quiet golden-hour vows woven into a timeless short film.' },
     // 2nd & 3rd items = 2 SMALL video cards
     { id: 'v2', title: 'Commercial Brand Story', category: 'Commercial', duration: '01:58', file: 'videos/commercial-brand-story.mp4', thumb: '', desc: 'Crisp macro motion and moody studio lighting crafted for modern luxury labels.' },
     { id: 'v3', title: 'Live Event Aftermovie', category: 'Events', duration: '02:34', file: 'videos/live-event-aftermovie.mp4', thumb: '', desc: 'High-energy stage cuts, crowd euphoria, and rhythmic sound design from a live gala.' },
   ],
   drone: [
-    // 2 Drone video cards
-    { id: 'd1', title: 'Coastal Cliffside Aerial', category: '4K Aerial · 120m', duration: '01:24', file: 'videos/drone-coastal.mp4', thumb: '', desc: 'Sweeping coastal panorama where warm golden light meets the deep ridges of the shoreline.' },
+    // Paste your Drone video URL in `file: '...'` and cover image URL in `thumb: '...'`
+    { id: 'd1', title: 'Coastal Cliffside Aerial', category: '4K Aerial · 120m', duration: '01:24', file: 'https://res.cloudinary.com/jng8rx7w/video/upload/v1798803106/80th_Independence_Day.mp4', thumb: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798791082/2024_07_11_15_39_IMG_3863_1.jpg', desc: 'Sweeping coastal panorama where warm golden light meets the deep ridges of the shoreline.' },
     { id: 'd2', title: 'Twilight City Skyline', category: 'Bengaluru · Dusk', duration: '01:10', file: 'videos/drone-skyline.mp4', thumb: '', desc: "Long-exposure dusk ascent capturing warm urban glow over Bengaluru's skyline." },
   ],
   settings: {
@@ -265,7 +265,7 @@ if (lightboxModal) {
   });
 }
 
-// ==================== VIDEO PREVIEW MODAL ====================
+// ==================== VIDEO PREVIEW MODAL (REAL HTML5 PLAYER + FALLBACK) ====================
 const videoModal = document.getElementById('videoModal');
 const videoModalClose = document.getElementById('videoModalClose');
 const videoModalArt = document.getElementById('videoModalArt');
@@ -284,6 +284,7 @@ const videoProgressTrack = document.getElementById('videoProgressTrack');
 const videoProgressFill = document.getElementById('videoProgressFill');
 const videoTimeDisplay = document.getElementById('videoTimeDisplay');
 
+let activeVideoEl = null;
 let isVideoPlaying = false;
 let isVideoMuted = false;
 let videoElapsed = 0;
@@ -291,7 +292,8 @@ let videoTotalSeconds = 225;
 let videoTimer = null;
 
 function formatTime(totalSec) {
-  return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(Math.floor(totalSec % 60)).padStart(2, '0')}`;
+  const sec = Math.max(0, Math.floor(totalSec || 0));
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
 }
 
 function durationToSeconds(str) {
@@ -307,7 +309,11 @@ function updateVideoUI() {
     videoPlayIcon.classList.toggle('hidden', isVideoPlaying);
     videoPauseIcon.classList.toggle('hidden', !isVideoPlaying);
   }
-  if (videoPlayStateLabel) videoPlayStateLabel.textContent = isVideoPlaying ? 'Playing Offline Preview' : 'Paused · Offline Preview';
+  if (videoPlayStateLabel) {
+    videoPlayStateLabel.textContent = activeVideoEl
+      ? ''
+      : (isVideoPlaying ? 'Playing Offline Preview' : 'Paused · Offline Preview');
+  }
 }
 
 function stopVideoTimer() { if (videoTimer) { clearInterval(videoTimer); videoTimer = null; } }
@@ -315,6 +321,17 @@ function stopVideoTimer() { if (videoTimer) { clearInterval(videoTimer); videoTi
 function toggleVideoPlayback(forceState) {
   isVideoPlaying = typeof forceState === 'boolean' ? forceState : !isVideoPlaying;
   stopVideoTimer();
+
+  if (activeVideoEl) {
+    if (isVideoPlaying) {
+      activeVideoEl.play().catch(() => {});
+    } else {
+      activeVideoEl.pause();
+    }
+    updateVideoUI();
+    return;
+  }
+
   if (isVideoPlaying) {
     videoTimer = setInterval(() => {
       videoElapsed += 1;
@@ -328,16 +345,54 @@ function toggleVideoPlayback(forceState) {
 function openVideoModal(trigger) {
   if (!videoModal) return;
   const artDiv = trigger.querySelector('.reel-art, .video-art');
+  const fileUrl = (trigger.getAttribute('data-file') || '').trim();
+  const isPlayableUrl = /^https?:\/\//i.test(fileUrl) || /\.(mp4|webm|mov)$/i.test(fileUrl);
+
   if (videoModalTitle) videoModalTitle.textContent = trigger.getAttribute('data-title') || '';
   if (videoModalCategory) videoModalCategory.textContent = trigger.getAttribute('data-category') || '';
   if (videoModalDesc) videoModalDesc.textContent = trigger.getAttribute('data-desc') || '';
-  if (videoFileHint) videoFileHint.innerHTML = `Drop local file at: <span class="text-beige">${escapeHtml(trigger.getAttribute('data-file') || 'videos/reel.mp4')}</span>`;
-  if (videoModalArt && artDiv) {
-    videoModalArt.style.background = artDiv.style.background;
-    videoModalArt.innerHTML = artDiv.innerHTML;
+  if (videoFileHint) {
+    videoFileHint.innerHTML = isPlayableUrl && /^https?:\/\//i.test(fileUrl)
+      ? ''
+      : `Drop local file at: <span class="text-beige">${escapeHtml(fileUrl || 'videos/reel.mp4')}</span>`;
   }
-  videoTotalSeconds = Number(trigger.getAttribute('data-seconds')) || 180;
+
+  activeVideoEl = null;
   videoElapsed = 0;
+  videoTotalSeconds = Number(trigger.getAttribute('data-seconds')) || 180;
+
+  if (videoModalArt) {
+    if (isPlayableUrl && fileUrl) {
+      videoModalArt.style.background = '#000';
+      videoModalArt.innerHTML = `<video src="${escapeHtml(fileUrl)}" class="h-full w-full object-contain" playsinline preload="metadata"></video>`;
+      activeVideoEl = videoModalArt.querySelector('video');
+      activeVideoEl.muted = isVideoMuted;
+      activeVideoEl.addEventListener('loadedmetadata', () => {
+        if (activeVideoEl && !isNaN(activeVideoEl.duration) && activeVideoEl.duration > 0) {
+          videoTotalSeconds = activeVideoEl.duration;
+          updateVideoUI();
+        }
+      });
+      activeVideoEl.addEventListener('timeupdate', () => {
+        if (!activeVideoEl) return;
+        videoElapsed = activeVideoEl.currentTime;
+        updateVideoUI();
+      });
+      activeVideoEl.addEventListener('ended', () => {
+        isVideoPlaying = false;
+        videoElapsed = 0;
+        updateVideoUI();
+      });
+    } else if (artDiv) {
+      videoModalArt.style.background = artDiv.style.background;
+      videoModalArt.innerHTML = artDiv.innerHTML;
+    }
+  }
+
+  if (videoPlayStateLabel) {
+    videoPlayStateLabel.classList.toggle('hidden', Boolean(activeVideoEl));
+  }
+
   videoModal.classList.remove('hidden');
   videoModal.classList.add('flex');
   toggleVideoPlayback(true);
@@ -346,6 +401,12 @@ function openVideoModal(trigger) {
 function closeVideoModal() {
   if (!videoModal) return;
   toggleVideoPlayback(false);
+  if (activeVideoEl) {
+    activeVideoEl.pause();
+    activeVideoEl.removeAttribute('src');
+    activeVideoEl.load();
+    activeVideoEl = null;
+  }
   videoModal.classList.add('hidden');
   videoModal.classList.remove('flex');
 }
@@ -356,6 +417,7 @@ if (videoPlayToggle) videoPlayToggle.addEventListener('click', () => toggleVideo
 if (videoMuteToggle) {
   videoMuteToggle.addEventListener('click', () => {
     isVideoMuted = !isVideoMuted;
+    if (activeVideoEl) activeVideoEl.muted = isVideoMuted;
     if (videoVolIcon && videoMuteIcon) {
       videoVolIcon.classList.toggle('hidden', isVideoMuted);
       videoMuteIcon.classList.toggle('hidden', !isVideoMuted);
@@ -365,7 +427,9 @@ if (videoMuteToggle) {
 if (videoProgressTrack) {
   videoProgressTrack.addEventListener('click', (e) => {
     const rect = videoProgressTrack.getBoundingClientRect();
-    videoElapsed = Math.floor(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * videoTotalSeconds);
+    const targetSec = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * videoTotalSeconds;
+    videoElapsed = activeVideoEl ? targetSec : Math.floor(targetSec);
+    if (activeVideoEl) activeVideoEl.currentTime = targetSec;
     updateVideoUI();
   });
 }
