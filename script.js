@@ -42,30 +42,70 @@ const siteState = {
   gallery: [
     // Paste your Cloudinary URLs or local paths in `image: '...'`
     { id: 'g1', title: 'Where Devotion Meets the Lens', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798627622/2024_03_04_04_39_IMG_7161.jpg' },
-    { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', image: '' },
+    { id: 'g2', title: 'Eternal Promise', category: 'pre-wedding', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798798885/4I6A6589.jpg' },
     { id: 'g3', title: 'When the Whole Stage Moved as One', category: 'events', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628963/4I6A0180_copy.jpg' },
 
     { id: 'g4', title: 'The Outtake That Won', category: 'model', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_27_IMG_5305' },
     { id: 'g5', title: 'The Legend Off-Camera', category: 'celebrity', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629083/4I6A4237.jpg' },
     { id: 'g4', title: 'Old-School Elegance', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628272/2024_07_06_11_58_IMG_3732.jpg' },
 
-    { id: 'g6', title: 'Artisan Essence', category: 'commercial', image: '' },
-    { id: 'g7', title: 'Culinary Craft', category: 'food', image: '' },
+    { id: 'g6', title: 'Shot for @miticocoffeeroasters', category: 'commercial', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798789470/2024_12_27_14_19_IMG_4910.jpg' },
+    { id: 'g7', title: 'Capturing the sweet details at @miticocoffeeroasters', category: 'food', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798789339/2024_12_27_12_59_IMG_4739.jpg' },
     { id: 'g14', title: 'Framed The Calm Moment', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628385/2024_07_06_12_21_IMG_3601.jpg' },
     { id: 'g18', title: 'Shivanna in The Frame', category: 'celebrity', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629153/4I6A4625.jpg' },
     { id: 'g4', title: 'Daylight on Urban Texture', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798627487/2024_02_21_23_30_IMG_6084.jpg' },
 
-    { id: 'g8', title: 'Misty Horizons', category: 'nature', image: '' },
+    { id: 'g8', title: 'Life in the uppper canopy.', category: 'nature', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798791082/2024_07_11_15_39_IMG_3863_1.jpg' },
     { id: 'g4', title: 'A Voice in Focus', category: 'celebrity', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628072/2024_05_20_02_45_IMG_1035.jpg' },
 
-    { id: 'g9', title: 'Quiet Grace', category: 'portraits', image: '' },
+    { id: 'g9', title: 'Documenting Timeless Art', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798627806/2024_03_04_04_47_IMG_7165.jpg' },
     { id: 'g10', title: 'Final Sprint', category: 'sports', image: '' },
     { id: 'g11', title: 'Close-Up on Red Bull', category: 'auto-expo', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798629198/4I6A4836.jpg' },
     { id: 'g16', title: 'A Calm Path Ahead', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628734/4I6A8916.jpg' },
     { id: 'g17', title: 'The Story in His Hands', category: 'events', image: 'https://res.cloudinary.com/jng8rx7w/image/upload/v1798460081/photo3.jpg' },
+    { id: 'g12', title: 'in soft focus.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798799973/DSC02499.jpg' },
 
     { id: 'g12', title: 'The Pause in Monochrome', category: 'model', image: 'https://res.cloudinary.com/ecw457u0/image/upload/f_auto,q_auto/2024_02_10_13_32_IMG_5514' },
     { id: 'g15', title: 'Captured in natural light', category: 'portraits', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798628238/2024_07_05_16_40_IMG_3352.jpg' },
+
+    { id: 'g12', title: 'Keeping it natural and unposed.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798788062/DSC08548.jpg' },
+    { id: 'g12', title: 'Focusing on the eyes through the chaos of curls.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798788430/DSC08601.jpg' },
+    { id: 'g12', title: 'Stillness in the middle of the motion.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798788520/DSC08730.jpg' },
+    { id: 'g12', title: 'One Quick Angle.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798789088/DSC08802.jpg' },
+    { id: 'g12', title: 'One Quiet Frame.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798789653/DSC07147.jpg' },
+    { id: 'g12', title: 'Low-Key Studio Portrait Magic. ', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798791369/2025_03_27_17_14_IMG_7927.jpg' },
+    { id: 'g12', title: 'Bold in Black. together', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798788137/DSC08537.jpg' },
+    
+    { id: 'g12', title: 'Natural light close-up study.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798788292/DSC08592.jpg' },
+    { id: 'g12', title: 'Airy tones, natural warmth.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798788604/DSC08654.jpg' },
+    { id: 'g12', title: 'Candid street portrait session.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798799360/2.jpg' },
+    { id: 'g12', title: 'Urban lines.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798799498/DSC00161_11111.jpg' },
+    
+    
+    { id: 'g12', title: 'The soft light study.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798801319/DSC00729.jpg' },
+    { id: 'g12', title: 'Exposure set to Gold.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798800185/DSC02619.jpg' },
+    { id: 'g12', title: 'in soft focus.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798799973/DSC02499.jpg' },
+    { id: 'g12', title: 'Fading into urban colour.', category: 'model', image: 'https://res.cloudinary.com/qyx1yjux/image/upload/v1798799862/DSC02038.jpg' },
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   ],
   videos: [
     // 1st item = WIDE featured video
